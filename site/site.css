@@ -224,6 +224,16 @@
     inline-size: 0.55rem;
   }
 
+  .site-hero-ribbon
+  {
+    background: var(--site-lime);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--dct-space-2)) 50%, 100% 100%, 0 100%);
+    color: var(--site-ink);
+    font-weight: var(--dct-font-weight-bold);
+    margin: 0;
+    padding: var(--dct-space-1) var(--dct-space-4) var(--dct-space-1) var(--dct-space-2);
+  }
+
   .site-hero h1 {
     color: #fff;
     font-size: clamp(2.75rem, 5.4vw, 5.1rem);

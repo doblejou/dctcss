@@ -16,7 +16,10 @@ $page['content'] = static function (string $version, array $build): void {
       <section class="site-hero">
         <div class="dct-container site-hero-grid">
           <div class="dct-stack site-hero-copy">
-            <p class="site-eyebrow"><span aria-hidden="true"></span>CSS nativo. API estable. v<?= escape($version) ?></p>
+            <div class="dct-cluster">
+              <p class="site-eyebrow"><span aria-hidden="true"></span>CSS nativo. API estable. v<?= escape($version) ?></p>
+              <p class="dct-meta site-hero-ribbon" lang="en">Made with AI, for your AI</p>
+            </div>
             <h1>dctcss: CSS nativo y ligero.<br><span>Diseñado para la IA.</span></h1>
             <p class="site-hero-lead">Describe la pantalla que necesitas. Tu agente consulta la skill de dctcss para elegir los componentes y darles un estilo coherente con una sola hoja de CSS.</p>
             <div class="dct-cluster site-hero-actions">
