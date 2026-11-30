@@ -85,7 +85,7 @@ async function main() {
       }
       const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
       const page = await touch.newPage();
-      await page.goto(pathToFileURL(resolve(publicDirectory, "components.html")).href);
+      await page.goto(pathToFileURL(resolve(publicDirectory, "ejemplos.html")).href);
       const cssUrl = pathToFileURL(resolve(publicDirectory, "downloads", css)).href;
       await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="${cssUrl}"></head><body><button class="dct-button dct-is-hover-elevated" type="button">Touch action</button></body></html>`, { waitUntil: "load" });
       check(await page.evaluate(() => !matchMedia("(hover: hover)").matches), "Touch context unexpectedly supports hover");

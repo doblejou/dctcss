@@ -25,7 +25,7 @@ expect_failure() {
 php "$SCRIPT_DIR/validate.php"
 sh "$SCRIPT_DIR/test-contract-validator.sh"
 sh "$SCRIPT_DIR/test-config.sh"
-for php_file in "$SCRIPT_DIR"/*.php "$SCRIPT_DIR/validation"/*.php "$ROOT_DIR/site"/*.php "$ROOT_DIR/site/pages"/*.php; do
+for php_file in "$SCRIPT_DIR"/*.php "$SCRIPT_DIR/validation"/*.php "$ROOT_DIR/site"/*.php "$ROOT_DIR/site/pages"/*.php "$ROOT_DIR/site/gallery"/*.php; do
   php -l "$php_file" >/dev/null || fail "PHP syntax failed: $php_file"
 done
 for node_file in "$SCRIPT_DIR"/*.cjs "$ROOT_DIR/site/site.js"; do
@@ -66,11 +66,11 @@ fi
 
 SITE_URL=$(php "$SCRIPT_DIR/validate.php" --print-site-url)
 cp -R -- "$BUILD_ONE/public" "$TEMP_DIR/public-nested-main"
-sed 's#<div class="dct-main dct-stack">#<main class="dct-main dct-stack">#' "$BUILD_ONE/public/application.html" > "$TEMP_DIR/public-nested-main/application.html"
+sed 's#<div class="dct-main dct-stack">#<main class="dct-main dct-stack">#' "$BUILD_ONE/public/ejemplos.html" > "$TEMP_DIR/public-nested-main/ejemplos.html"
 expect_failure 'a nested main landmark' php "$SCRIPT_DIR/validate.php" "$TEMP_DIR/public-nested-main" "$BUILD_ONE/dist" "$SITE_URL" "$ROOT_DIR/skills/dctcss/references"
 
 cp -R -- "$BUILD_ONE/public" "$TEMP_DIR/public-active-form"
-sed 's#\(id="application-settings-title">Filtros del informe</h[1-6]>\)<div>#\1<form action="/missing">#' "$BUILD_ONE/public/application.html" > "$TEMP_DIR/public-active-form/application.html"
+sed 's#\(id="application-settings-title">Filtros del informe</h[1-6]>\)<div>#\1<form action="/missing">#' "$BUILD_ONE/public/ejemplos.html" > "$TEMP_DIR/public-active-form/ejemplos.html"
 expect_failure 'a navigable reference application form' php "$SCRIPT_DIR/validate.php" "$TEMP_DIR/public-active-form" "$BUILD_ONE/dist" "$SITE_URL" "$ROOT_DIR/skills/dctcss/references"
 
 cp -R -- "$ROOT_DIR/skills/dctcss/references" "$TEMP_DIR/references"

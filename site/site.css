@@ -111,6 +111,11 @@
     color: #d0e4dc;
   }
 
+  .site-page .dct-main > header > p a
+  {
+    color: var(--site-mint);
+  }
+
   .site-desktop-index {
     align-self: start;
     background: var(--dct-color-surface);
@@ -132,6 +137,22 @@
     letter-spacing: -0.035em;
     font-size: clamp(1.55rem, 3vw, 2.25rem);
     line-height: 1.15;
+  }
+
+  .site-page-ejemplos main > section > :is(h2, p),
+  .site-page-ejemplos main > section > section > h3
+  {
+    margin: 0;
+  }
+
+  @media (max-width: 30rem)
+  {
+    .site-page-ejemplos > .dct-sidebar-layout
+    {
+      padding-inline: min(var(--dct-space-6), 5vw);
+      overflow-wrap: anywhere;
+    }
+
   }
 
   .site-page .dct-main > .dct-content > :is(p, ol, ul, blockquote),
@@ -445,7 +466,8 @@
     padding-inline: clamp(1rem, 4vw, 3rem);
   }
 
-  .site-agent pre {
+  .site-agent pre,
+  .site-page-empezar-con-ia main pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

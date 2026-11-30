@@ -47,17 +47,16 @@ $probe = <<<'"'"'HTML'"'"'
       interactionDetails.navbar = toggle.getAttribute("aria-expanded") === "true" && Boolean(menu) && !menu.hidden;
       interactions = interactions && interactionDetails.navbar;
     }
-    const dialogButton = document.querySelector("button[aria-haspopup=dialog][aria-controls]");
-    if (dialogButton) {
-      const dialog = document.getElementById(dialogButton.getAttribute("aria-controls"));
+    for (const dialogButton of document.querySelectorAll("button[aria-haspopup=dialog][aria-controls]")) {
+      const dialogId = dialogButton.getAttribute("aria-controls");
+      const dialog = document.getElementById(dialogId);
       dialogButton.click();
-      interactionDetails.dialogOpened = dialog?.open === true;
-      interactions = interactions && interactionDetails.dialogOpened;
+      const opened = dialog?.open === true;
       dialog?.close();
       await new Promise((resolve) => window.setTimeout(resolve, 100));
-      interactionDetails.dialogFocus = document.activeElement === dialogButton;
-      interactionDetails.dialogActiveElement = document.activeElement?.outerHTML || null;
-      interactions = interactions && interactionDetails.dialogFocus;
+      const focusRestored = document.activeElement === dialogButton;
+      interactionDetails[dialogId] = { opened, focusRestored };
+      interactions = interactions && opened && focusRestored;
     }
     const copyButton = document.querySelector("[data-site-copy]");
     if (copyButton) {
@@ -105,7 +104,7 @@ const { pathToFileURL } = require("node:url");
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    await page.goto(pathToFileURL(resolve(process.argv[2], "fundamentals.html")).href);
+    await page.goto(pathToFileURL(resolve(process.argv[2], "empezar-con-ia.html")).href);
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async (text) => { window.__copiedText = text; } },
       configurable: true,

@@ -1,24 +1,4 @@
 <?php
-
-declare(strict_types=1);
-
-$page = array (
-  'slug' => 'application',
-  'title' => 'Aplicación de referencia',
-  'description' => 'Aplicación de referencia de dctcss {{VERSION}} construida dentro de la muestra únicamente con API pública del framework.',
-  'index' => array (
-    'alcance' => 'Alcance de la muestra',
-    'aplicacion-demo' => 'Aplicación completa',
-  ),
-  'indexLabel' => 'Índice de la aplicación de referencia',
-);
-$page['intro'] = static function (): void
-{
-?>
-          <p>Explora un panel operativo construido con HTML y clases públicas de dctcss. El marco tramado delimita la demostración.</p>
-<?php
-};
-$page['content'] = static function (string $version): void {
 $reportFilters = <<<'HTML'
 <form action="/informes" method="get">
   <fieldset class="dct-fieldset">
@@ -32,13 +12,9 @@ $reportFilters = <<<'HTML'
 HTML;
 ?>
 
-        <section class="dct-content" id="alcance" aria-labelledby="alcance-title">
-          <h2 id="alcance-title">Qué permite evaluar</h2>
-          <p>Consulta los pedidos recientes, ajusta los filtros del informe y abre la confirmación de publicación. Puedes probar el panel tanto en móvil como en escritorio.</p>
-        </section>
-
-        <section class="dct-content" id="aplicacion-demo" aria-labelledby="aplicacion-demo-title">
-          <h2 id="aplicacion-demo-title">Aplicación completa</h2>
+        <section class="dct-stack" id="aplicacion-demo" aria-labelledby="aplicacion-demo-title">
+          <h2 id="aplicacion-demo-title">Aplicación de referencia</h2>
+          <p id="alcance">Un panel operativo reúne navegación, indicadores, tabla y filtros con las clases públicas de dctcss. Puedes probar los controles y abrir la confirmación sin filtrar pedidos ni publicar datos reales.</p>
           <div class="dct-card dct-is-elevated" id="application-preview">
             <div class="dct-card-body dct-p-4"><div class="dct-sidebar-layout">
               <aside class="dct-sidebar">
@@ -70,7 +46,7 @@ HTML;
                   </div>
                 </header>
 
-                <section class="dct-grid" aria-label="Indicadores principales">
+                 <section class="dct-grid" aria-label="Indicadores del panel operativo">
                   <div class="dct-card"><div class="dct-card-body"><p class="dct-meta">Ingresos confirmados</p><p class="dct-display">128 k EUR</p><p class="dct-card-content">Un 12 % más que el periodo anterior.</p></div></div>
                   <div class="dct-card"><div class="dct-card-body"><p class="dct-meta">Pedidos abiertos</p><p class="dct-display">42</p><p class="dct-card-content">Siete necesitan revisión antes de mañana.</p></div></div>
                   <div class="dct-card"><div class="dct-card-body"><p class="dct-meta">Entrega en plazo</p><p class="dct-display">94 %</p><p class="dct-card-content">Objetivo mensual: al menos 92 %.</p></div></div>
@@ -94,6 +70,3 @@ HTML;
             </div></div>
           </div>
         </section>
-<?php
-};
-return $page;

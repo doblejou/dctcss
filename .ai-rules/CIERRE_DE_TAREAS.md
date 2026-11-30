@@ -2,52 +2,52 @@
 
 ## Ámbito
 
-Este documento define el registro de ejecución que debe incluirse en la respuesta
-final de las tareas de un proyecto web que seleccione expresamente este documento
-en su `APP.md` raíz. Su objetivo es dejar constancia de las acciones, los recursos
-utilizados y las comprobaciones reales. Las particularidades y excepciones se
-declaran en [APP.md](../APP.md), conforme a [AGENTS.md](../AGENTS.md).
+Aplica estas reglas a las tareas de proyectos web que seleccionen expresamente
+este documento en su `APP.md` raíz. Respeta las particularidades y excepciones
+declaradas en [APP.md](../APP.md), conforme a [AGENTS.md](../AGENTS.md).
 
-## Informe de cierre
+## Informe de cierre obligatorio
 
-Después de completar una tarea, incluidas preguntas informativas, revisiones y
-cambios en archivos, presentar un registro con los siguientes apartados:
+Incluye el informe en la respuesta final de cada tarea, también si es una
+consulta, una revisión sin cambios o una tarea incompleta o bloqueada. Incluye
+todos los apartados siguientes con los nombres y el orden indicados. Si un
+apartado no tiene entradas, escribe `Sin entradas`, salvo donde se indique
+otro texto.
 
-- **Resultado:** qué se ha completado y qué queda pendiente, si corresponde.
-- **Acciones realizadas:** operaciones relevantes en orden de ejecución.
-- **Documentos `.md` consultados:** rutas de los documentos leídos y aplicados.
-  Distinguir los consultados durante la tarea de los consultados anteriormente y
-  reutilizados desde el contexto.
-- **Skills utilizados:** nombres de los skills realmente consultados. Indicar
-  si se han reutilizado instrucciones consultadas anteriormente.
-- **Ficheros afectados:** archivos creados, modificados o eliminados y resumen
-  del cambio en cada uno. En revisiones, aclarar si se han modificado archivos o
-  solo se han presentado hallazgos.
-- **Herramientas utilizadas:** herramientas de lectura, edición y otras
-  operaciones, así como herramientas de sistema y comandos ejecutados.
-- **Herramientas de sistema no encontradas:** nombres de las herramientas cuya
-  disponibilidad se haya comprobado y que no se hayan encontrado, comprobación
-  realizada y tareas o validaciones afectadas. Distinguir una herramienta no
-  encontrada de una encontrada que no se pueda ejecutar o que falle.
-- **Scripts ejecutados:** ruta o nombre, argumentos relevantes y resultado.
-- **Validaciones:** comprobaciones ejecutadas, resultado y limitaciones,
-  incluidas las comprobaciones pendientes que afecten a la confianza en el
+- **Resultado:** resume qué has completado y qué queda pendiente.
+- **Flujo de ejecución:** registra los pasos en orden de inicio e identifica
+  los que se ejecutaron en paralelo. Incluye cada llamada a una herramienta,
+  comando y ejecución de un script, aunque haya fallado. Identifica la
+  herramienta por su nombre, el comando tal como se ejecutó o el script por
+  su ruta o nombre. Incluye los argumentos relevantes, el resultado y el
+  tiempo transcurrido de cada ejecución. Si una llamada ejecutó un comando
+  o script, regístralo como subpaso con su propio resultado y duración. Añade
+  las demás acciones que contribuyeron al resultado.
+- **Documentos `.md` consultados:** enumera las rutas de los documentos que
+  usaste. Indica si los leíste durante la tarea o si los reutilizaste desde
+  el contexto.
+- **Skills utilizados:** enumera los skills que consultaste durante la tarea o
+  cuyas instrucciones reutilizaste desde el contexto. Distingue ambos casos.
+- **Ficheros afectados:** enumera los archivos creados, modificados o eliminados
+  y resume el cambio en cada uno.
+- **Herramientas de sistema no encontradas:** incluye solo las herramientas
+  cuya ausencia hayas comprobado. Indica cómo lo comprobaste y qué tareas o
+  validaciones se vieron afectadas. Si encontraste la herramienta pero falló
+  al ejecutarla o no pudiste ejecutarla, anótalo en el flujo. Si no comprobaste
+  la disponibilidad de ninguna, escribe `Disponibilidad no comprobada`.
+- **Validaciones:** resume qué quedó verificado y con qué limitaciones.
+  Remite al paso correspondiente del flujo si ya consta allí el resultado.
+  Indica las comprobaciones pendientes que afecten a la confianza en el
   resultado.
 
 ## Reglas del registro
 
-- Mantener todos los apartados. Indicar `Ninguno`, `Ninguna` o `No ejecutadas`
-  cuando corresponda, en lugar de omitirlos.
-- No declarar acciones, comprobaciones ni recursos que no se hayan utilizado
-  realmente.
-- No indicar que una herramienta no está disponible si no se ha comprobado.
-  Si no se ha comprobado la disponibilidad de herramientas de sistema, indicar
-  `Disponibilidad no comprobada` en el apartado correspondiente.
-- Separar las propuestas y recomendaciones de las acciones ejecutadas.
-  Recomendar un comando o script no equivale a ejecutarlo.
-- No registrar secretos, credenciales ni argumentos sensibles. Omitir o
-  enmascarar esos valores si aparecen en una operación.
-- Evitar duplicar detalles: un script puede describirse en su apartado y
-  referenciarse desde las validaciones.
-- Incluir el registro en la respuesta final. Guardarlo además en un archivo
-  requiere una instrucción explícita o una regla documentada del proyecto.
+- Separa las propuestas de las acciones realizadas.
+- Expresa las duraciones medidas en `ms`, `s` o `min`. Usa el dato de la
+  herramienta o una medición directa. Escribe `No medido` si no dispones de
+  ese dato. Si incluyes un total, mídelo del inicio al fin del flujo.
+- Omite o enmascara secretos, credenciales y argumentos sensibles.
+- Guarda el informe también en un archivo solo si lo exige una instrucción
+  explícita o una regla documentada del proyecto.
+
+Antes de responder, revisa el informe con estas reglas y corrige las omisiones.

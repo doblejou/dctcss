@@ -21,7 +21,7 @@ $page['content'] = static function (string $version, array $build): void {
             <p class="site-hero-lead">Describe la pantalla que necesitas. Tu agente consulta la skill de dctcss para elegir los componentes y darles un estilo coherente con una sola hoja de CSS.</p>
             <div class="dct-cluster site-hero-actions">
               <a class="dct-button dct-is-primary dct-is-medium dct-is-fullwidth-mobile" href="#uso-con-ia">Ver el prompt para mi agente de IA</a>
-              <a class="dct-button dct-is-medium dct-is-fullwidth-mobile" href="components.html">Ver componentes <span aria-hidden="true">→</span></a>
+              <a class="dct-button dct-is-medium dct-is-fullwidth-mobile" href="ejemplos.html">Ver ejemplos <span aria-hidden="true">→</span></a>
             </div>
             <p class="site-hero-note"><span aria-hidden="true">✓</span> MIT · Sin JavaScript · Listo para producción</p>
           </div>
@@ -36,7 +36,7 @@ $page['content'] = static function (string $version, array $build): void {
                   <div class="dct-cluster dct-justify-between"><h3 class="dct-card-title">Actividad semanal</h3><span class="dct-badge dct-is-success">Al día</span></div>
                   <p class="dct-card-content">28 tareas completadas esta semana.</p>
                   <div class="site-mini-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                  <div class="dct-card-actions dct-cluster"><a class="dct-button dct-is-primary" href="recipes.html#dashboard">Ver el panel <span aria-hidden="true">→</span></a></div>
+                  <div class="dct-card-actions dct-cluster"><a class="dct-button dct-is-primary" href="ejemplos.html#dashboard">Ver el panel <span aria-hidden="true">→</span></a></div>
                 </div>
               </article>
               <details class="dct-disclosure">
@@ -67,7 +67,7 @@ $page['content'] = static function (string $version, array $build): void {
           <article class="dct-card site-feature-card site-feature-card-accent"><div class="dct-card-body"><span class="site-feature-number">02</span><h3 class="dct-card-title">Cero JavaScript distribuido</h3><p class="dct-card-content">dctcss se ocupa de presentar. Tu aplicación mantiene el control total de sus datos y comportamiento.</p></div></article>
           <article class="dct-card site-feature-card"><div class="dct-card-body"><span class="site-feature-number">03</span><h3 class="dct-card-title">Accesible por diseño</h3><p class="dct-card-content">Foco visible, semántica, zoom, modo oscuro y contenido estrecho forman parte del contrato.</p></div></article>
           <article class="dct-card site-feature-card"><div class="dct-card-body"><span class="site-feature-number">04</span><h3 class="dct-card-title">API sin colisiones</h3><p class="dct-card-content">Clases, tokens y animaciones propios empiezan por <code>dct-</code>: sabes qué pertenece al framework.</p></div></article>
-          <article class="dct-card site-feature-card site-feature-wide"><div class="dct-card-body"><span class="site-feature-number">05</span><h3 class="dct-card-title">De una petición a una interfaz</h3><p class="dct-card-content">¿Cómo pedirías a tu agente una ayuda desplegable que funcione con teclado? Lee la petición y prueba el resultado con el teclado.</p><a href="fundamentals.html#ejemplo">Seguir el ejemplo con IA <span aria-hidden="true">→</span></a></div></article>
+          <article class="dct-card site-feature-card site-feature-wide"><div class="dct-card-body"><span class="site-feature-number">05</span><h3 class="dct-card-title">De una petición a una interfaz</h3><p class="dct-card-content">¿Cómo pedirías a tu agente una ayuda desplegable que funcione con teclado? Lee la petición y prueba el resultado con el teclado.</p><a href="empezar-con-ia.html#ejemplo">Seguir el ejemplo con IA <span aria-hidden="true">→</span></a></div></article>
         </div>
       </section>
 
@@ -76,7 +76,7 @@ $page['content'] = static function (string $version, array $build): void {
           <p class="dct-meta">02 / Uso con IA</p>
           <h2 class="dct-title" id="agent-title">Crea interfaces con tu agente de IA.</h2>
           <p>Abre tu proyecto en un agente con acceso a la web y permiso de escritura. Pega este mensaje para que instale la skill.</p>
-          <a href="fundamentals.html#trabajar-con-ia">Ver la guía de instalación y un ejemplo con IA →</a>
+          <a href="empezar-con-ia.html">Ver la guía de instalación y un ejemplo con IA →</a>
         </div>
         <?= agent_install_prompt() ?>
       </section>
@@ -131,9 +131,9 @@ $page['content'] = static function (string $version, array $build): void {
           <h2 class="dct-title" id="paths-title">Explora las interfaces que puedes pedir</h2>
         </div>
         <nav class="site-topic-list" aria-labelledby="paths-title">
-          <div><h3>Diseño</h3><a href="fundamentals.html#temas">Temas claro y oscuro</a><a href="layout.html">Distribución de página</a><a href="utilities.html">Detalles de diseño</a></div>
-          <div><h3>Piezas</h3><a href="components.html">Componentes</a><a href="forms.html">Formularios</a><a href="navigation.html">Menús y navegación</a></div>
-          <div><h3>Pantallas</h3><a href="recipes.html">Ejemplos de interfaz</a><a href="application.html">Aplicación completa</a><a href="changelog.html">Cambios de versión</a></div>
+          <div><h3>Piezas</h3><a href="ejemplos.html#componentes">Componentes</a><a href="ejemplos.html#formularios">Formularios</a></div>
+          <div><h3>Composición</h3><a href="ejemplos.html#diseno-y-navegacion">Diseño y navegación</a><a href="ejemplos.html#patrones">Patrones de interfaz</a></div>
+          <div><h3>Pantalla completa</h3><a href="ejemplos.html#aplicacion-demo">Aplicación de referencia</a></div>
         </nav>
       </section>
 
@@ -173,7 +173,7 @@ $page['content'] = static function (string $version, array $build): void {
           <p>Instala la skill y pide a tu agente una pantalla para tu proyecto.</p>
           <div class="dct-cluster">
             <a class="dct-button dct-is-primary dct-is-medium" href="#uso-con-ia">Usa el prompt</a>
-            <a class="dct-button dct-is-medium" href="recipes.html">Ver ejemplos</a>
+            <a class="dct-button dct-is-medium" href="ejemplos.html">Ver ejemplos</a>
           </div>
         </div>
       </section>

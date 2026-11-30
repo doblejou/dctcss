@@ -17,7 +17,10 @@ function validate_public(
     }
     $slugs = array_map(static fn(string $path): string => basename($path, '.php'), $pageSources);
     sort($slugs);
-    $pageNames = array_map(static fn(string $slug): string => "$slug.html", $slugs);
+    $publicSlugs = array_merge($slugs, array_keys(SITE_MOVED_PAGES));
+    $pageNames = array_map(static fn(string $slug): string => "$slug.html", $publicSlugs);
+    $legacyLinks = array_map(static fn(string $slug): string => "$slug.html", array_keys(SITE_MOVED_PAGES));
+    $legacyLinks[] = 'index.html';
     exact_set(directory_entries($publicDirectory), array_merge($pageNames, ['assets', 'downloads', 'release.json', 'robots.txt', 'sitemap.xml', '.custom_apache_rules.conf']), 'Public root entries');
     if (read_file("$publicDirectory/.custom_apache_rules.conf") !== read_file("$root/site/.custom_apache_rules.conf"))
     {
@@ -71,7 +74,7 @@ function validate_public(
     $idsByPage = [];
     $htmlByPage = [];
     $documentation = '';
-    foreach ($slugs as $slug) {
+    foreach ($publicSlugs as $slug) {
         $path = "$publicDirectory/$slug.html";
         [$document, $html] = load_html($path);
         $documents[$slug] = $document;
@@ -113,8 +116,14 @@ function validate_public(
     foreach ($documents as $slug => $document) {
         $path = "$publicDirectory/$slug.html";
         $ids = $idsByPage[$slug];
-        $canonical = $slug === 'index' ? "$siteUrl/" : "$siteUrl/$slug.html";
+        $moved = SITE_MOVED_PAGES[$slug] ?? null;
+        $canonicalSlug = $moved['page'] ?? $slug;
+        $canonical = $canonicalSlug === 'index' ? "$siteUrl/" : "$siteUrl/$canonicalSlug.html";
         $xpath = new DOMXPath($document);
+        if ($moved !== null && $xpath->evaluate('count(//main//a[@href="' . moved_page_href($moved) . '"])') !== 1.0)
+        {
+            fail("Moved page lacks its gallery link in $path.");
+        }
         $canonicalNodes = $xpath->query('//link[@rel="canonical"]');
         $descriptionNodes = $xpath->query('//meta[@name="description"]');
         $titleNodes = $xpath->query('//title');
@@ -217,6 +226,10 @@ function validate_public(
                     : [$reference];
                 foreach ($references as $item) {
                     public_reference($item, $attribute, $slug, $path, $publicDirectory, $idsByPage);
+                    if ($tag === 'a' && $attribute === 'href' && in_array(parse_url($item, PHP_URL_PATH), $legacyLinks, true))
+                    {
+                        fail("Internal link points to an obsolete page in $path: $item");
+                    }
                 }
             }
             if ($element->hasAttribute('style')) {
@@ -234,10 +247,10 @@ function validate_public(
     }
 
     if (version_compare($version, '1.4.0', '>=')) {
-        if (!isset($documents['application'])) {
-            fail('The public reference application page is missing.');
+        if (!isset($documents['ejemplos'])) {
+            fail('The public gallery is missing.');
         }
-        validate_reference_application($documents['application'], "$publicDirectory/application.html");
+        validate_reference_application($documents['ejemplos'], "$publicDirectory/ejemplos.html");
     }
 
     validate_documented_api($documentation, $manifest, 'Public documentation');

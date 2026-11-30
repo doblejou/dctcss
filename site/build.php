@@ -155,6 +155,15 @@ foreach (array_keys(SITE_PAGES) as $slug) {
     write_output($outputDirectory . '/' . $slug . '.html', render_page($page, $build));
 }
 
+foreach (SITE_MOVED_PAGES as $slug => $destination)
+{
+    $page = array();
+    $page['slug'] = $slug;
+    $page['title'] = 'Nueva ubicación: ' . $destination['title'];
+    $page['description'] = 'La página «' . $destination['title'] . '» de dctcss tiene una nueva ubicación. Sigue el enlace para continuar.';
+    write_output($outputDirectory . '/' . $slug . '.html', render_page($page, $build));
+}
+
 $sitemapUrl = $siteUrl . '/sitemap.xml';
 $recipeStyles = [];
 foreach (['Dashboard básico con KPIs', 'Lista de actividad', 'Resumen por contenedor'] as $heading)

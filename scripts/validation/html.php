@@ -31,6 +31,11 @@ function public_reference(
         fail("Empty, root-relative or remote $attribute in $path: $reference");
     }
     $urlPath = rawurldecode((string) parse_url($reference, PHP_URL_PATH));
+    if ($urlPath === './')
+    {
+        $urlPath = 'index.html';
+    }
+
     $fragment = rawurldecode((string) parse_url($reference, PHP_URL_FRAGMENT));
     $targetSlug = $slug;
     if ($urlPath !== '') {

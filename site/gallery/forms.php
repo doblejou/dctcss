@@ -1,23 +1,9 @@
-<?php
+<section class="dct-stack dct-gap-6" id="formularios" aria-labelledby="formularios-title">
+<h2 id="formularios-title">Formularios</h2>
+<p>Prueba campos, opciones y mensajes de validación. El formulario completo es una demostración: puedes rellenarlo sin enviar datos.</p>
 
-declare(strict_types=1);
-
-$page = [
-    'slug' => 'forms',
-    'title' => 'Formularios HTML: campos, etiquetas y validación',
-    'description' => 'Prueba los campos de un perfil, elige cómo recibir novedades y compara un dato válido con otro que necesita corrección.',
-    'index' => [
-        'controles' => 'Datos del perfil',
-        'elecciones' => 'Preferencias de correo',
-        'validacion' => 'Mensajes de validación',
-        'formulario-completo' => 'Solicitud de contacto',
-    ],
-    'indexLabel' => 'En esta página: Formularios',
-];
-$page['content'] = static function (): void {
-?>
 <section class="dct-stack" id="controles" aria-labelledby="controles-title">
-  <h2 id="controles-title">Datos del perfil</h2>
+  <h3 id="controles-title">Datos del perfil</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-stack">
@@ -27,7 +13,7 @@ $page['content'] = static function (): void {
         </div>
         <div class="dct-field">
           <label class="dct-label" for="control-bio">Presentación</label>
-          <textarea class="dct-textarea" id="control-bio" name="bio" rows="4" aria-describedby="control-bio-help"></textarea>
+          <textarea class="dct-textarea" id="control-bio" name="bio" rows="4" maxlength="500" aria-describedby="control-bio-help"></textarea>
           <p class="dct-help" id="control-bio-help">Máximo 500 caracteres.</p>
         </div>
         <div class="dct-field">
@@ -44,7 +30,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="elecciones" aria-labelledby="elecciones-title">
-  <h2 id="elecciones-title">Preferencias de correo</h2>
+  <h3 id="elecciones-title">Preferencias de correo</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-stack">
@@ -69,7 +55,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="validacion" aria-labelledby="validacion-title">
-  <h2 id="validacion-title">Mensajes de validación</h2>
+  <h3 id="validacion-title">Mensajes de validación</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-field-group">
@@ -89,13 +75,11 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="formulario-completo" aria-labelledby="formulario-completo-title">
-  <h2 id="formulario-completo-title">Solicitud de contacto</h2>
+  <h3 id="formulario-completo-title">Solicitud de contacto</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <?= inert_form_preview(recipe_code_block('Formulario completo', 'html')) ?>
     </div>
   </div>
 </section>
-<?php
-};
-return $page;
+</section>

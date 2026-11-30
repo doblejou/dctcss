@@ -1,22 +1,8 @@
-<?php
+<section class="dct-stack" id="utilidades" aria-labelledby="utilidades-title">
+<h3 id="utilidades-title">Utilidades de alineación y espacio</h3>
 
-declare(strict_types=1);
-
-$page = [
-    'slug' => 'utilities',
-    'title' => 'Utilidades CSS de alineación, espacio y ancho',
-    'description' => 'La alineación, el espacio entre acciones y el reparto del ancho ayudan a leer una pantalla de un vistazo.',
-    'index' => [
-        'texto' => 'Alineación del texto',
-        'gap' => 'Espacio entre acciones',
-        'flex' => 'Distribución de elementos',
-    ],
-    'indexLabel' => 'En esta página: Detalles de diseño',
-];
-$page['content'] = static function (): void {
-?>
 <section class="dct-stack" id="texto" aria-labelledby="texto-title">
-  <h2 id="texto-title">Alineación del texto</h2>
+  <h4 id="texto-title">Alineación del texto</h4>
   <div class="dct-card">
     <div class="dct-card-body">
       <p class="dct-text-start">Inicio lógico</p>
@@ -28,7 +14,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="gap" aria-labelledby="gap-title">
-  <h2 id="gap-title">Espacio entre acciones</h2>
+  <h4 id="gap-title">Espacio entre acciones</h4>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-flex dct-gap-4 dct-wrap">
@@ -40,7 +26,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="flex" aria-labelledby="flex-title">
-  <h2 id="flex-title">Distribución de elementos</h2>
+  <h4 id="flex-title">Distribución de elementos</h4>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-flex dct-items-center dct-justify-between dct-wrap dct-gap-3">
@@ -53,6 +39,4 @@ $page['content'] = static function (): void {
     </div>
   </div>
 </section>
-<?php
-};
-return $page;
+</section>

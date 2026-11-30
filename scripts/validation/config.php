@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once dirname(__DIR__, 2) . '/site/routes.php';
+
 const PRODUCTION_LOADER_URL = 'https://dcthits1.b-cdn.net/loader_new.js';
 
 function ip_is_in_cidr(string $ip, string $cidr): bool
@@ -196,7 +198,7 @@ function canonical_output_root(string $root, string $requested, bool $inspectCon
     }
     if (is_dir("$candidate/public")) {
         $slugs = array_map(static fn(string $path): string => basename($path, '.php'), glob("$root/site/pages/*.php") ?: []);
-        $pages = array_map(static fn(string $slug): string => "$slug.html", $slugs);
+        $pages = array_map(static fn(string $slug): string => "$slug.html", array_merge($slugs, array_keys(SITE_MOVED_PAGES)));
         assert_managed_entries("$candidate/public", array_merge($pages, ['assets', 'downloads', 'release.json', 'robots.txt', 'sitemap.xml', '.custom_apache_rules.conf']), 'Managed public');
         foreach (directory_entries("$candidate/public") as $entry) {
             $path = "$candidate/public/$entry";

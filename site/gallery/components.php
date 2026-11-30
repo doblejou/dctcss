@@ -1,25 +1,9 @@
-<?php
+<section class="dct-stack dct-gap-6" id="componentes" aria-labelledby="componentes-title">
+<h2 id="componentes-title">Componentes</h2>
+<p>Compara las acciones, tarjetas y estados de un panel de proyectos. Puedes abrir los desplegables y probar el diálogo; las acciones de muestra no cambian datos.</p>
 
-declare(strict_types=1);
-
-$page = [
-    'slug' => 'components',
-    'title' => 'Componentes CSS para un panel de proyectos',
-    'description' => 'Botones, tarjetas e indicadores para un panel de proyectos. Abre los detalles o prueba el diálogo de confirmación.',
-    'index' => [
-        'button' => 'Acciones',
-        'card' => 'Tarjeta de proyecto',
-        'badge' => 'Estados de un proyecto',
-        'progress' => 'Indicadores de progreso',
-        'accordion' => 'Paneles desplegables',
-        'dialog' => 'Confirmación',
-    ],
-    'indexLabel' => 'En esta página: Componentes',
-];
-$page['content'] = static function (): void {
-?>
 <section class="dct-stack" id="button" aria-labelledby="button-title">
-  <h2 id="button-title">Acciones</h2>
+  <h3 id="button-title">Acciones</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-cluster">
@@ -33,7 +17,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="card" aria-labelledby="card-title">
-  <h2 id="card-title">Tarjeta de proyecto</h2>
+  <h3 id="card-title">Tarjeta de proyecto</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <article class="dct-card dct-is-elevated">
@@ -45,10 +29,10 @@ $page['content'] = static function (): void {
         </figure>
         <div class="dct-card-body">
           <p class="dct-card-subtitle">Proyecto activo</p>
-          <h3 class="dct-card-title">Atlas</h3>
+          <h4 class="dct-card-title">Atlas</h4>
           <p class="dct-card-content">Panel de seguimiento para el equipo de operaciones.</p>
           <div class="dct-cluster dct-card-actions">
-            <a class="dct-button dct-is-primary" href="#card">Abrir proyecto</a>
+            <a class="dct-button dct-is-primary" href="#aplicacion-demo">Ver el panel de muestra</a>
             <button class="dct-button" type="button">Archivar</button>
           </div>
         </div>
@@ -58,7 +42,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="badge" aria-labelledby="badge-title">
-  <h2 id="badge-title">Estados de un proyecto</h2>
+  <h3 id="badge-title">Estados de un proyecto</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-cluster">
@@ -73,7 +57,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="progress" aria-labelledby="progress-title">
-  <h2 id="progress-title">Indicadores de progreso</h2>
+  <h3 id="progress-title">Indicadores de progreso</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <label for="progress-base">Importación, 25 %</label>
@@ -91,7 +75,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="accordion" aria-labelledby="accordion-title">
-  <h2 id="accordion-title">Paneles desplegables</h2>
+  <h3 id="accordion-title">Paneles desplegables</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-accordion">
@@ -113,23 +97,24 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack" id="dialog" aria-labelledby="dialog-title">
-  <h2 id="dialog-title">Confirmación</h2>
+  <h3 id="dialog-title">Confirmación</h3>
   <div class="dct-card">
     <div class="dct-card-body">
       <button class="dct-button dct-is-danger" type="button" aria-haspopup="dialog" aria-controls="confirm-dialog">Eliminar proyecto</button>
-      <dialog class="dct-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
-        <header class="dct-dialog-header">
-          <h3 class="dct-dialog-title" id="confirm-dialog-title">Confirmar eliminación</h3></header>
-        <div class="dct-dialog-body">
-          <p>El proyecto Atlas y su historial se eliminarán de forma permanente.</p></div>
-        <form class="dct-dialog-actions" method="dialog">
-          <button class="dct-button" type="submit" value="cancel">Cancelar</button>
-          <button class="dct-button dct-is-danger" type="submit" value="confirm">Eliminar</button>
-        </form>
-      </dialog>
     </div>
   </div>
 </section>
-<?php
-};
-return $page;
+
+<dialog class="dct-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+  <header class="dct-dialog-header">
+    <h3 class="dct-dialog-title" id="confirm-dialog-title">Confirmar eliminación</h3>
+  </header>
+  <div class="dct-dialog-body">
+    <p>Esta es una demostración. No se eliminará ningún proyecto.</p>
+  </div>
+  <form class="dct-dialog-actions" method="dialog">
+    <button class="dct-button" type="submit" value="cancel">Cancelar</button>
+    <button class="dct-button dct-is-danger" type="submit" value="confirm">Eliminar</button>
+  </form>
+</dialog>
+</section>

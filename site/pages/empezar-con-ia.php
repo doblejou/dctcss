@@ -3,16 +3,16 @@
 declare(strict_types=1);
 
 $page = [
-    'slug' => 'fundamentals',
-    'title' => 'Empezar con tu agente',
-    'description' => 'Cuéntale a tu agente qué interfaz necesitas. La skill le enseña a elegir los componentes de dctcss y combinarlos en tu proyecto.',
+    'slug' => 'empezar-con-ia',
+    'title' => 'Empezar con IA: instalación y primer ejemplo',
+    'description' => 'Instala la skill de dctcss en tu agente de IA, prueba un primer encargo y aprende a actualizar el CSS y la skill en tu proyecto.',
     'index' => [
         'trabajar-con-ia' => 'Instalar la skill',
         'ejemplo' => 'Un encargo de ejemplo',
         'temas' => 'Claro y oscuro',
         'actualizar-con-ia' => 'Actualizar un proyecto',
     ],
-    'indexLabel' => 'En esta página: Empezar con tu agente',
+    'indexLabel' => 'En esta página: Empezar con IA',
 ];
 $page['content'] = static function (): void {
 ?>

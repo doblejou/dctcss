@@ -32,7 +32,7 @@ if [ "$MODE" != "--update-baselines" ] && ! command -v compare >/dev/null 2>&1; 
   exit 1
 fi
 
-APPLICATION="$PUBLIC_DIR/application.html"
+APPLICATION="$PUBLIC_DIR/ejemplos.html"
 if [ ! -f "$APPLICATION" ]; then
   printf 'visual-check: reference application is missing: %s\n' "$APPLICATION" >&2
   exit 1

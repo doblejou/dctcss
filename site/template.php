@@ -2,18 +2,14 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/routes.php';
+
 const GITHUB_REPOSITORY = 'https://github.com/doblejou/dctcss';
 
 const SITE_PAGES = [
     'index' => 'Inicio',
-    'fundamentals' => 'Empezar con IA',
-    'layout' => 'Layout',
-    'components' => 'Componentes',
-    'forms' => 'Formularios',
-    'navigation' => 'Navegación',
-    'utilities' => 'Utilidades',
-    'application' => 'Aplicación',
-    'recipes' => 'Ejemplos',
+    'empezar-con-ia' => 'Empezar con IA',
+    'ejemplos' => 'Ejemplos',
     'changelog' => 'Cambios',
     'aviso-legal' => 'Aviso legal',
     'privacidad' => 'Política de privacidad',
@@ -21,11 +17,8 @@ const SITE_PAGES = [
 
 const HEADER_PAGES = [
     'index',
-    'fundamentals',
-    'components',
-    'forms',
-    'application',
-    'recipes',
+    'empezar-con-ia',
+    'ejemplos',
     'changelog',
 ];
 
@@ -53,6 +46,7 @@ function comparison_size(int|string $size): string
 
 function canonical_url(string $siteUrl, string $slug): string
 {
+    $slug = SITE_MOVED_PAGES[$slug]['page'] ?? $slug;
     return $slug === 'index' ? $siteUrl . '/' : $siteUrl . '/' . $slug . '.html';
 }
 
@@ -95,10 +89,9 @@ function inert_form_preview(string $source): string
     return str_replace('type="submit"', 'type="button"', $preview ?? $source);
 }
 
-function inert_html_preview(string $source): string
+function inert_html_preview(string $source, int $headingOffset): string
 {
     $preview = inert_form_preview($source);
-    $headingOffset = str_contains($preview, '<h1') ? 2 : 1;
     $preview = preg_replace_callback('~<(/?)h([1-3])\b~', static fn($match) => '<' . $match[1] . 'h' . ((int) $match[2] + $headingOffset), $preview);
     $preview = preg_replace('~<main\b([^>]*)>~', '<div$1>', $preview);
     return preg_replace('~</main>~', '</div>', $preview ?? $source) ?? $source;
@@ -211,7 +204,7 @@ function render_changelog(string $markdown): string
             }
             $id = 'release-' . str_replace('.', '-', $match[1]);
             $html .= '<section class="dct-content" aria-labelledby="' . $id . '">'
-                . '<h2 id="' . $id . '">' . escape($match[1]) . ' <time class="dct-meta" datetime="' . escape($match[2]) . '">' . escape($match[2]) . '</time></h2>';
+                . '<h3 id="' . $id . '">' . escape($match[1]) . ' <time class="dct-meta" datetime="' . escape($match[2]) . '">' . escape($match[2]) . '</time></h3>';
             $sectionOpen = true;
             continue;
         }
@@ -238,30 +231,42 @@ function render_changelog(string $markdown): string
     return $html;
 }
 
+################################################
+#
+#  page_navigation
+#
+#  Enlaza las páginas contiguas del menú principal.
+#
+################################################
 function page_navigation(string $current): string
 {
-    $keys = array_keys(array_diff_key(SITE_PAGES, ['aviso-legal' => true, 'privacidad' => true]));
-    $position = array_search($current, $keys, true);
-    if ($position === false || $current === 'index') {
+    $position = array_search($current, HEADER_PAGES, true);
+    if ($position === false || $position === 0)
+    {
         return '';
     }
 
-    $previous = $keys[$position - 1];
-    $next = $keys[($position + 1) % count($keys)];
-    return '<nav class="dct-cluster dct-justify-between dct-p-6" aria-label="Páginas anterior y siguiente">'
-        . '<a class="dct-button" href="' . $previous . '.html">Anterior: ' . SITE_PAGES[$previous] . '</a>'
-        . '<a class="dct-button dct-is-primary" href="' . $next . '.html">Siguiente: ' . SITE_PAGES[$next] . '</a>'
-        . '</nav>';
+    $previous = HEADER_PAGES[$position - 1];
+    $next = HEADER_PAGES[$position + 1] ?? null;
+    $previousHref = $previous === 'index' ? './' : $previous . '.html';
+    $links = '<a class="dct-button" href="' . escape($previousHref) . '">Anterior: ' . escape(SITE_PAGES[$previous]) . '</a>';
+    if ($next !== null)
+    {
+        $links .= '<a class="dct-button dct-is-primary" href="' . escape($next) . '.html">Siguiente: ' . escape(SITE_PAGES[$next]) . '</a>';
+    }
+
+    return '<nav class="dct-cluster dct-justify-between dct-p-6" aria-label="Recorrido principal">' . $links . '</nav>';
 }
 
 function render_page(array $page, array $build): string
 {
     $version = $build['version'];
     $description = str_replace('{{VERSION}}', $version, $page['description']);
-    $title = $page['title'] . ' - dctcss ' . $version;
+    $title = $page['title'] . ' | dctcss';
     $canonical = canonical_url($build['siteUrl'], $page['slug']);
 
     $current = $page['slug'];
+    $moved = SITE_MOVED_PAGES[$current] ?? null;
 
     ob_start();
     ?>
@@ -282,7 +287,7 @@ function render_page(array $page, array $build): string
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="downloads/<?= escape($build['css']['filename']) ?>?v=<?= $build['frameworkCssTime'] ?>">
     <link rel="stylesheet" href="assets/site.css?v=<?= $build['siteCssTime'] ?>">
-<?php if ($current === 'recipes'): ?>
+<?php if ($current === 'ejemplos'): ?>
     <link rel="stylesheet" href="assets/recipes.css">
 <?php endif; ?>
     <script src="assets/site.js" defer></script>
@@ -291,26 +296,31 @@ function render_page(array $page, array $build): string
     <a class="dct-skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <nav class="dct-container dct-navbar dct-is-inverse site-navbar" aria-label="Navegación principal" data-dct-density="compact">
-        <a class="dct-navbar-brand" href="index.html" aria-label="dctcss, sitio oficial">
+        <a class="dct-navbar-brand" href="./" aria-label="dctcss, inicio">
           <img src="assets/favicon.svg" width="32" height="32" alt=""><span>dctcss</span>
         </a>
         <button class="dct-navbar-toggle dct-button dct-is-small" type="button" aria-expanded="true" aria-controls="site-global-menu" data-site-navbar-toggle hidden>Menú</button>
         <div class="dct-navbar-menu" id="site-global-menu">
 <?php foreach (HEADER_PAGES as $slug): ?>
-          <a class="dct-navbar-item" href="<?= $slug ?>.html"<?= $slug === $current ? ' aria-current="page"' : '' ?>><?= escape(SITE_PAGES[$slug]) ?></a>
+          <a class="dct-navbar-item" href="<?= $slug === 'index' ? './' : $slug . '.html' ?>"<?= $slug === $current ? ' aria-current="page"' : '' ?>><?= escape(SITE_PAGES[$slug]) ?></a>
 <?php endforeach; ?>
           <div class="dct-navbar-actions">
             <span class="site-version">v<?= escape($version) ?></span>
             <a class="dct-navbar-item" href="<?= escape(GITHUB_REPOSITORY) ?>" aria-label="Repositorio de dctcss en GitHub" title="GitHub">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.44.38.82 1.12.82 2.26v3.26c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>
             </a>
-            <a class="dct-button dct-is-primary dct-is-small" href="fundamentals.html#trabajar-con-ia">Usa el prompt</a>
           </div>
         </div>
       </nav>
     </header>
 <?php if ($current === 'index'): ?>
     <main id="contenido" tabindex="-1"><?php ($page['content'])($version, $build); ?></main>
+<?php elseif ($moved !== null): ?>
+    <main class="dct-container dct-stack dct-p-6" id="contenido" tabindex="-1">
+      <h1><?= escape($page['title']) ?></h1>
+      <p><?= escape($description) ?></p>
+      <p><a class="dct-button dct-is-primary" href="<?= escape(moved_page_href($moved)) ?>">Continuar a <?= escape($moved['title']) ?></a></p>
+    </main>
 <?php else: ?>
     <div class="dct-container dct-sidebar-layout dct-p-6">
       <details class="dct-disclosure site-mobile-index">
@@ -341,9 +351,9 @@ function render_page(array $page, array $build): string
 <?php endif; ?>
     <footer class="site-footer">
       <div class="dct-container site-footer-grid">
-        <div><a class="site-footer-brand" href="index.html"><img src="assets/favicon.svg" width="32" height="32" alt="">dctcss</a><p>CSS nativo y ligero.<br>Diseñado para la IA.</p></div>
-        <nav aria-label="Enlaces del pie"><strong>Producto</strong><a href="components.html">Componentes</a><a href="application.html">Aplicación</a><a href="index.html#downloads">Descargas</a></nav>
-        <nav aria-label="Recursos del pie"><strong>Recursos</strong><a href="fundamentals.html">Empezar con IA</a><a href="recipes.html">Ejemplos</a><a href="changelog.html">Cambios</a></nav>
+        <div><a class="site-footer-brand" href="./"><img src="assets/favicon.svg" width="32" height="32" alt="">dctcss</a><p>CSS nativo y ligero.<br>Diseñado para la IA.</p></div>
+        <nav aria-label="Explorar dctcss"><strong>Explorar</strong><a href="empezar-con-ia.html">Empezar con IA</a><a href="ejemplos.html">Ejemplos</a></nav>
+        <nav aria-label="Versiones y descargas"><strong>Versiones y descargas</strong><a href="./#downloads">Descargar CSS</a><a href="changelog.html">Cambios</a></nav>
       </div>
       <div class="dct-container site-footer-bottom">
         <span>© <?= escape(substr($build['releaseDate'], 0, 4)) ?> <a href="https://daycomtech.com/">Daycom Technologies</a> · Licencia MIT</span>

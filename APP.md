@@ -24,6 +24,7 @@ de los selectores. Para instalar, desarrollar o desplegar, consulta [README.md](
 | `skills/dctcss/SKILL.md` | Decisiones de consumo, marcado válido, accesibilidad y responsabilidades de la aplicación. Se instala la carpeta `skills/dctcss/` completa, incluida la licencia. |
 | [docs/RECIPES.md](docs/RECIPES.md) | Composiciones canónicas. El CSS de aplicación de una receta usa nombres propios (`app-*`); su aparición en una receta no lo convierte en API. |
 | `site/build.php`, `site/template.php` y `site/pages/` | Generador, plantilla y páginas de documentación. `site/site.css` y `site/site.js` son privados del sitio. |
+| `site/gallery/` y `site/routes.php` | Secciones de `/ejemplos.html` y destinos de las rutas web anteriores. Los ejemplos de recetas siguen en `docs/RECIPES.md`. |
 | `scripts/` y `Makefile` | Ensamblado, minificación, validación y servidor local. `scripts/dctcss-validate.php` es el validador distribuible para aplicaciones consumidoras. |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | Mínimos por navegador, capacidades requeridas y procedimiento de revisión. Actualizarlo en el mismo cambio si suben los mínimos. |
 | `benchmarks/framework-sizes.txt` | Tamaños de referencia y procedencia de las comparaciones del build. |

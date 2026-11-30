@@ -11,7 +11,7 @@ async function checkRecipes(engine)
   try
   {
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
-    await page.goto(pathToFileURL(resolve(process.argv[2], "recipes.html")).href);
+    await page.goto(pathToFileURL(resolve(process.argv[2], "ejemplos.html")).href);
     const panels = page.locator("#resumen-contenedor .app-resumen-entrega");
     const columns = await panels.evaluateAll(items => items.map(item => getComputedStyle(item).gridTemplateColumns.split(" ").length));
     assert.deepEqual(columns, [1, 2], "Una misma ventana debe mostrar una y dos columnas");
@@ -26,13 +26,17 @@ async function checkRecipes(engine)
     await summaries.nth(3).press("Space");
     assert.deepEqual(await details.evaluateAll(items => items.map(item => item.open)), [false, true, false, true]);
 
-    await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-    assert.equal(await panels.evaluateAll(items => items.every(item =>
-      getComputedStyle(item).gridTemplateColumns.split(" ").length === 1 && item.scrollWidth <= item.clientWidth + 1)), true);
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true,
-      "La página no debe desbordarse al ampliar el texto");
-    await page.goto(pathToFileURL(resolve(process.argv[2], "fundamentals.html")).href);
+    for (const width of [390, 320])
+    {
+      await page.setViewportSize({ width, height: 844 });
+      assert.equal(await panels.evaluateAll(items => items.every(item =>
+        getComputedStyle(item).gridTemplateColumns.split(" ").length === 1 && item.scrollWidth <= item.clientWidth + 1)), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true,
+        `La galería no debe desbordarse a ${width} px al ampliar el texto`);
+    }
+
+    await page.goto(pathToFileURL(resolve(process.argv[2], "empezar-con-ia.html")).href);
     const copyButton = page.locator("[data-site-copy]").first();
     assert.ok(await copyButton.count(), "La guía debe incluir un ejemplo copiable");
     assert.equal(await copyButton.isVisible(), false, "Sin JavaScript el botón de copia debe permanecer oculto");
