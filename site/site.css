@@ -74,6 +74,35 @@
     display: none;
   }
 
+  .site-order-queue
+  {
+    border-block-start: 1px solid var(--dct-color-border);
+    margin: 0;
+    padding: 0;
+  }
+
+  ol.site-order-queue
+  {
+    padding-inline-start: var(--dct-space-5);
+  }
+
+  .site-order-queue > *
+  {
+    border-block-end: 1px solid var(--dct-color-border);
+    padding-block: var(--dct-space-3);
+  }
+
+  #comparacion-pedidos > section > p,
+  .site-order-queue :is(p, dd)
+  {
+    margin: 0;
+  }
+
+  .site-order-queue .dct-title
+  {
+    font-size: var(--dct-font-size-lg);
+  }
+
   .site-page:not(.site-page-index) > .dct-sidebar-layout {
     padding-block: clamp(2rem, 5vw, 5rem);
   }

@@ -14,12 +14,32 @@ El inventario `attributes` del manifiesto no es una lista blanca de HTML. Solo e
 ## Flujo operativo
 
 1. Lee las reglas de decisión de esta skill antes de generar marcado.
-2. Elige elementos semánticos, layouts, componentes y estados.
+2. Para una pantalla nueva, sigue «Diseña desde la tarea». Si editas una existente, parte de su sistema visual y conserva la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
 3. Consulta `references/dctcss-api.json` cuando necesites confirmar nombres, elementos, ancestros, hijos, atributos o modificadores. No necesitas leerlo completo para tareas pequeñas.
 4. Consulta `references/RECIPES.md` para composiciones completas y `references/CHANGELOG.md` antes de actualizar una versión instalada.
 5. Genera solo API inventariada.
 6. Si quieres comprobar el HTML, usa el validador de la distribución. Si no lo tienes, puedes obtener `dctcss-validate.php` de los adjuntos de la [release de GitHub](https://github.com/doblejou/dctcss/releases) que coincida con tu versión de dctcss. Desde la carpeta de la skill, ejecuta `php ruta/al/dctcss-validate.php --manifest references/dctcss-api.json ruta/al/html`.
 7. Ejecuta el checklist de salida antes de entregar el resultado.
+
+## Diseña desde la tarea
+
+Antes de elegir un layout, completa esta frase con lo que sabes del proyecto: **«Quien viene a [tarea] necesita ver [objeto principal] para poder [acción]»**. Decide qué debe aparecer primero y dónde debe estar la acción. Conserva la marca y la jerarquía visual del proyecto cuando ya existan. Compón con el HTML y los tokens disponibles; los estilos específicos pertenecen a la aplicación.
+
+- **Pantalla de trabajo:** da prioridad a aquello que se consulta o modifica: una cola, tabla, agenda o formulario. Si la tarea es desbloquear pedidos, muestra qué los retiene y qué se puede hacer por cada uno. Usa cifras de resumen solo si ayudan a decidir; un saludo y tres indicadores no son un punto de partida obligatorio.
+- **Página pública:** muestra lo que el visitante viene a consultar o usar, y pon la acción en su contexto. Para reservar una clase, el horario y las plazas disponibles pueden llevar la página. Para descargar una herramienta, un ejemplo de su salida puede explicar más que tres bloques de ventajas.
+
+### Señales de diseño genérico
+
+| Si aparece por costumbre | Prueba esto |
+|---|---|
+| Una fila de tarjetas de aspecto idéntico | Usa una tabla si hay que comparar, una lista si importa el orden o una tarjeta si el contenido merece un bloque independiente. |
+| Una etiqueta decorativa encima de cada título o una palabra resaltada sin motivo | Escribe un título que nombre el contenido. Conserva la fecha, el estado o la categoría cuando aporten información propia. |
+| Indicadores, sombras o acentos que compiten con la tarea | Destaca el dato que cambia la siguiente decisión y reserva el énfasis para las acciones y estados que lo necesitan. Usa espacio o un separador antes de añadir otro recuadro. |
+| Botones como «Ver más» o «Continuar» en lugares intercambiables | Nombra el destino o la acción cuando se conozca: «Revisar inventario» o «Reintentar carga». |
+
+Usa los nombres, datos e imágenes que aporta el proyecto. Si faltan, omite la afirmación o identifica los datos como ejemplo. No inventes métricas, testimonios ni confirmaciones: si un envío no está conectado, deja claro qué hace la demo y no muestres un éxito.
+
+**Test del intercambio:** imagina la pantalla con el nombre de otro producto. Si la composición, los títulos y las acciones siguen encajando igual, cambia al menos una decisión que importe para la tarea, como qué aparece primero o dónde se actúa. La navegación y los controles familiares pueden seguir siéndolo; variar solo el color no resuelve el problema.
 
 ## Matriz de decisión
 
@@ -547,6 +567,7 @@ Antes de devolver código, comprueba:
 - Los estados no dependen solo del color.
 - `disabled`, `readonly`, `required`, `open` y otros estados nativos no se sustituyen por clases visuales.
 - El contenido tolera móvil, zoom y texto largo.
+- Si se ha diseñado una pantalla nueva, la tarea se reconoce en los títulos, el contenido que destaca y la acción disponible; la pantalla supera el test del intercambio.
 - La aplicación implementa los comportamientos que CSS no puede mantener.
 - El validador de contratos termina sin errores cuando está disponible, sin confundir ese resultado con una auditoría completa de accesibilidad.
 - No se inventan dropdowns, JavaScript del framework ni variantes responsive fuera del inventario.
