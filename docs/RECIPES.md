@@ -1,4 +1,4 @@
-# Recetas dctcss 1.6.8
+# Recetas dctcss 1.6.9
 
 Toda API dctcss usada en estas recetas pertenece al inventario estable. Algunas composiciones incluyen CSS o JavaScript de aplicación identificado expresamente y sin prefijo `dct-`. Los atributos HTML ordinarios como `type`, `name`, `autocomplete`, `action` o `accept` siguen siendo necesarios cuando la semántica y la aplicación los requieran; el inventario de atributos del manifiesto no es una lista blanca de HTML.
 
@@ -678,5 +678,190 @@ Comparte un `name` no vacío entre los `details` del mismo grupo. Usa otro nombr
     <summary class="dct-disclosure-summary">Recogida</summary>
     <p class="dct-disclosure-content">Elige un horario para la recogida.</p>
   </details>
+</div>
+```
+## Cola de pedidos: cuatro estados
+
+Renderiza solo el estado actual de cada región. Estas cuatro muestras están
+juntas para poder compararlas. Conserva el encabezado y el espacio de la cola
+durante la carga; no presentes las líneas de espera como pedidos. Si hay una
+actualización dinámica, mantén un `role="status"` presente antes de cambiar su
+texto, y aplica `aria-busy` solo a la región que se carga. Ante un fallo, no
+confundas una consulta fallida con una cola vacía.
+
+```html
+<details class="dct-disclosure">
+  <summary class="dct-disclosure-summary">Cargando pedidos</summary>
+  <div class="dct-disclosure-content dct-stack">
+    <p role="status">Consultando los pedidos retenidos…</p>
+    <div class="app-queue-placeholder" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</details>
+<details class="dct-disclosure">
+  <summary class="dct-disclosure-summary">Sin pedidos retenidos</summary>
+  <div class="dct-disclosure-content">
+    <p>No hay pedidos retenidos para la salida de hoy.</p>
+  </div>
+</details>
+<details class="dct-disclosure">
+  <summary class="dct-disclosure-summary">Sin coincidencias</summary>
+  <div class="dct-disclosure-content dct-stack">
+    <p>Hay pedidos retenidos, pero ninguno coincide con el filtro de inventario.</p>
+    <a class="dct-button" href="#cola-datos">Ver la cola sin filtros</a>
+  </div>
+</details>
+<details class="dct-disclosure">
+  <summary class="dct-disclosure-summary">Error de consulta</summary>
+  <div class="dct-disclosure-content">
+    <div class="dct-message dct-is-danger" role="status">
+      <div class="dct-message-body">
+        <p class="dct-message-content">No se pudo consultar la cola.</p>
+      </div>
+    </div>
+    <a class="dct-button dct-mb-2" href="#cola-datos">Ver el estado con datos de ejemplo</a>
+  </div>
+</details>
+<details class="dct-disclosure" open>
+  <summary class="dct-disclosure-summary">Pedidos disponibles</summary>
+  <div class="dct-disclosure-content" id="cola-datos" tabindex="-1">
+    <ol class="dct-stack">
+      <li><a href="#cola-pedido-142">Pedido 142</a>: falta inventario. Sale a las <time datetime="11:00">11:00</time>.</li>
+      <li><a href="#cola-pedido-145">Pedido 145</a>: falta confirmar el domicilio. Sale a las <time datetime="12:30">12:30</time>.</li>
+    </ol>
+    <dl>
+      <dt id="cola-pedido-142" tabindex="-1">Pedido 142</dt><dd>Revisar el stock del lote antes de preparar el envío.</dd>
+      <dt id="cola-pedido-145" tabindex="-1">Pedido 145</dt><dd>Confirmar la calle y el número con el cliente.</dd>
+    </dl>
+  </div>
+</details>
+```
+
+```css
+.app-queue-placeholder
+{
+  display: grid;
+  gap: var(--dct-space-2);
+}
+
+.app-queue-placeholder > span
+{
+  background: var(--dct-color-surface-subtle);
+  border: 1px solid var(--dct-color-border-subtle);
+  border-radius: var(--dct-radius-sm);
+  min-block-size: var(--dct-control-height);
+}
+```
+
+En una aplicación, el enlace de quitar filtros lleva a la URL de la cola sin
+filtros. En el error de consulta, ofrece un botón «Reintentar» que vuelva a
+consultar sin borrar los filtros; vuelve a cargar y anuncia después el resultado.
+Si reemplazas el botón después de activarlo, lleva el foco a un punto estable de
+la cola. La muestra enlaza al estado de ejemplo, no realiza la consulta.
+
+## Formulario que conserva los valores al fallar
+
+La muestra representa la respuesta HTML del servidor a un POST rechazado.
+El servidor vuelve a renderizar los valores sanitizados para su contexto HTML,
+mantiene la ayuda y añade los errores; tras un POST correcto puede redirigir
+a un GET de confirmación. Usa la protección de formularios del proyecto.
+
+```html
+<form class="dct-stack app-recovery-form" action="/perfil/contacto" method="post">
+  <div class="dct-message dct-is-danger" role="group" aria-labelledby="contact-error-title" tabindex="-1">
+    <div class="dct-message-body">
+      <h3 id="contact-error-title" class="dct-message-title">No se pudo guardar el contacto</h3>
+      <ul><li><a href="#recovery-email">El correo ya está asociado a otro contacto</a></li></ul>
+    </div>
+  </div>
+  <div class="dct-field">
+    <label class="dct-label" for="recovery-name">Nombre</label>
+    <input class="dct-input" id="recovery-name" name="name" type="text" value="Noa Vidal" autocomplete="name" required>
+  </div>
+  <div class="dct-field dct-is-error">
+    <label class="dct-label" for="recovery-email">Correo electrónico</label>
+    <input class="dct-input" id="recovery-email" name="email" type="email" value="noa@example.com"
+      autocomplete="email" required aria-invalid="true" aria-describedby="recovery-email-help recovery-email-error">
+    <p class="dct-help" id="recovery-email-help">Usaremos este correo para los avisos del contacto.</p>
+    <p class="dct-help" id="recovery-email-error">Ya está asociado a otro contacto. Introduce uno diferente.</p>
+  </div>
+  <div class="dct-cluster"><button class="dct-button dct-is-primary" type="submit">Guardar contacto</button></div>
+</form>
+```
+
+En la respuesta de error, enfoca el resumen una vez tras el envío (también si
+se sustituye el HTML sin navegar). Sus enlaces llevan a los campos. Si mejoras
+la validación con JS, revisa el campo después de que se haya usado; al corregir
+el valor elimina el mensaje obsoleto, `aria-invalid`, la clase de error y solo
+el ID de error de `aria-describedby`. Conserva la ayuda y el valor. Que
+desaparezca un error obsoleto no confirma que el nuevo valor esté disponible.
+
+```js
+const form = document.querySelector(".app-recovery-form");
+const summary = form.querySelector('[aria-labelledby="contact-error-title"]');
+const email = form.querySelector("#recovery-email");
+const rejectedEmail = email.value;
+
+function clearStaleError()
+{
+  if (email.value === rejectedEmail || !email.validity.valid) return;
+  email.closest(".dct-field").classList.remove("dct-is-error");
+  email.removeAttribute("aria-invalid");
+  email.setAttribute("aria-describedby", "recovery-email-help");
+  form.querySelector("#recovery-email-error").remove();
+  summary.remove();
+  email.removeEventListener("input", clearStaleError);
+}
+
+summary.focus();
+email.addEventListener("input", clearStaleError);
+```
+
+Este código se carga solo en esa respuesta y sustituye un único error, el del
+ejemplo. Si hay varios, quita solo su entrada del resumen y conserva las demás.
+Deja la validación del servidor aunque no haya JavaScript.
+
+## Tabla móvil con identidad de fila
+
+Mantén la tabla nativa. El identificador enlazado permite abrir la ficha desde
+cualquier posición horizontal cuando el ancho del contenedor deja espacio para
+la columna fija **y** los datos. En el espacio más estrecho, incluidos los casos
+que se estrechan al ampliar texto, usa el desplazamiento normal. El límite de
+la columna fija vale para identificadores cortos; no congeles nombres largos.
+
+```css
+.app-order-table
+{
+  container-type: inline-size;
+}
+
+@container (min-width: 22rem)
+{
+  .app-order-table :is(thead th:first-child, tbody th[scope="row"])
+  {
+    background: var(--dct-color-surface);
+    border-inline-end: 1px solid var(--dct-color-border);
+    inset-inline-start: 0;
+    position: sticky;
+    z-index: 1;
+  }
+}
+```
+
+```html
+<div class="app-order-table">
+  <div class="dct-table-wrap" tabindex="0" role="region" aria-labelledby="mobile-orders-caption">
+    <table class="dct-table">
+      <caption class="dct-table-caption" id="mobile-orders-caption">Pedidos con seguimiento</caption>
+      <thead><tr><th scope="col">Pedido</th><th scope="col">Destino</th><th scope="col">Salida</th><th scope="col">Estado</th><th scope="col" class="dct-is-numeric">Importe</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#mobile-order-142">142</a></th><td>Almacén norte</td><td>11:00</td><td>Pendiente de stock</td><td class="dct-is-numeric">125,20 EUR</td></tr>
+        <tr><th scope="row"><a href="#mobile-order-145">145</a></th><td>Almacén central</td><td>12:30</td><td>Dirección sin confirmar</td><td class="dct-is-numeric">642,00 EUR</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <dl>
+    <dt id="mobile-order-142" tabindex="-1">Pedido 142</dt><dd>Revisar el stock del lote.</dd>
+    <dt id="mobile-order-145" tabindex="-1">Pedido 145</dt><dd>Confirmar el domicilio.</dd>
+  </dl>
 </div>
 ```

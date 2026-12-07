@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cola",
+    "titulo": "Cola de almacén con filtros",
+    "encargo": "Prepara una cola de pedidos retenidos para un turno de almacén. El equipo trabaja por hora de salida; se puede filtrar por causa. Distingue la espera, una cola sin pedidos, una búsqueda sin coincidencias, un fallo recuperable y la cola con datos. Usa datos de ejemplo identificados.",
+    "revisar": ["El primer pedido y lo que lo bloquea se reconocen en móvil", "Quitar los filtros y reintentar son acciones distintas", "Cada fila conserva un identificador y una acción accesibles"]
+  },
+  {
+    "id": "formulario",
+    "titulo": "Formulario con un error del servidor",
+    "encargo": "Diseña un formulario de contacto que conserva el nombre cuando el servidor rechaza un correo ya utilizado. Añade un resumen que navegue al campo y conserva su ayuda. No simules un guardado correcto.",
+    "revisar": ["Se conservan los valores y la ayuda", "El resumen y el error del campo se pueden recorrer con teclado", "No se anuncia éxito sin confirmación"]
+  },
+  {
+    "id": "reserva",
+    "titulo": "Reserva con información incompleta",
+    "encargo": "Diseña la página de un taller de cerámica sin fechas, precios ni enlace de reserva confirmados. Enseña el lugar, qué se aprende y qué debe aportar el propietario para activar la reserva.",
+    "revisar": ["La tarea se entiende desde el primer pantallazo", "No hay fechas, precios ni disponibilidad inventados", "La acción disponible y lo pendiente se distinguen"]
+  },
+  {
+    "id": "pulido",
+    "titulo": "Pulido de un formulario de ajustes",
+    "encargo": "Toma el formulario de ajustes con densidad compacta de RECIPES.md. Mejora la relación entre el resumen y el control de frecuencia, sin cambiar el destino, método, nombres o tipos de campo, ni añadir nuevos ajustes.",
+    "revisar": ["Los destinos y campos se conservan frente al original", "Frecuencia y resumen se entienden en conjunto", "El recorrido de teclado sigue el orden de lectura"]
+  }
+]

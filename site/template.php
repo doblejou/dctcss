@@ -75,7 +75,7 @@ function code_example(string $id, string $language, string $source, string $labe
     }
     $target = $id . '-code';
     return '<div class="dct-card dct-is-elevated">'
-        . '<div class="dct-card-body"><div class="dct-cluster dct-justify-between"><span class="dct-badge">' . escape($language) . '</span>'
+        . '<div class="dct-card-body"><div class="dct-cluster dct-justify-between"><strong class="site-code-label">' . escape($language) . '</strong>'
         . '<button class="dct-button dct-is-small" type="button" data-site-copy="' . escape($target) . '" hidden'
         . ' aria-label="Copiar ' . escape($label) . '">Copiar</button></div>'
         . '<div class="dct-content"><pre tabindex="0"><code id="' . escape($target) . '">' . escape(trim($source)) . '</code></pre></div>'
@@ -336,7 +336,7 @@ function render_page(array $page, array $build): string
         </nav>
       </aside>
       <main class="dct-main dct-stack dct-gap-6" id="contenido" tabindex="-1">
-        <header class="dct-stack<?= isset($page['intro']) ? ' dct-gap-5' : '' ?>">
+        <header class="dct-stack site-page-heading<?= isset($page['intro']) ? ' dct-gap-5' : '' ?>">
           <h1 class="dct-display"><?= escape($page['title']) ?></h1>
 <?php if (isset($page['intro'])): ?>
           <?php ($page['intro'])($version); ?>

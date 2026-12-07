@@ -93,6 +93,9 @@ expect_failure 'publicly exposed skill references' php "$SCRIPT_DIR/validate.php
 sed 's#references/dctcss-api.json#references/missing.json#g' "$ROOT_DIR/skills/dctcss/SKILL.md" > "$TEMP_DIR/skill-broken-link.md"
 expect_failure 'a broken skill reference' php "$SCRIPT_DIR/validate.php" "$BUILD_ONE/public" "$BUILD_ONE/dist" "$SITE_URL" "$TEMP_DIR/references" "$TEMP_DIR/skill-broken-link.md"
 
+sed 's/#cola-de-pedidos-cuatro-estados/#seccion-inexistente/' "$ROOT_DIR/skills/dctcss/SKILL.md" > "$TEMP_DIR/skill-broken-anchor.md"
+expect_failure 'a broken skill section link' php "$SCRIPT_DIR/validate.php" "$BUILD_ONE/public" "$BUILD_ONE/dist" "$SITE_URL" "$TEMP_DIR/references" "$TEMP_DIR/skill-broken-anchor.md"
+
 cp -- "$ROOT_DIR/skills/dctcss/SKILL.md" "$TEMP_DIR/skill-dist-link.md"
 printf '\n[Manifest](../../dist/dctcss-api.json)\n' >> "$TEMP_DIR/skill-dist-link.md"
 expect_failure 'an active dist link in the skill' php "$SCRIPT_DIR/validate.php" "$BUILD_ONE/public" "$BUILD_ONE/dist" "$SITE_URL" "$TEMP_DIR/references" "$TEMP_DIR/skill-dist-link.md"

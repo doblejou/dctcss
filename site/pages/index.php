@@ -91,10 +91,25 @@ $page['content'] = static function (string $version, array $build): void {
         </div>
       </section>
 
+      <section class="site-practice" aria-labelledby="practice-title">
+        <div class="dct-container site-section site-chapter">
+          <div class="dct-stack">
+            <h2 class="dct-title" id="practice-title">Prueba qué pasa cuando algo falla</h2>
+            <p>Una interfaz también tiene que funcionar cuando la consulta tarda, un filtro no devuelve nada o el servidor rechaza un dato.</p>
+            <a href="ejemplos.html#casos-de-trabajo">Ver las situaciones de ejemplo</a>
+          </div>
+          <ol class="site-practice-list">
+            <li><a href="ejemplos.html#estados-de-la-cola">Consultar los pedidos retenidos</a><p>Compara la carga, los dos tipos de vacío, el error y la cola con datos.</p></li>
+            <li><a href="ejemplos.html#recuperacion-formulario">Corregir un correo rechazado</a><p>Sigue el enlace al campo: lo que ya escribiste sigue ahí.</p></li>
+            <li><a href="ejemplos.html#identidad-de-fila">Leer una tabla estrecha</a><p>Desplázala horizontalmente y comprueba a qué pedido pertenece el importe.</p></li>
+          </ol>
+        </div>
+      </section>
+
       <section class="dct-container site-section site-chapter site-agent" id="uso-con-ia" aria-labelledby="agent-title">
         <div class="dct-stack">
-          <h2 class="dct-title" id="agent-title">Instala la skill en tu proyecto</h2>
-          <p>Abre tu proyecto en un agente con acceso a la web y permiso de escritura. Pega este mensaje para que instale la skill.</p>
+          <h2 class="dct-title" id="agent-title">Prepara a tu agente para construir la pantalla</h2>
+          <p>Pega estas instrucciones en un agente con acceso a la web y permiso para escribir en el proyecto.</p>
           <a href="empezar-con-ia.html#encargo">Preparar el primer encargo</a>
         </div>
         <?= agent_install_prompt() ?>
@@ -106,22 +121,19 @@ $page['content'] = static function (string $version, array $build): void {
           <p>Elige un solo archivo: minificado para publicar o legible para inspeccionar el CSS.</p>
           <p class="dct-text-muted">Ambos enlaces sirven la <a href="release.json">versión actual</a>. Consulta los <a href="changelog.html">cambios</a> o las <a href="<?= escape(GITHUB_REPOSITORY) ?>/releases">versiones anteriores en GitHub</a>.</p>
         </div>
-        <div class="dct-grid">
+        <div class="site-download-options">
 <?php foreach ([[$minified, 'Producción', 'CSS minificado recomendado'], [$readable, 'Desarrollo', 'CSS legible para inspección']] as [$artifact, $use, $description]): ?>
-          <article class="dct-card">
-            <div class="dct-card-body">
-              <p class="dct-card-subtitle"><?= escape($use) ?></p>
-              <h3 class="dct-card-title"><?= escape($artifact['filename']) ?></h3>
-              <p class="dct-card-content"><?= escape($description) ?></p>
-              <dl class="dct-stack">
+          <article class="dct-stack">
+              <h3><?= escape($artifact['filename']) ?></h3>
+              <p><?= escape($description) ?></p>
+              <dl>
                 <div><dt>Versión</dt><dd><?= escape($version) ?></dd></div>
                 <div><dt><?= $use === 'Producción' ? 'Tamaño minificado (sin gzip)' : 'Tamaño sin minificar' ?></dt><dd><data value="<?= $artifact['bytes'] ?>"><?= $artifact['bytes'] ?> bytes</data></dd></div>
 <?php if ($use === 'Producción'): ?>
                 <div><dt>Tamaño minificado con gzip</dt><dd><data value="<?= $artifact['gzipBytes'] ?>"><?= $artifact['gzipBytes'] ?> bytes</data></dd></div>
 <?php endif; ?>
               </dl>
-              <div class="dct-card-actions dct-cluster"><a class="dct-button" href="downloads/<?= escape($artifact['filename']) ?>" download>Descargar <?= escape($artifact['filename']) ?></a></div>
-            </div>
+              <div><a class="dct-button<?= $use === 'Producción' ? ' dct-is-primary' : '' ?>" href="downloads/<?= escape($artifact['filename']) ?>" download>Descargar <?= escape($artifact['filename']) ?></a></div>
           </article>
 <?php endforeach; ?>
         </div>

@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.6.9 - 2026-12-08
+
+- La skill y las recetas muestran los estados de una cola, cómo recuperar un formulario rechazado y cómo mantener visible la identidad de fila en tablas móviles.
+- El kit de desarrollo añade un inventario antes/después, validación de rutas renderizadas y encargos reproducibles para evaluar la skill.
+- La auditoría comprueba solapamientos, foco, contraste y casos responsive con RTL o texto ampliado.
+- La web reorganiza la galería y la guía de IA alrededor de los casos prácticos. Sin cambios en la API CSS ni en los mínimos de navegador.
+
 ## 1.6.8 - 2026-12-08
 
 - Corregida la receta de confirmación con diálogo: cancelar con Escape tras reabrirlo ya no reutiliza la confirmación anterior.

@@ -9,6 +9,7 @@ $page = [
     'index' => [
         'trabajar-con-ia' => 'Instalar la skill',
         'encargo' => 'Preparar el primer encargo',
+        'comprobar' => 'Comprobar el resultado',
         'ejemplo' => 'Una ayuda en un formulario existente',
         'temas' => 'Claro y oscuro',
         'actualizar-con-ia' => 'Actualizar un proyecto',
@@ -34,6 +35,16 @@ $page['content'] = static function (): void {
       'encargo de la cola de pedidos'
   ) ?>
   <p><a href="ejemplos.html#comparacion-pedidos">Compara el panel de indicadores con la cola de pedidos</a> para ver cómo cambia la primera decisión del equipo.</p>
+</section>
+
+<section class="dct-stack site-guide-check" id="comprobar" aria-labelledby="comprobar-title">
+  <h2 id="comprobar-title">Pide una comprobación, no solo una captura</h2>
+  <ol class="dct-stack">
+    <li><strong>Empieza en móvil.</strong> Abre el primer pedido o corrige el primer campo sin depender del ratón.</li>
+    <li><strong>Prueba el camino difícil.</strong> Aplica un filtro sin coincidencias, simula una consulta fallida o abre un formulario rechazado. Comprueba qué puede hacer la persona a continuación.</li>
+    <li><strong>Comprueba el marcado activo.</strong> Valida la pantalla renderizada y contrasta enlaces y campos con el original si estás puliendo una vista existente.</li>
+  </ol>
+  <p><a href="ejemplos.html#casos-de-trabajo">Practica con la cola, el formulario y la tabla</a>.</p>
 </section>
 
 <section class="dct-stack" id="ejemplo" aria-labelledby="ejemplo-title">

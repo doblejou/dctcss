@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.6.8 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
+description: Usa dctcss 1.6.9 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
 ---
 
-# dctcss 1.6.8
+# dctcss 1.6.9
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 
@@ -28,6 +28,12 @@ Antes de elegir un layout, completa esta frase con lo que sabes del proyecto: **
 Si hay dos flujos plausibles, compara qué decisión facilita cada composición. Una cola por hora ayuda a quien resuelve todos los pedidos; agrupar por causa ayuda si distintos equipos se los reparten. Consulta «Cola o grupos para pedidos retenidos» en `references/RECIPES.md`.
 
 **Primer pantallazo:** abre la pantalla al ancho móvil objetivo, sin desplazarla. Comprueba si se ve el primer dato que permite decidir y dónde actuar: el bloqueo y el enlace del primer pedido, el primer ajuste editable o el horario y el itinerario de una visita. Si quedan debajo de una cabecera decorativa, acorta la cabecera. Con zoom o texto ampliado, conserva el orden y deja que se desplace el contenido; no fuerces que quepa recortándolo.
+
+**Datos y errores:** para una región que consulta datos, diseña a la vez la
+carga, el vacío, el error recuperable y el resultado. Si hay filtros, distingue
+entre «no hay registros» y «no coinciden los filtros»: cada caso tiene una
+salida diferente. Usa la [cola de pedidos](references/RECIPES.md#cola-de-pedidos-cuatro-estados)
+para componerlo con los componentes existentes.
 
 ### Ficha visual de la aplicación
 
@@ -63,6 +69,12 @@ Si el encargo es una auditoría, entrega los hallazgos sin editar archivos. Si t
 2. **Prioriza hasta tres hallazgos.** Empieza por los que impidan ver información o completar la tarea. Si un encabezado promocional deja la primera fila de trabajo fuera de vista en móvil, reduce el encabezado. Si un rótulo, un icono o una ilustración solo repiten lo que ya dice el título, prueba a quitarlos. Para cada hallazgo, indica dónde aparece, en qué tamaño ocurre si es relevante y qué cambio concreto lo resolvería. Señala una decisión que merezca conservarse.
 3. **Si vas a editar, anota primero lo que debe seguir funcionando.** Conserva destinos, datos, formularios (incluidos su método, nombres y estados), acciones, selectores usados por scripts y pruebas, y recorrido del foco. Un dato informativo no se convierte en un control editable para rellenar la interfaz: comprueba que la aplicación admite el cambio. Usa los tokens y patrones del proyecto antes de añadir estilos propios.
 4. **Compara el antes y el después.** Comprueba en ambos tamaños que la tarea es más clara y que los recorridos afectados siguen funcionando. Ejecuta las pruebas disponibles y el validador para el HTML resultante cuando corresponda. Indica qué se verificó en navegador.
+
+En un rediseño con rutas dinámicas, registra enlaces, formularios (destino,
+método y campos) y selectores de prueba antes de editar. Compara los mismos
+recorridos y estados al terminar. Si la aplicación genera HTML en el cliente,
+valida el DOM renderizado y vuelve a comprobarlo tras interacciones relevantes:
+un inventario detecta pérdidas de marcado, pero no verifica los comportamientos.
 
 ## Matriz de decisión
 
@@ -324,6 +336,12 @@ Wrapper: `.dct-is-elevated`, solo cuando la profundidad comunica jerarquía. Tab
 
 Los encabezados y `.dct-is-numeric` usan `overflow-wrap: normal`: no heredan cortes arbitrarios de palabras. `.dct-is-numeric` alinea cifras tabulares pero permite saltos entre palabras en números con texto; para importes indivisibles aplica CSS de aplicación `white-space: nowrap` solo al valor o celda correspondiente. No apliques nowrap a toda la tabla. Conserva el mínimo `--dct-table-min` de 40rem o valida el mínimo alternativo con datos largos y texto al 200%; permite la contracción de ancestros Grid/Flex. Consulta la receta de tabla responsive.
 
+Si se pierde el contexto al desplazar la tabla, prueba la
+[tabla móvil con identidad de fila](references/RECIPES.md#tabla-móvil-con-identidad-de-fila).
+Conserva el encabezado de fila y su enlace a la ficha cuando haya anchura para
+fijarlos; con texto ampliado o en un panel estrecho, deja el scroll normal.
+Comprueba también los importes localizados y la dirección RTL cuando proceda.
+
 ### Badge, progress y avatar
 
 `span.dct-badge` es una etiqueta breve no interactiva. Admite `.dct-is-info`, `.dct-is-success`, `.dct-is-warning` y `.dct-is-danger`; el texto expresa el estado sin depender del color.
@@ -402,6 +420,11 @@ Aplica `.dct-is-error` o `.dct-is-success` a `.dct-field`, nunca al control. Err
   <p class="dct-help" id="email-error">Introduce una dirección válida.</p>
 </div>
 ```
+
+Ante un envío rechazado, conserva los valores y la ayuda. Si hay un resumen de
+errores, llévale el foco y enlaza cada mensaje al campo correspondiente.
+Si el usuario corrige un campo, elimina su error obsoleto sin retirar la ayuda.
+Consulta el [formulario de recuperación](references/RECIPES.md#formulario-que-conserva-los-valores-al-fallar).
 
 ### Input group, switch y file
 
@@ -508,6 +531,7 @@ Antes de devolver código, comprueba:
 - Los estados no dependen solo del color.
 - `disabled`, `readonly`, `required`, `open` y otros estados nativos no se sustituyen por clases visuales.
 - El contenido tolera móvil, zoom y texto largo. Comprueba contraste en ambos temas, teclado, foco visible y movimiento reducido.
+- Recorre con Tab también los elementos detrás de barras fijas o dentro de regiones con desplazamiento. Comprueba que se ven el foco y el texto, y que el foco contrasta con la superficie real de tarjetas, paneles y elementos emergentes.
 - Si se ha diseñado una pantalla nueva, la tarea se reconoce en los títulos, el contenido que destaca y la acción disponible; la pantalla supera el test del intercambio.
 - Si se pudo revisar una pantalla nueva en móvil, el primer dato útil y la acción o su entrada tienen prioridad sobre la cabecera decorativa.
 - La aplicación implementa los comportamientos que CSS no puede mantener.

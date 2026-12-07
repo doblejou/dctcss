@@ -19,6 +19,7 @@ fi
 PLAYWRIGHT_RUNNER="$SCRIPT_DIR/playwright-browser.cjs"
 node "$SCRIPT_DIR/button-hover-check.cjs" "$PUBLIC_DIR"
 node "$SCRIPT_DIR/recipes-check.cjs" "$PUBLIC_DIR"
+node "$SCRIPT_DIR/ui-review-check.cjs" "$PUBLIC_DIR"
 
 TEMP_DIR=$(mktemp -d -- "${TMPDIR:-/tmp}/dctcss-browser.XXXXXX")
 trap 'rm -rf "$TEMP_DIR"' EXIT HUP INT TERM

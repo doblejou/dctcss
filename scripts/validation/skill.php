@@ -67,6 +67,16 @@ function validate_skill(string $path, string $referencesDirectory, array $manife
         if (preg_match('~(?:^|/)dist/(?:dctcss-api\.json|RECIPES\.md|CHANGELOG\.md)$~i', $targetPath) === 1) {
             fail("Skill contains an active dist reference link: $target");
         }
+
+        $fragment = rawurldecode((string) parse_url($target, PHP_URL_FRAGMENT));
+        if ($fragment !== '' && in_array($targetPath, ['references/RECIPES.md', 'references/CHANGELOG.md'], true))
+        {
+            $document = read_file($referencesDirectory . '/' . basename($targetPath));
+            if (!markdown_has_heading($document, $fragment))
+            {
+                fail("Skill link points at a missing section: $target");
+            }
+        }
     }
     foreach (['classNames', 'modifierNames', 'animations', 'attributeNames'] as $section) {
         foreach ($manifest[$section] as $name) {
@@ -83,6 +93,39 @@ function validate_skill(string $path, string $referencesDirectory, array $manife
     }
     validate_markdown_html_blocks($skill, $manifest, 'Skill');
     validate_documented_api($skill, $manifest, 'Skill');
+}
+
+################################################
+#
+#  markdown_has_heading
+#
+#  Comprueba que una referencia apunta a un encabezado fuera de los bloques de código.
+#
+################################################
+function markdown_has_heading(string $document, string $fragment): bool
+{
+    $document = preg_replace('/^```[^\r\n]*\R.*?^```[ \t]*$/ms', '', $document) ?? $document;
+    preg_match_all('/^#{1,6}\h+(.+?)\h*#*\h*$/mu', $document, $headings);
+    $used = array();
+    foreach ($headings[1] as $heading)
+    {
+        $slug = preg_replace('/[^\p{L}\p{N}\p{M}\s_-]/u', '', strtolower(trim($heading)));
+        $slug = preg_replace('/\s/u', '-', $slug ?? '');
+        $anchor = $slug;
+        $suffix = 0;
+        while (isset($used[$anchor]))
+        {
+            $anchor = $slug . '-' . ++$suffix;
+        }
+
+        $used[$anchor] = true;
+        if (preg_match('/^' . preg_quote($anchor, '/') . '$/iu', $fragment) === 1)
+        {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 ################################################

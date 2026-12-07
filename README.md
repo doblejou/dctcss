@@ -1,6 +1,6 @@
 # dctcss
 
-Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.6.8` y toda su API pública usa el prefijo `dct-`.
+Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.6.9` y toda su API pública usa el prefijo `dct-`.
 
 dctcss está diseñado principalmente para agentes de IA. El [manifiesto estructurado](src/dctcss-api.json) contiene el inventario de la API y la [skill](skills/dctcss/SKILL.md) define el marcado, las decisiones y las reglas de accesibilidad.
 
@@ -68,6 +68,47 @@ sh scripts/serve.sh
 ```
 
 Si `make` está disponible, los atajos equivalentes son `make build`, `make check` y `make serve`. Antes de publicar, ejecuta además `make check-release`; aplica todas las comprobaciones con reglas de producción y rechaza configuraciones locales.
+
+### Revisar una interfaz antes y después
+
+Para validar HTML generado por una aplicación local y comprobar qué conserva
+un rediseño, reutiliza Playwright y el validador PHP del proyecto:
+
+```sh
+export NODE_PATH="$(npm root --global)"
+node scripts/ui-contract.cjs record http://localhost:8000/ajustes /ruta/antes.json
+node scripts/ui-contract.cjs compare http://localhost:8000/ajustes /ruta/antes.json
+node scripts/ui-contract.cjs validate http://localhost:8000/ajustes
+```
+
+`record` no sobrescribe un inventario previo. `compare` detecta destinos,
+formularios, campos y selectores de prueba retirados; no reproduce envíos ni
+prueba que los controladores sigan funcionando. No se guardan valores de
+campos. Puedes usar una página HTML local en lugar de la URL. Añade un
+escenario JSON después del inventario o, en `validate`, después del manifiesto
+(`-` usa el del proyecto). Por ejemplo:
+`[{"click":"#abrir-detalles","visible":"#detalles[open]"}]`.
+Repite el mismo escenario antes y después. Para una aplicación en otra versión,
+pasa su manifiesto a `validate`.
+
+La auditoría web comprueba desbordamiento, foco tapado por barras y posibles
+solapamientos del texto visible. El contraste del texto y del foco se comprueba en
+superficies planas de tarjetas, popovers y marca. Sobre imágenes, capas
+semitransparentes u otros fondos complejos, revisa el resultado en el navegador.
+
+### Evaluar cambios de la skill
+
+```sh
+node scripts/skill-eval.cjs briefs
+node scripts/skill-eval.cjs score /ruta/resultados
+```
+
+Ejecuta cada encargo con el mismo agente, partiendo de las mismas condiciones,
+y guarda su HTML en `<id>/index.html`. Repite con cada versión de la skill que
+quieras comparar. `score` verifica el contrato y devuelve la rúbrica pendiente
+para móvil, escritorio y teclado. Indica como segundo argumento el manifiesto
+de esa versión si no es el del proyecto. La herramienta no llama a modelos ni
+asigna una nota visual automáticamente.
 
 ### Commits, pushes y releases de GitHub
 

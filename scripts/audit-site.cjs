@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { resolve } = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
+const { findObstructions } = require("./ui-review.cjs");
 
 async function audit()
 {
@@ -42,6 +43,28 @@ async function audit()
         await page.keyboard.press("Enter");
         assert.equal(await page.locator("main:focus").count(), 1,
           `${name} (${width}px): el salto debe llevar el foco al contenido principal`);
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        for (const finding of await findObstructions(page))
+        {
+          console.warn(`${name} (${width}px): revisar ${finding}`);
+        }
+
+        await page.locator(".dct-skip-link").focus();
+        const visited = new Set();
+        const focusLimit = await page.locator("a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]").count();
+        for (let index = 0; index < focusLimit; index += 1)
+        {
+          await page.keyboard.press("Tab");
+          const focus = await page.evaluate(() => Array.from(document.querySelectorAll("*")).indexOf(document.activeElement));
+          if (visited.has(focus)) break;
+          visited.add(focus);
+          for (const finding of await findObstructions(page, true))
+          {
+            console.error(`${name} (${width}px): ${finding}`);
+            process.exitCode = 1;
+          }
+        }
       }
 
       await page.close();

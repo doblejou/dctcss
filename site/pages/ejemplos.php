@@ -7,6 +7,7 @@ $page = [
     'title' => 'Ejemplos de interfaces con CSS nativo',
     'description' => 'Compara cómo organizar pedidos y pulir una pantalla de ajustes. Explora componentes, formularios y patrones de interfaz con dctcss.',
     'index' => [
+        'casos-de-trabajo' => 'Estados y recuperación',
         'comparacion-pedidos' => 'Del panel a la cola de trabajo',
         'ajustes-pulidos' => 'Pulir una pantalla de ajustes',
         'componentes' => 'Componentes',
@@ -18,6 +19,7 @@ $page = [
     'indexLabel' => 'En esta página: Ejemplos de interfaz',
 ];
 $page['content'] = static function (): void {
+    require __DIR__ . '/../gallery/workflows.php';
     require __DIR__ . '/../gallery/order-comparison.php';
     require __DIR__ . '/../gallery/settings-comparison.php';
     require __DIR__ . '/../gallery/components.php';

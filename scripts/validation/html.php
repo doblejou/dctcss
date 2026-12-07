@@ -185,6 +185,11 @@ function validate_documented_api(string $contents, array $manifest, string $labe
                 if (isset($known[$name])) {
                     continue;
                 }
+                if ($kind === 'animation' && isset($knownClasses[".$name"])
+                    && preg_match('~\bclassList\.(?:add|remove|toggle|contains)\(\s*["\']' . preg_quote($name, '~') . '["\']~', $searchLine) === 1)
+                {
+                    continue;
+                }
                 $plainLine = strtolower(html_entity_decode(strip_tags($line), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
                 if (preg_match('/\bno\s+(?:existe(?:n)?|inventes|publica(?:n)?|disponible)\b/', $plainLine) === 1) {
                     continue;
