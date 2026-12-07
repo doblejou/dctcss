@@ -12,45 +12,82 @@ $page = [
 $page['content'] = static function (string $version, array $build): void {
     $minified = $build['cssMinified'];
     $readable = $build['css'];
-    $orders = require __DIR__ . '/../gallery/orders.php';
 ?>
       <section class="site-hero">
         <div class="dct-container site-hero-grid">
           <div class="dct-stack site-hero-copy">
-            <p class="site-eyebrow">dctcss · Framework CSS nativo</p>
-            <h1>Del encargo <span>a la interfaz</span></h1>
-            <p class="site-hero-lead">Dile a tu agente qué necesita resolver la persona que usará la pantalla. La skill de dctcss le ayuda a decidir qué mostrar primero y qué marcado usar.</p>
-            <blockquote class="site-hero-brief">
-              <p>«Ayuda al equipo de almacén a desbloquear los pedidos que salen hoy. Muestra qué retiene cada pedido y qué revisar primero.»</p>
-            </blockquote>
+            <p class="site-eyebrow">CSS nativo · API estable · v<?= escape($version) ?></p>
+            <h1>dctcss: CSS nativo y ligero.<br><span>Diseñado para la IA.</span></h1>
+            <p class="site-hero-lead">Describe la pantalla que necesitas. Tu agente consulta la skill de dctcss para elegir los componentes y darles un estilo coherente con una sola hoja de CSS.</p>
             <div class="dct-cluster site-hero-actions">
-              <a class="dct-button dct-is-primary dct-is-medium dct-is-fullwidth-mobile" href="#uso-con-ia">Instalar la skill</a>
+              <a class="dct-button dct-is-primary dct-is-medium dct-is-fullwidth-mobile" href="#uso-con-ia">Ver el prompt para mi agente de IA</a>
               <a class="dct-button dct-is-medium dct-is-fullwidth-mobile" href="#downloads">Descargar el CSS</a>
             </div>
+            <p class="site-hero-note"><span aria-hidden="true">✓</span> MIT · Sin JavaScript · Listo para producción</p>
           </div>
 
-          <section class="site-hero-demo dct-stack" aria-labelledby="sample-title">
-            <header class="dct-stack dct-gap-2">
-              <p class="dct-meta">Demo con datos de ejemplo</p>
-              <h2 class="dct-title" id="sample-title">Pedidos retenidos hoy</h2>
-              <p>En orden de salida, con el bloqueo y qué revisar en cada caso.</p>
-            </header>
-            <ol class="site-order-queue">
-<?php foreach ($orders as $order): ?>
-              <li>
-                <div class="dct-stack dct-gap-1">
-                  <div class="dct-cluster dct-justify-between">
-                    <h3 class="dct-title">Pedido <?= escape($order['id']) ?></h3>
-                    <p class="dct-meta">Sale a las <time datetime="<?= escape($order['deadline']) ?>"><?= escape($order['deadline']) ?></time></p>
-                  </div>
-                  <p><?= escape($order['blocker']) ?></p>
-                  <p><a href="ejemplos.html#ficha-<?= escape($order['id']) ?>"><?= escape($order['action']) ?><span class="dct-sr-only"> del pedido <?= escape($order['id']) ?></span></a></p>
+          <article class="dct-card dct-is-elevated site-hero-demo" aria-labelledby="sample-title">
+            <div class="dct-card-media">
+              <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="atlas-sky" x2="90%" y2="100%">
+                    <stop stop-color="#103b33"></stop>
+                    <stop offset="1" stop-color="#216654"></stop>
+                  </linearGradient>
+                  <pattern id="atlas-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M32 0H0V32" fill="none" stroke="#8cf2d8" stroke-opacity=".18"></path>
+                  </pattern>
+                </defs>
+                <path fill="url(#atlas-sky)" d="M0 0h640v220H0z"></path>
+                <path fill="url(#atlas-grid)" d="M0 0h640v220H0z"></path>
+                <g fill="none" stroke="#8cf2d8" stroke-opacity=".32" stroke-width="1.5">
+                  <path d="M-50 94C67 21 135 38 218 100s146 55 224-17S600-3 680 38"></path>
+                  <path d="M-50 121C67 48 135 65 218 127s146 55 224-17S600 24 680 65"></path>
+                  <path d="M-50 148C67 75 135 92 218 154s146 55 224-17S600 51 680 92"></path>
+                  <path d="M-50 175C67 102 135 119 218 181s146 55 224-17 158-86 238-45"></path>
+                  <path d="M-50 202C67 129 135 146 218 208s146 55 224-17 158-86 238-45"></path>
+                </g>
+                <path d="m125 165 103-45 102 32 157-83" fill="none" stroke="#071b18" stroke-opacity=".32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="m125 165 103-45 102 32 157-83" fill="none" stroke="#d8ff6a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <g fill="#103b33" stroke="#d8ff6a" stroke-width="3">
+                  <circle cx="125" cy="165" r="6"></circle>
+                  <circle cx="228" cy="120" r="6"></circle>
+                  <circle cx="330" cy="152" r="6"></circle>
+                  <circle cx="487" cy="69" r="9"></circle>
+                  <circle cx="487" cy="69" r="21" fill="none" stroke-opacity=".35" stroke-width="1.5"></circle>
+                </g>
+                <path d="M487 69V25l40 9-40 12" fill="#d8ff6a" stroke="#d8ff6a" stroke-width="2" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="dct-card-body">
+              <header class="dct-stack dct-gap-1">
+                <div class="dct-cluster dct-justify-between">
+                  <p class="dct-card-subtitle">Proyecto de ejemplo</p>
+                  <span class="dct-badge dct-is-info">En curso</span>
                 </div>
-              </li>
-<?php endforeach; ?>
-            </ol>
-            <a class="dct-button dct-is-secondary" href="ejemplos.html#comparacion-pedidos">Comparar con el panel de indicadores</a>
-          </section>
+                <h2 class="dct-card-title" id="sample-title">Lanzamiento de Atlas</h2>
+                <p class="dct-card-content">Falta revisar la página en móvil antes de publicarla.</p>
+              </header>
+              <div class="dct-stack dct-gap-2">
+                <div class="dct-cluster dct-justify-between">
+                  <span id="atlas-progress-label">Tareas completadas</span>
+                  <strong>2 de 3</strong>
+                </div>
+                <progress class="dct-progress dct-is-success" max="3" value="2" aria-labelledby="atlas-progress-label">2 de 3</progress>
+              </div>
+              <details class="dct-disclosure">
+                <summary class="dct-disclosure-summary">Ver tareas del lanzamiento</summary>
+                <div class="dct-disclosure-content">
+                  <ul class="dct-stack dct-gap-1">
+                    <li>Redactar el contenido — completada</li>
+                    <li>Preparar las imágenes — completada</li>
+                    <li>Revisar la página en móvil — pendiente</li>
+                  </ul>
+                </div>
+              </details>
+              <a href="ejemplos.html#componentes">Explorar los componentes</a>
+            </div>
+          </article>
         </div>
       </section>
 
