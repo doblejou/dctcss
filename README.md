@@ -1,6 +1,6 @@
 # dctcss
 
-Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.6.7` y toda su API pública usa el prefijo `dct-`.
+Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.6.8` y toda su API pública usa el prefijo `dct-`.
 
 dctcss está diseñado principalmente para agentes de IA. El [manifiesto estructurado](src/dctcss-api.json) contiene el inventario de la API y la [skill](skills/dctcss/SKILL.md) define el marcado, las decisiones y las reglas de accesibilidad.
 
@@ -42,15 +42,15 @@ La web publica `/release.json` para descubrir la release actual y `/changelog.ht
 
 Los íconos usan SVG inline y declaran `fill="currentColor"` o `stroke="currentColor"` según su geometría; dctcss no impone globalmente ninguno de los dos. Ningún artefacto carga fuentes, íconos, librerías o servicios remotos.
 
-La versión 1.6.2 protege badges, encabezados y celdas numéricas frente a reglas heredadas de ajuste de texto; la receta responsive mantiene indivisibles los importes mediante CSS de aplicación sin bloquear las descripciones. Ejecuta `php dist/dctcss-validate.php ruta/al/html` para detectar API inexistente, estructuras incompatibles y requisitos accesibles verificables antes de probar el comportamiento real en navegador.
+Ejecuta `php dist/dctcss-validate.php ruta/al/html` para detectar API inexistente, estructuras incompatibles y requisitos accesibles verificables antes de probar el comportamiento real en navegador. Consulta el [changelog](CHANGELOG.md) para los cambios por versión.
 
 ## Desarrollo
 
 El framework no requiere Node ni npm para su consumo. El entorno de desarrollo es GNU/Linux con PHP 8.1 o posterior, la extensión DOM/XML, GNU coreutils y diffutils. El servidor local usa Python 3 o BusyBox. `make check` usa Node para comprobar la sintaxis de los scripts de prueba; las pruebas de navegador usan npm para localizar Playwright instalado globalmente y las comparaciones visuales requieren ImageMagick. La minificación requiere `/opt/dctfrw/util/bin/minify_css.sh` y su dependencia `/opt/dctfrw/util/lib/common.inc`. Las herramientas provisionadas bajo `/opt/dctserver/` y `/opt/dctfrw/` se consideran confiables por ubicación; el build comprueba que las necesarias existan y sean accesibles, pero no fija su versión ni su checksum.
 
-La configuración contiene `DCTCSS_ENV` y `SITE_URL`. El entorno del proceso tiene prioridad sobre `.env`, y `.env` sobre `.env.example`. `DCTCSS_ENV` solo admite `development` o `production`. `SITE_URL` debe ser una URL HTTP o HTTPS absoluta, sin query, fragmento ni slash final; se usa para canonical, Open Graph, sitemap, robots y el snippet de instalación.
+La configuración contiene `DCTCSS_ENV` y `SITE_URL`. El entorno del proceso tiene prioridad sobre `.env`, y `.env` sobre `.env.example`. `DCTCSS_ENV` solo admite `development` o `production`. `SITE_URL` debe ser un origen HTTP o HTTPS, sin credenciales, ruta, barra final, query ni fragmento; se usa para canonical, Open Graph, sitemap, robots y el snippet de instalación.
 
-En `development` se permite una URL HTTP de loopback, como los valores predeterminados siguientes:
+Estos son los valores predeterminados de `.env.example`. En `development` también se admite un origen HTTP local, como `http://localhost:8000`:
 
 ```ini
 DCTCSS_ENV=development
@@ -173,7 +173,7 @@ Ejecuta `make check-release` con `DCTCSS_ENV=production` y el `SITE_URL` públic
 
 ## Familias
 
-dctcss cubre fundamentos y temas, layouts, componentes y formularios, navegación, contenido, estado y utilidades responsive. Consulta la [skill](skills/dctcss/SKILL.md) para el inventario y el marcado completos, y las [recetas](docs/RECIPES.md) para composiciones listas para adaptar.
+dctcss cubre fundamentos y temas, layouts, componentes y formularios, navegación, contenido, estado y utilidades responsive. Consulta el [manifiesto](src/dctcss-api.json) para el inventario, la [skill](skills/dctcss/SKILL.md) para las decisiones de marcado y las [recetas](docs/RECIPES.md) para composiciones listas para adaptar.
 
 ## Estructura
 

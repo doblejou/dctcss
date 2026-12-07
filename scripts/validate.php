@@ -44,7 +44,7 @@ try {
     validate_css($root, $manifest);
     validate_benchmarks("$root/benchmarks/framework-sizes.txt");
     validate_skill_package($root);
-    validate_references($root, $referencesDirectory, $version);
+    validate_references($root, $referencesDirectory);
     validate_skill($skillPath, $referencesDirectory, $manifest, $version);
     $recipes = read_file("$root/docs/RECIPES.md");
     validate_recipe_contracts($recipes, $manifest, $version);

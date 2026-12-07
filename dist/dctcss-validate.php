@@ -9,7 +9,7 @@ final class DctcssContractValidator
     private array $attributes;
     private array $diagnostics = [];
 
-    public function __construct(private array $manifest)
+    public function __construct(array $manifest)
     {
         $this->classes = array_column($manifest['classes'], null, 'name');
         $this->modifiers = array_column($manifest['modifiers'], null, 'name');
@@ -18,7 +18,6 @@ final class DctcssContractValidator
 
     public function validate(string $path): array
     {
-        $this->diagnostics = [];
         $source = file_get_contents($path);
         if ($source === false) {
             throw new RuntimeException("Cannot read HTML file: $path");
@@ -32,7 +31,20 @@ final class DctcssContractValidator
             throw new RuntimeException("Cannot parse HTML file: $path");
         }
 
-        $elements = iterator_to_array($document->getElementsByTagName('*'));
+        return $this->validateElements($document->getElementsByTagName('*'), $path);
+    }
+
+    ################################################
+    #
+    #  validateElements
+    #
+    #  Comprueba los contratos dentro de un documento o fragmento ya analizado.
+    #
+    ################################################
+    public function validateElements(DOMNodeList $nodes, string $path): array
+    {
+        $this->diagnostics = [];
+        $elements = iterator_to_array($nodes);
         $ids = [];
         foreach ($elements as $element) {
             if (!$element instanceof DOMElement || !$element->hasAttribute('id')) {

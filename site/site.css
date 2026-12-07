@@ -79,7 +79,7 @@
     padding: 0;
   }
 
-  ol.site-order-queue
+  :is(ol, ul).site-order-queue
   {
     padding-inline-start: var(--dct-space-5);
   }
@@ -99,6 +99,11 @@
   .site-order-queue .dct-title
   {
     font-size: var(--dct-font-size-lg);
+  }
+
+  #ajustes-pulidos .dct-legend
+  {
+    inline-size: auto;
   }
 
   .site-page:not(.site-page-index) > .dct-sidebar-layout {

@@ -66,22 +66,26 @@ document.addEventListener("click", async (event) => {
 
 const desktopNavbar = window.matchMedia("(min-width: 64rem)");
 
-document.querySelectorAll("[data-site-navbar-toggle]").forEach((toggle) => {
+document.querySelectorAll("[data-site-navbar-toggle]").forEach((toggle) =>
+{
   const menu = document.getElementById(toggle.getAttribute("aria-controls"));
   if (!menu) return;
 
-  const syncNavbar = () => {
-    const expanded = desktopNavbar.matches;
-    toggle.hidden = expanded;
-    toggle.setAttribute("aria-expanded", String(expanded));
+  const setExpanded = (expanded) =>
+  {
     menu.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", String(expanded));
   };
 
-  toggle.addEventListener("click", () => {
-    if (desktopNavbar.matches) return;
-    const expanded = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(expanded));
-    menu.hidden = !expanded;
+  const syncNavbar = () =>
+  {
+    toggle.hidden = desktopNavbar.matches;
+    setExpanded(desktopNavbar.matches);
+  };
+
+  toggle.addEventListener("click", () =>
+  {
+    if (!desktopNavbar.matches) setExpanded(menu.hidden);
   });
 
   desktopNavbar.addEventListener("change", syncNavbar);

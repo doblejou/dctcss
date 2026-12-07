@@ -1,4 +1,4 @@
-# Recetas dctcss 1.6.7
+# Recetas dctcss 1.6.8
 
 Toda API dctcss usada en estas recetas pertenece al inventario estable. Algunas composiciones incluyen CSS o JavaScript de aplicación identificado expresamente y sin prefijo `dct-`. Los atributos HTML ordinarios como `type`, `name`, `autocomplete`, `action` o `accept` siguen siendo necesarios cuando la semántica y la aplicación los requieran; el inventario de atributos del manifiesto no es una lista blanca de HTML.
 
@@ -152,7 +152,7 @@ El menú queda visible sin JavaScript. La mejora progresiva lo colapsa en un vie
 ```html
 <nav class="dct-navbar dct-is-inverse" aria-label="Navegación principal">
   <a class="dct-navbar-brand" href="/">Producto</a>
-  <button class="dct-button dct-navbar-toggle" id="main-menu-toggle" type="button" hidden aria-expanded="true" aria-controls="main-menu">Menú</button>
+  <button class="dct-button dct-navbar-toggle" type="button" hidden aria-expanded="true" aria-controls="main-menu">Menú</button>
   <div class="dct-navbar-menu" id="main-menu">
     <a class="dct-navbar-item" href="/dashboard" aria-current="page">Dashboard</a>
     <a class="dct-navbar-item" href="/proyectos">Proyectos</a>
@@ -162,29 +162,34 @@ El menú queda visible sin JavaScript. La mejora progresiva lo colapsa en un vie
   </div>
 </nav>
 <script>
-  const navbarToggle = document.querySelector("#main-menu-toggle");
-  const navbarMenu = document.querySelector("#main-menu");
   const desktopNavbar = window.matchMedia("(min-width: 64rem)");
 
-  function syncNavbar(desktop) {
-    navbarToggle.hidden = desktop;
-    navbarMenu.hidden = !desktop;
-    navbarToggle.setAttribute("aria-expanded", String(desktop));
-  }
+  document.querySelectorAll(".dct-navbar-toggle").forEach((toggle) => {
+    const menu = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!menu) return;
 
-  syncNavbar(desktopNavbar.matches);
-  desktopNavbar.addEventListener("change", (event) => syncNavbar(event.matches));
-  navbarToggle.addEventListener("click", () => {
-    const expanded = navbarToggle.getAttribute("aria-expanded") === "true";
-    navbarMenu.hidden = expanded;
-    navbarToggle.setAttribute("aria-expanded", String(!expanded));
+    function setExpanded(expanded) {
+      menu.hidden = !expanded;
+      toggle.setAttribute("aria-expanded", String(expanded));
+    }
+
+    function syncNavbar() {
+      toggle.hidden = desktopNavbar.matches;
+      setExpanded(desktopNavbar.matches);
+    }
+
+    toggle.addEventListener("click", () => {
+      if (!desktopNavbar.matches) setExpanded(menu.hidden);
+    });
+    desktopNavbar.addEventListener("change", syncNavbar);
+    syncNavbar();
   });
 </script>
 ```
 
 ## Confirmación con diálogo
 
-La aplicación abre el diálogo, procesa `returnValue`, ejecuta la acción confirmada y devuelve el foco al disparador.
+La aplicación abre el diálogo, procesa `returnValue`, ejecuta la acción confirmada y devuelve el foco al disparador. Restablece `returnValue` antes de abrir: al cerrar con Escape, el navegador puede conservar el valor anterior.
 
 ```html
 <button class="dct-button dct-is-danger" id="delete-project" type="button">Eliminar proyecto</button>
@@ -202,7 +207,10 @@ La aplicación abre el diálogo, procesa `returnValue`, ejecuta la acción confi
   const deleteTrigger = document.querySelector("#delete-project");
   const deleteDialog = document.querySelector("#delete-dialog");
 
-  deleteTrigger.addEventListener("click", () => deleteDialog.showModal());
+  deleteTrigger.addEventListener("click", () => {
+    deleteDialog.returnValue = "";
+    deleteDialog.showModal();
+  });
   deleteDialog.addEventListener("close", () => {
     if (deleteDialog.returnValue === "confirm") {
       // Ejecuta aquí la eliminación desde la aplicación.
@@ -391,6 +399,71 @@ Aplica la densidad al subárbol que la necesita. No inventes modificadores compa
 </section>
 ```
 
+## Ajustes: frecuencia junto al resumen
+
+Pulido de «Ajustes con densidad compacta». La frecuencia estaba separada del resumen por correo y no decía a qué avisos afectaba. Agrupa el resumen y su frecuencia bajo «Correo», y separa el canal independiente bajo «Navegador». Conserva `POST /ajustes/notificaciones`, `email`, `browser`, `frequency`, las opciones y el guardado. No ocultes ni deshabilites la frecuencia sin que lo indique el comportamiento de la aplicación.
+
+Si colocas las dos versiones en columnas adaptables, comprueba que las leyendas siguen dentro de su columna al ampliar el texto y reducir la ventana. Si una leyenda conserva la anchura anterior al redimensionar en WebKit, aplica `inline-size: auto` a las leyendas de esa comparación desde el CSS de aplicación.
+
+```html
+<section class="dct-stack" data-dct-density="compact" aria-labelledby="polished-settings-title">
+  <h2 class="dct-title" id="polished-settings-title">Preferencias de notificación</h2>
+  <form action="/ajustes/notificaciones" method="post">
+    <div class="dct-stack">
+      <fieldset class="dct-fieldset">
+        <legend class="dct-legend">Correo</legend>
+        <label class="dct-switch"><input name="email" type="checkbox" role="switch" checked><span>Resumen por correo</span></label>
+        <div class="dct-field">
+          <label class="dct-label" for="polished-frequency">Frecuencia del resumen por correo</label>
+          <select class="dct-select" id="polished-frequency" name="frequency"><option value="daily">Diaria</option><option value="weekly">Semanal</option></select>
+        </div>
+      </fieldset>
+      <fieldset class="dct-fieldset">
+        <legend class="dct-legend">Navegador</legend>
+        <label class="dct-switch"><input name="browser" type="checkbox" role="switch"><span>Avisos en el navegador</span></label>
+      </fieldset>
+      <div><button class="dct-button dct-is-primary" type="submit">Guardar preferencias</button></div>
+    </div>
+  </form>
+</section>
+```
+
+## Cola o grupos para pedidos retenidos
+
+Decide cómo se asigna el trabajo antes de elegir el layout. Si una persona resuelve todos los bloqueos, usa una **cola por hora**: la aplicación ordena por salida y la lista ordenada expresa esa prioridad. Si cada equipo resuelve una clase de bloqueo, usa **grupos por causa**: cada grupo tiene un título y conserva el orden de salida dentro de él. Si el mismo equipo atiende todos los grupos, esta segunda vista dificulta ver qué pedido vence primero.
+
+Ambas vistas necesitan los mismos datos: pedido, hora, bloqueo y enlace a la ficha. Pon el primer pedido y su acción por delante de indicadores generales. A tamaño móvil, deja que la acción pase a una segunda línea de la misma fila si no cabe.
+
+```html
+<section class="dct-stack" aria-labelledby="queue-title">
+  <h2 class="dct-title" id="queue-title">Pedidos retenidos por hora de salida</h2>
+  <ol class="dct-stack">
+    <li><div class="dct-cluster dct-justify-between"><p><strong>11:30 · DCT-1042</strong> — Faltan dos unidades del recambio R-18.</p><a href="/pedidos/DCT-1042">Revisar inventario del DCT-1042</a></div></li>
+    <li><div class="dct-cluster dct-justify-between"><p><strong>13:00 · DCT-1043</strong> — Falta el número de portal.</p><a href="/pedidos/DCT-1043">Comprobar dirección del DCT-1043</a></div></li>
+    <li><div class="dct-cluster dct-justify-between"><p><strong>16:00 · DCT-1044</strong> — La última unidad de la pieza P-7 está dañada.</p><a href="/pedidos/DCT-1044">Buscar un reemplazo para el DCT-1044</a></div></li>
+  </ol>
+</section>
+```
+
+```html
+<section class="dct-stack" aria-labelledby="groups-title">
+  <h2 class="dct-title" id="groups-title">Pedidos retenidos por causa</h2>
+  <section class="dct-stack" aria-labelledby="inventory-title">
+    <h3 id="inventory-title">Inventario</h3>
+    <ul class="dct-stack">
+      <li><div class="dct-cluster dct-justify-between"><p><strong>11:30 · DCT-1042</strong> — Faltan dos unidades del recambio R-18.</p><a href="/pedidos/DCT-1042">Revisar inventario del DCT-1042</a></div></li>
+      <li><div class="dct-cluster dct-justify-between"><p><strong>16:00 · DCT-1044</strong> — La última unidad de la pieza P-7 está dañada.</p><a href="/pedidos/DCT-1044">Buscar un reemplazo para el DCT-1044</a></div></li>
+    </ul>
+  </section>
+  <section class="dct-stack" aria-labelledby="address-title">
+    <h3 id="address-title">Dirección</h3>
+    <ul class="dct-stack">
+      <li><div class="dct-cluster dct-justify-between"><p><strong>13:00 · DCT-1043</strong> — Falta el número de portal.</p><a href="/pedidos/DCT-1043">Comprobar dirección del DCT-1043</a></div></li>
+    </ul>
+  </section>
+</section>
+```
+
 ## Botón de icono accesible
 
 El nombre pertenece al botón; el SVG visible es decorativo. Conserva un único SVG `.dct-icon` y no uses el atributo `title` como sustituto de `aria-label`.
@@ -405,13 +478,13 @@ El nombre pertenece al botón; el SVG visible es decorativo. Conserva un único 
 
 ## Shell administrativo responsive
 
-Combina navegación global inversa, menú local y contenido en un orden DOM útil para móvil. La aplicación reutiliza la sincronización de la receta de navbar interactiva; dctcss no distribuye este JavaScript.
+Combina navegación global inversa, menú local y contenido en un orden DOM útil para móvil. Para colapsar el menú, añade el script de [Navbar interactiva](#navbar-interactiva) después del HTML; encuentra el destino mediante `aria-controls`.
 
 ```html
 <a class="dct-skip-link" href="#admin-main">Saltar al contenido</a>
 <nav class="dct-navbar dct-is-inverse" aria-label="Navegación principal de Atlas">
   <a class="dct-navbar-brand" href="/">Atlas</a>
-  <button class="dct-button dct-navbar-toggle" id="admin-menu-toggle" type="button" hidden aria-expanded="true" aria-controls="admin-menu">Menú</button>
+  <button class="dct-button dct-navbar-toggle" type="button" hidden aria-expanded="true" aria-controls="admin-menu">Menú</button>
   <div class="dct-navbar-menu" id="admin-menu">
     <a class="dct-navbar-item" href="/panel" aria-current="page">Panel</a>
     <a class="dct-navbar-item" href="/proyectos">Proyectos</a>
@@ -432,25 +505,6 @@ Combina navegación global inversa, menú local y contenido en un orden DOM úti
     <p class="dct-subtitle">Pedidos, capacidad y riesgos del equipo.</p>
   </main>
 </div>
-<script>
-  const adminToggle = document.querySelector("#admin-menu-toggle");
-  const adminMenu = document.querySelector("#admin-menu");
-  const adminDesktop = window.matchMedia("(min-width: 64rem)");
-
-  function syncAdminMenu(desktop) {
-    adminToggle.hidden = desktop;
-    adminMenu.hidden = !desktop;
-    adminToggle.setAttribute("aria-expanded", String(desktop));
-  }
-
-  syncAdminMenu(adminDesktop.matches);
-  adminDesktop.addEventListener("change", (event) => syncAdminMenu(event.matches));
-  adminToggle.addEventListener("click", () => {
-    const expanded = adminToggle.getAttribute("aria-expanded") === "true";
-    adminMenu.hidden = expanded;
-    adminToggle.setAttribute("aria-expanded", String(!expanded));
-  });
-</script>
 ```
 
 ## Panel de filtros responsive

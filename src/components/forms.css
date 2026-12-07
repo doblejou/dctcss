@@ -80,11 +80,6 @@
     background-color: var(--dct-color-surface-subtle);
   }
 
-  :where(.dct-input, .dct-textarea, .dct-select):disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-
   .dct-field.dct-is-error :is(.dct-input, .dct-textarea, .dct-select) {
     background-color: var(--dct-color-danger-soft);
     border-color: var(--dct-color-danger);
@@ -121,11 +116,6 @@
     margin-block-start: 0.2em;
   }
 
-  :where(.dct-choice:has(> input:disabled)) {
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-
   :where(.dct-input-group) { align-items: stretch; display: flex; min-inline-size: 0; }
   :where(.dct-input-group > :is(.dct-input, .dct-select, .dct-input-addon)) { border-radius: 0; margin-inline-start: -1px; }
   :where(.dct-input-group > :first-child) { border-end-start-radius: var(--dct-radius-md); border-start-start-radius: var(--dct-radius-md); margin-inline-start: 0; }
@@ -137,7 +127,6 @@
   :where(.dct-switch > input[type="checkbox"][role="switch"])::before { background: var(--dct-color-surface); block-size: 1.125rem; border-radius: 50%; box-shadow: var(--dct-shadow-sm); content: ""; display: block; inline-size: 1.125rem; transition: margin-inline-start var(--dct-duration-fast) var(--dct-easing-standard); }
   :where(.dct-switch > input[type="checkbox"][role="switch"]:checked) { background: var(--dct-color-accent); }
   :where(.dct-switch > input[type="checkbox"][role="switch"]:checked)::before { margin-inline-start: 1.25rem; }
-  :where(.dct-switch:has(> input:disabled)) { cursor: not-allowed; opacity: 0.6; }
   :where(.dct-switch > input:disabled) { cursor: not-allowed; }
 
   @media (forced-colors: active) {
@@ -150,8 +139,14 @@
 
   :where(.dct-file) { background: var(--dct-color-surface); border: 1px solid var(--dct-color-border); border-radius: var(--dct-radius-md); color: var(--dct-color-text-muted); inline-size: 100%; min-block-size: var(--dct-control-height); padding: var(--dct-control-gap); transition: background-color var(--dct-duration-fast) var(--dct-easing-standard), border-color var(--dct-duration-fast) var(--dct-easing-standard); }
   :where(.dct-file)::file-selector-button { background: var(--dct-color-surface-subtle); border: 1px solid var(--dct-color-border); border-radius: var(--dct-radius-sm); color: var(--dct-color-text); cursor: pointer; font: inherit; font-weight: var(--dct-font-weight-bold); margin-inline-end: var(--dct-control-gap); padding-block: var(--dct-control-padding-block); padding-inline: var(--dct-control-padding-inline); }
-  :where(.dct-file:disabled) { cursor: not-allowed; opacity: 0.6; }
   :where(.dct-file:disabled)::file-selector-button { cursor: not-allowed; }
+
+  :where(.dct-input, .dct-textarea, .dct-select):disabled,
+  :where(.dct-choice:has(> input:disabled), .dct-switch:has(> input:disabled), .dct-file:disabled)
+  {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 
   @media (hover: hover) {
     :where(.dct-file:hover:not(:disabled)) { border-color: var(--dct-color-border-strong); }

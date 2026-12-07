@@ -5,9 +5,10 @@ declare(strict_types=1);
 $page = [
     'slug' => 'ejemplos',
     'title' => 'Ejemplos de interfaces con CSS nativo',
-    'description' => 'Compara dos formas de presentar los mismos pedidos y explora componentes, formularios y patrones de interfaz con dctcss.',
+    'description' => 'Compara cómo organizar pedidos y pulir una pantalla de ajustes. Explora componentes, formularios y patrones de interfaz con dctcss.',
     'index' => [
         'comparacion-pedidos' => 'Del panel a la cola de trabajo',
+        'ajustes-pulidos' => 'Pulir una pantalla de ajustes',
         'componentes' => 'Componentes',
         'formularios' => 'Formularios',
         'diseno-y-navegacion' => 'Diseño y navegación',
@@ -18,6 +19,7 @@ $page = [
 ];
 $page['content'] = static function (): void {
     require __DIR__ . '/../gallery/order-comparison.php';
+    require __DIR__ . '/../gallery/settings-comparison.php';
     require __DIR__ . '/../gallery/components.php';
     require __DIR__ . '/../gallery/forms.php';
 ?>

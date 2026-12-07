@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.6.8 - 2026-12-08
+
+- Corregida la receta de confirmación con diálogo: cancelar con Escape tras reabrirlo ya no reutiliza la confirmación anterior.
+- Simplificada la skill: el manifiesto centraliza el inventario de API y las recetas comparten un único ejemplo de navegación responsive.
+- Ampliada la guía de diseño y pulido con una ficha visual reutilizable, criterios para priorizar el primer pantallazo móvil y comparativas de pedidos y ajustes en la galería.
+- Los ejemplos de la documentación y el validador distribuible usan las mismas reglas de contratos HTML. Sin cambios en la API CSS ni en los mínimos de navegador.
+
 ## 1.6.7 - 2026-12-07
 
 - La skill orienta el diseño de pantallas nuevas desde la tarea principal y ayuda a conservar la jerarquía y los flujos de las pantallas existentes.

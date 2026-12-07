@@ -18,7 +18,7 @@ Los navegadores basados en Chromium, incluidos Edge y Android WebView, deben usa
 | Firefox 125 | Firefox 153.0 | Correcto | Correcto |
 | Safari 17.0 | WebKit 26.5 | Correcto | Correcto |
 
-`make check` ejecuta `scripts/recipes-check.cjs` cuando está disponible Playwright. La prueba abre la página generada sin JavaScript: verifica dos anchos de contenedor en la misma ventana, una columna en móvil con texto al 200% sin desbordamiento horizontal y dos grupos de `details` independientes manejados con teclado.
+`make check` ejecuta `scripts/recipes-check.cjs` cuando está disponible Playwright. En la página generada sin JavaScript, verifica dos anchos de contenedor en la misma ventana, una columna en móvil con texto al 200% sin desbordamiento horizontal y dos grupos de `details` independientes manejados con teclado. También prueba los ejemplos interactivos de las recetas: dos menús independientes al cruzar el breakpoint y un diálogo que no conserva una confirmación anterior al cancelar con Escape.
 
 Las recetas son optativas. Sin consultas de contenedor se aplica la cuadrícula base de una columna; si se ignora `details[name]`, cada panel se abre y cierra por separado. Estas degradaciones son las previstas por el marcado y el CSS. En esta revisión no se ejecutaron las versiones mínimas, Safari de distribución ni pruebas manuales con lector de pantalla.
 
@@ -43,4 +43,4 @@ El framework no transpila CSS, no incluye polyfills ni distribuye JavaScript. La
 
 Durante 1.x, clases, tokens, atributos requeridos y nombres de artefacto permanecen compatibles. Las adiciones usan versiones menores, las correcciones versiones patch y los cambios incompatibles requieren una versión mayor.
 
-`1.6.7` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la navbar inversa, la elevación de tablas, la elevación hover de botones y el validador son ampliaciones opcionales. La protección de ajuste de texto en tablas y badges no eleva los mínimos de navegador. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.
+`1.6.8` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la navbar inversa, la elevación de tablas, la elevación hover de botones y el validador son ampliaciones opcionales. La protección de ajuste de texto en tablas y badges no eleva los mínimos de navegador. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.

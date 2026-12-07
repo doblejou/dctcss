@@ -12,30 +12,26 @@ function markdown_section(string $contents, string $heading, string $label): str
     return $matches[1][0];
 }
 
-function validate_references(string $root, string $directory, string $version): void
+function validate_references(string $root, string $directory): void
 {
-    exact_set(directory_entries($directory), ['dctcss-api.json', 'RECIPES.md', 'CHANGELOG.md'], 'Skill references');
-    foreach (['dctcss-api.json', 'RECIPES.md', 'CHANGELOG.md'] as $name) {
-        if (!is_file("$directory/$name") || is_link("$directory/$name")) {
+    $sources = array();
+    $sources['dctcss-api.json'] = 'src/dctcss-api.json';
+    $sources['RECIPES.md'] = 'docs/RECIPES.md';
+    $sources['CHANGELOG.md'] = 'CHANGELOG.md';
+
+    exact_set(directory_entries($directory), array_keys($sources), 'Skill references');
+    foreach ($sources as $name => $source)
+    {
+        $reference = "$directory/$name";
+        if (!is_file($reference) || is_link($reference))
+        {
             fail("Skill reference must be a regular file: $name");
         }
-    }
-    if (read_file("$directory/dctcss-api.json") !== read_file("$root/src/dctcss-api.json")) {
-        fail('The skill API reference differs from its source.');
-    }
-    if (read_file("$directory/RECIPES.md") !== read_file("$root/docs/RECIPES.md")) {
-        fail('The skill recipes reference differs from its source.');
-    }
-    if (read_file("$directory/CHANGELOG.md") !== read_file("$root/CHANGELOG.md")) {
-        fail('The skill changelog reference differs from its source.');
-    }
-    try {
-        $api = json_decode(read_file("$directory/dctcss-api.json"), true, 512, JSON_THROW_ON_ERROR);
-    } catch (JsonException $error) {
-        fail("Invalid skill API reference JSON: {$error->getMessage()}");
-    }
-    if (!is_array($api) || ($api['version'] ?? null) !== $version) {
-        fail('The skill API reference version is stale.');
+
+        if (read_file($reference) !== read_file("$root/$source"))
+        {
+            fail("Skill reference $name differs from its source: $source");
+        }
     }
 }
 
@@ -72,9 +68,10 @@ function validate_skill(string $path, string $referencesDirectory, array $manife
             fail("Skill contains an active dist reference link: $target");
         }
     }
-    foreach (['classNames', 'modifierNames', 'tokens', 'animations', 'attributeNames'] as $section) {
+    foreach (['classNames', 'modifierNames', 'animations', 'attributeNames'] as $section) {
         foreach ($manifest[$section] as $name) {
-            if (!str_contains($skill, $name)) {
+            $pattern = '/(?<![\w-])' . preg_quote(ltrim($name, '.'), '/') . '(?![\w-])/';
+            if (preg_match($pattern, $skill) !== 1) {
                 fail("Skill does not cover $name.");
             }
         }
@@ -84,11 +81,24 @@ function validate_skill(string $path, string $referencesDirectory, array $manife
             fail("Skill does not document unavailable API: $name");
         }
     }
-    preg_match_all('/^```html\R(.*?)^```$/ms', $skill, $htmlFences);
-    foreach ($htmlFences[1] as $index => $html) {
-        validate_copyable_snippet($html, $manifest, 'Skill HTML block ' . ($index + 1));
-    }
+    validate_markdown_html_blocks($skill, $manifest, 'Skill');
     validate_documented_api($skill, $manifest, 'Skill');
+}
+
+################################################
+#
+#  validate_markdown_html_blocks
+#
+#  Valida el marcado copiable de los bloques HTML de un documento.
+#
+################################################
+function validate_markdown_html_blocks(string $contents, array $manifest, string $label): void
+{
+    preg_match_all('/^```html\R(.*?)^```$/ms', $contents, $htmlFences);
+    foreach ($htmlFences[1] as $index => $html)
+    {
+        validate_copyable_snippet($html, $manifest, "$label HTML block " . ($index + 1));
+    }
 }
 
 function validate_recipe_contracts(string $contents, array $manifest, string $version): void
@@ -106,10 +116,7 @@ function validate_recipe_contracts(string $contents, array $manifest, string $ve
             fail("Recipes contract is missing: $label.");
         }
     }
-    preg_match_all('/^```html\R(.*?)^```$/ms', $contents, $htmlFences);
-    foreach ($htmlFences[1] as $index => $html) {
-        validate_copyable_snippet($html, $manifest, 'Recipes HTML block ' . ($index + 1));
-    }
+    validate_markdown_html_blocks($contents, $manifest, 'Recipes');
     if (version_compare($version, '1.4.0', '<')) {
         return;
     }

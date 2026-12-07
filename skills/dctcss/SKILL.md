@@ -1,25 +1,22 @@
 ---
 name: dctcss
-description: Usa dctcss 1.6.7 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
+description: Usa dctcss 1.6.8 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
 ---
 
-# dctcss 1.6.7
+# dctcss 1.6.8
 
-Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación. `references/dctcss-api.json`, con `schemaVersion: 2`, inventaría la API, `references/RECIPES.md` contiene composiciones completas y `references/CHANGELOG.md` permite evaluar actualizaciones.
+Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 
 La unidad instalable es la carpeta completa `skills/dctcss/`, incluidos `SKILL.md`, `LICENSE` y `references/`. Copiar solo este Markdown es una instalación incompleta.
-
-El inventario `attributes` del manifiesto no es una lista blanca de HTML. Solo enumera atributos requeridos o restringidos por contratos de dctcss; usa con normalidad atributos semánticos como `type`, `name`, `autocomplete`, `action`, `method`, `accept`, `checked`, `rows` o `placeholder` cuando corresponda.
 
 ## Flujo operativo
 
 1. Lee las reglas de decisión de esta skill antes de generar marcado.
 2. Para una pantalla nueva, sigue «Diseña desde la tarea». Si te piden revisar o pulir una existente, sigue «Revisa o pule una pantalla». Para cualquier otra edición, conserva el sistema visual, la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
-3. Consulta `references/dctcss-api.json` cuando necesites confirmar nombres, elementos, ancestros, hijos, atributos o modificadores. No necesitas leerlo completo para tareas pequeñas.
+3. Usa el inventario `references/dctcss-api.json` (`schemaVersion: 2`) para confirmar qué API existe y qué marcado exige. No necesitas leerlo completo para tareas pequeñas.
 4. Consulta `references/RECIPES.md` para composiciones completas y `references/CHANGELOG.md` antes de actualizar una versión instalada.
-5. Genera solo API inventariada.
-6. Si quieres comprobar el HTML, usa el validador de la distribución. Si no lo tienes, puedes obtener `dctcss-validate.php` de los adjuntos de la [release de GitHub](https://github.com/doblejou/dctcss/releases) que coincida con tu versión de dctcss. Desde la carpeta de la skill, ejecuta `php ruta/al/dctcss-validate.php --manifest references/dctcss-api.json ruta/al/html`.
-7. Ejecuta el checklist de salida antes de entregar el resultado.
+5. Valida el HTML con el CLI de la distribución cuando esté disponible. Si te falta, puedes obtener `dctcss-validate.php` de la [release de GitHub](https://github.com/doblejou/dctcss/releases) correspondiente a tu versión. Desde la carpeta de la skill, ejecuta `php ruta/al/dctcss-validate.php --manifest references/dctcss-api.json ruta/al/html`.
+6. Ejecuta el checklist de salida antes de entregar el resultado.
 
 ## Diseña desde la tarea
 
@@ -27,6 +24,23 @@ Antes de elegir un layout, completa esta frase con lo que sabes del proyecto: **
 
 - **Pantalla de trabajo:** da prioridad a aquello que se consulta o modifica: una cola, tabla, agenda o formulario. Si la tarea es desbloquear pedidos, muestra qué los retiene y qué se puede hacer por cada uno. Usa cifras de resumen solo si ayudan a decidir; un saludo y tres indicadores no son un punto de partida obligatorio.
 - **Página pública:** muestra lo que el visitante viene a consultar o usar, y pon la acción en su contexto. Para reservar una clase, el horario y las plazas disponibles pueden llevar la página. Para descargar una herramienta, un ejemplo de su salida puede explicar más que tres bloques de ventajas.
+
+Si hay dos flujos plausibles, compara qué decisión facilita cada composición. Una cola por hora ayuda a quien resuelve todos los pedidos; agrupar por causa ayuda si distintos equipos se los reparten. Consulta «Cola o grupos para pedidos retenidos» en `references/RECIPES.md`.
+
+**Primer pantallazo:** abre la pantalla al ancho móvil objetivo, sin desplazarla. Comprueba si se ve el primer dato que permite decidir y dónde actuar: el bloqueo y el enlace del primer pedido, el primer ajuste editable o el horario y el itinerario de una visita. Si quedan debajo de una cabecera decorativa, acorta la cabecera. Con zoom o texto ampliado, conserva el orden y deja que se desplace el contenido; no fuerces que quepa recortándolo.
+
+### Ficha visual de la aplicación
+
+Busca primero los tokens, estilos o documentos de diseño del proyecto. Si ya establecen una identidad, úsala como ficha y conserva sus decisiones. Si partes de cero y vas a diseñar varias pantallas, puedes anotar estas cuatro decisiones en un documento propio del proyecto:
+
+| Decisión | Qué anotar |
+|---|---|
+| Tipografía | Familia existente o de sistema y cómo se distinguen título, texto y datos. |
+| Densidad | Dónde conviene la densidad cómoda y qué zonas de trabajo necesitan la compacta. |
+| Color | Qué indica el acento y cómo se distinguen los estados también mediante texto. |
+| Superficies | Qué puede separarse con espacio o una línea y cuándo hace falta una tarjeta. |
+
+Usa la ficha para mantener coherencia entre pantallas, no para repetir el layout. Documenta solo decisiones que la aplicación vaya a reutilizar.
 
 ### Señales de diseño genérico
 
@@ -37,7 +51,7 @@ Antes de elegir un layout, completa esta frase con lo que sabes del proyecto: **
 | Indicadores, sombras o acentos que compiten con la tarea | Destaca el dato que cambia la siguiente decisión y reserva el énfasis para las acciones y estados que lo necesitan. Usa espacio o un separador antes de añadir otro recuadro. |
 | Botones como «Ver más» o «Continuar» en lugares intercambiables | Nombra el destino o la acción cuando se conozca: «Revisar inventario» o «Reintentar carga». |
 
-Usa los nombres, datos e imágenes que aporta el proyecto. Si faltan, omite la afirmación o identifica los datos como ejemplo. No inventes métricas, testimonios ni confirmaciones: si un envío no está conectado, deja claro qué hace la demo y no muestres un éxito.
+Usa los nombres, datos e imágenes que aporta el proyecto. Si faltan, omite la afirmación o identifica los datos como ejemplo. No inventes métricas, testimonios ni confirmaciones: si un envío no está conectado, deja claro qué hace la demo y no muestres un éxito. Si no hay imágenes, deja que lo útil lleve la página: muestra el horario, un ejemplo o el itinerario antes de ocupar el primer pantallazo con una ilustración.
 
 **Test del intercambio:** imagina la pantalla con el nombre de otro producto. Si la composición, los títulos y las acciones siguen encajando igual, cambia al menos una decisión que importe para la tarea, como qué aparece primero o dónde se actúa. La navegación y los controles familiares pueden seguir siéndolo; variar solo el color no resuelve el problema.
 
@@ -46,8 +60,8 @@ Usa los nombres, datos e imágenes que aporta el proyecto. Si faltan, omite la a
 Si el encargo es una auditoría, entrega los hallazgos sin editar archivos. Si te piden pulir la pantalla, aplica cambios locales dentro del sistema visual existente; si hace falta recomponerla, explica por qué antes de ampliar el alcance.
 
 1. **Mira la pantalla como llega al usuario.** Revisa el primer pantallazo y el resto en móvil y escritorio. Antes de leer el código, identifica para qué sirve, dónde empezarías y qué parte parece intercambiable con cualquier otra pantalla. Si solo tienes el código, distingue lo que verificaste de lo que requeriría verla en navegador.
-2. **Prioriza hasta tres hallazgos.** Empieza por los que impidan ver información o completar la tarea. Para cada uno, indica dónde aparece, a quién afecta, en qué tamaño ocurre si es relevante y qué cambio concreto lo resolvería. Señala una decisión de la pantalla que merezca conservarse.
-3. **Si vas a editar, anota primero lo que debe seguir funcionando.** Conserva destinos, datos, formularios (incluidos su método, nombres y estados), acciones, selectores usados por scripts y pruebas, y recorrido del foco. Usa los tokens y patrones del proyecto antes de añadir estilos propios.
+2. **Prioriza hasta tres hallazgos.** Empieza por los que impidan ver información o completar la tarea. Si un encabezado promocional deja la primera fila de trabajo fuera de vista en móvil, reduce el encabezado. Si un rótulo, un icono o una ilustración solo repiten lo que ya dice el título, prueba a quitarlos. Para cada hallazgo, indica dónde aparece, en qué tamaño ocurre si es relevante y qué cambio concreto lo resolvería. Señala una decisión que merezca conservarse.
+3. **Si vas a editar, anota primero lo que debe seguir funcionando.** Conserva destinos, datos, formularios (incluidos su método, nombres y estados), acciones, selectores usados por scripts y pruebas, y recorrido del foco. Un dato informativo no se convierte en un control editable para rellenar la interfaz: comprueba que la aplicación admite el cambio. Usa los tokens y patrones del proyecto antes de añadir estilos propios.
 4. **Compara el antes y el después.** Comprueba en ambos tamaños que la tarea es más clara y que los recorridos afectados siguen funcionando. Ejecuta las pruebas disponibles y el validador para el HTML resultante cuando corresponda. Indica qué se verificó en navegador.
 
 ## Matriz de decisión
@@ -91,7 +105,7 @@ Toda API propia lleva `dct-`: clases `.dct-*`, tokens `--dct-*`, atributos `data
 
 ## Recetas autoritativas
 
-Consulta `references/RECIPES.md` para copiar composiciones completas de formulario, tabla responsive, lista compacta, navbar, diálogo, encabezado de página, dashboard, empty state, actividad, ajustes compactos, shell administrativo, panel de filtros, formulario móvil sticky e icon button. Sus clases `app-*`, CSS y scripts de aplicación no amplían la API de dctcss. Toolbar, page header, KPI, panel, actividad y empty state no son componentes estables: no los renombres con `dct-*`.
+Las clases `app-*`, el CSS y los scripts de `references/RECIPES.md` pertenecen a la aplicación. Usa esas composiciones para toolbar, encabezado de página, KPI, panel, lista de actividad y empty state: no existen `.dct-toolbar`, `.dct-page-header`, `.dct-kpi`, `.dct-panel`, `.dct-activity-list` ni `.dct-empty-state`.
 
 Para detectar actualizaciones, compara la versión instalada con el campo `version` de `/release.json`. Revisa después `references/CHANGELOG.md` o `/changelog.html` y ejecuta las pruebas de la aplicación antes de sustituir el CSS. Las URLs `/downloads/*` son `latest`: no actualices automáticamente producción ni las trates como artefactos históricos inmutables.
 
@@ -109,19 +123,7 @@ Sobrescribe tokens desde CSS de aplicación:
 
 Sin atributo se usa claro y se respeta `prefers-color-scheme: dark`. Fija un contexto con `data-dct-theme="light"` o `data-dct-theme="dark"`; la aplicación cambia y persiste el atributo si ofrece selector de tema.
 
-Tokens de superficie y borde: `--dct-color-background`, `--dct-color-surface`, `--dct-color-surface-subtle`, `--dct-color-surface-raised`, `--dct-color-surface-hover`, `--dct-color-border`, `--dct-color-border-subtle`, `--dct-color-border-strong`.
-
-Tokens de contenido y estado: `--dct-color-text`, `--dct-color-text-muted`, `--dct-color-accent`, `--dct-color-accent-hover`, `--dct-color-accent-soft`, `--dct-color-accent-contrast`, `--dct-color-danger`, `--dct-color-danger-hover`, `--dct-color-danger-soft`, `--dct-color-danger-contrast`, `--dct-color-success`, `--dct-color-success-soft`, `--dct-color-success-contrast`, `--dct-color-info`, `--dct-color-info-soft`, `--dct-color-info-contrast`, `--dct-color-warning`, `--dct-color-warning-soft`, `--dct-color-warning-contrast`, `--dct-color-focus`.
-
-Tokens tipográficos: `--dct-font-family-sans`, `--dct-font-family-mono`, `--dct-font-size-sm`, `--dct-font-size-base`, `--dct-font-size-lg`, `--dct-font-size-xl`, `--dct-font-size-2xl`, `--dct-font-size-3xl`, `--dct-font-weight-normal`, `--dct-font-weight-medium`, `--dct-font-weight-bold`, `--dct-line-height-tight`, `--dct-line-height-base`, `--dct-line-height-relaxed`, `--dct-content-measure`.
-
-Tokens estructurales: `--dct-space-1`, `--dct-space-2`, `--dct-space-3`, `--dct-space-4`, `--dct-space-5`, `--dct-space-6`, `--dct-radius-sm`, `--dct-radius-md`, `--dct-radius-lg`, `--dct-focus-width`, `--dct-focus-offset`, `--dct-shadow-sm`, `--dct-shadow-md`, `--dct-shadow-lg`, `--dct-duration-fast`, `--dct-duration-normal`, `--dct-easing-standard`.
-
-Tokens de densidad: `--dct-control-height`, `--dct-control-padding-block`, `--dct-control-padding-inline`, `--dct-control-gap`, `--dct-panel-padding`, `--dct-navigation-padding-block`, `--dct-navigation-padding-inline`.
-
-Tokens de navbar inversa: `--dct-navbar-inverse-background`, `--dct-navbar-inverse-text`, `--dct-navbar-inverse-text-muted`, `--dct-navbar-inverse-hover`. Personalízalos juntos y conserva contraste de texto, hover, activo, botones y foco.
-
-Tokens de layout y componentes: `--dct-container-max`, `--dct-container-gutter`, `--dct-stack-gap`, `--dct-cluster-gap`, `--dct-cluster-align`, `--dct-cluster-justify`, `--dct-grid-min`, `--dct-grid-gap`, `--dct-card-padding`, `--dct-card-gap`, `--dct-card-media-ratio`, `--dct-table-min`, `--dct-table-cell-padding`.
+Consulta la sección `tokens` del manifiesto para obtener los nombres exactos.
 
 Personaliza grupos coherentes, no un estado aislado. Si cambias el acento, revisa también hover, soft, contrast y focus; si cambias superficies, revisa fondo, surface, subtle, raised, hover y los tres bordes; si cambias densidad, conserva alturas y paddings coherentes entre controles, paneles y navegación.
 
@@ -225,8 +227,6 @@ Usa `button.dct-button` para acciones y `a.dct-button` para navegación. Variant
 ```
 
 ```html
-<button class="dct-button dct-is-primary" type="button">Guardar</button>
-<a class="dct-button dct-is-secondary" href="/documentacion">Documentación</a>
 <button class="dct-button dct-is-fullwidth-mobile" type="button">Continuar</button>
 <button class="dct-button dct-is-primary dct-is-loading" type="button" aria-busy="true" disabled>Guardando</button>
 ```
@@ -345,31 +345,7 @@ Usa una sola línea (`white-space: nowrap` predeterminado). Las etiquetas largas
 
 Usa `dialog.dct-dialog` con nombre mediante `aria-label` o `aria-labelledby`. `.dct-dialog-header` contiene `.dct-dialog-title`; `.dct-dialog-body` y `.dct-dialog-actions` son partes directas del diálogo.
 
-```html
-<button class="dct-button dct-is-danger" id="delete-project" type="button">Eliminar proyecto</button>
-<dialog class="dct-dialog" id="delete-dialog" aria-labelledby="delete-title">
-  <header class="dct-dialog-header"><h2 class="dct-dialog-title" id="delete-title">Eliminar proyecto</h2></header>
-  <div class="dct-dialog-body"><p>Esta acción no se puede deshacer.</p></div>
-  <form class="dct-dialog-actions" method="dialog">
-    <button class="dct-button" type="submit" value="cancel">Cancelar</button>
-    <button class="dct-button dct-is-danger" type="submit" value="confirm">Eliminar</button>
-  </form>
-</dialog>
-<script>
-  const deleteTrigger = document.querySelector("#delete-project");
-  const deleteDialog = document.querySelector("#delete-dialog");
-
-  deleteTrigger.addEventListener("click", () => deleteDialog.showModal());
-  deleteDialog.addEventListener("close", () => {
-    if (deleteDialog.returnValue === "confirm") {
-      // Ejecuta aquí la eliminación desde la aplicación.
-    }
-    deleteTrigger.focus();
-  });
-</script>
-```
-
-La aplicación llama a `showModal()`/`close()`, procesa `returnValue` y devuelve explícitamente el foco al disparador cuando se cierra. No sustituyas el elemento nativo por un `div` visual. Consulta la receta completa para el script requerido.
+La aplicación abre el diálogo con `showModal()`, restablece y procesa `returnValue` y devuelve el foco al disparador al cerrar. Copia el marcado y el script de «Confirmación con diálogo» en `references/RECIPES.md`.
 
 ### Disclosure y accordion
 
@@ -408,7 +384,7 @@ La aplicación gestiona datos, acciones y apertura programática. No uses popove
 - `.dct-field-group`: `div` que distribuye fields.
 - `fieldset.dct-fieldset`: requiere `legend.dct-legend`.
 - `label.dct-label`: asocia `for` con el `id` del control.
-- `.dct-help`: `p` o `div`; enlaza instrucciones necesarias con `aria-describedby`.
+- `.dct-help`: `p` o `div` con `id`; enlaza las instrucciones necesarias desde el control con `aria-describedby`.
 - `input.dct-input`: solo `text`, `email`, `password`, `search`, `url`, `tel`, `number`, `date`, `time`, `datetime-local`.
 - `textarea.dct-textarea` y `select.dct-select`: controles nativos correspondientes.
 - `label.dct-choice`: contiene directamente checkbox o radio; radios relacionados usan fieldset, legend y `name` común.
@@ -469,39 +445,9 @@ Aplica `.dct-is-error` o `.dct-is-success` a `.dct-field`, nunca al control. Err
 
 `nav.dct-navbar` requiere nombre accesible mediante `aria-label` o `aria-labelledby`. `.dct-navbar-brand`, `.dct-navbar-toggle` y `.dct-navbar-menu` van dentro; `.dct-navbar-item` y `.dct-navbar-actions` van dentro del menú. El toggle requiere también `.dct-button`, `type="button"`, `aria-expanded` y `aria-controls` dirigido al `id` del menú. Aplica `.dct-is-inverse` únicamente al nav para una superficie oscura de alto contraste.
 
-```html
-<nav class="dct-navbar dct-is-inverse" aria-label="Navegación principal">
-  <a class="dct-navbar-brand" href="/">Producto</a>
-  <button class="dct-button dct-navbar-toggle" id="main-menu-toggle" type="button" hidden aria-expanded="true" aria-controls="main-menu">Menú</button>
-  <div class="dct-navbar-menu" id="main-menu">
-    <a class="dct-navbar-item" href="/dashboard" aria-current="page">Dashboard</a>
-    <div class="dct-navbar-actions"><a class="dct-button dct-is-primary" href="/proyectos/nuevo">Crear proyecto</a></div>
-  </div>
-</nav>
-<script>
-  const navbarToggle = document.querySelector("#main-menu-toggle");
-  const navbarMenu = document.querySelector("#main-menu");
-  const desktopNavbar = window.matchMedia("(min-width: 64rem)");
+El menú empieza visible y el toggle oculto para funcionar sin JavaScript. La aplicación sincroniza `hidden` y `aria-expanded` al iniciar, activar y cruzar `64rem`. Copia el marcado y el script de «Navbar interactiva» en `references/RECIPES.md`.
 
-  function syncNavbar(desktop) {
-    navbarToggle.hidden = desktop;
-    navbarMenu.hidden = !desktop;
-    navbarToggle.setAttribute("aria-expanded", String(desktop));
-  }
-
-  syncNavbar(desktopNavbar.matches);
-  desktopNavbar.addEventListener("change", (event) => syncNavbar(event.matches));
-  navbarToggle.addEventListener("click", () => {
-    const expanded = navbarToggle.getAttribute("aria-expanded") === "true";
-    navbarMenu.hidden = expanded;
-    navbarToggle.setAttribute("aria-expanded", String(!expanded));
-  });
-</script>
-```
-
-El menú empieza visible y el toggle oculto para funcionar sin JavaScript. La aplicación sincroniza `hidden` y `aria-expanded` al iniciar, activar y cruzar el breakpoint; CSS no mantiene estado accesible.
-
-La variante inversa cubre marca, enlaces, actual, botones, hover y foco. Si personalizas sus cuatro tokens, prueba todos esos estados en temas claro y oscuro; no intentes obtenerla sobrescribiendo selectores internos aislados.
+Personaliza juntos `--dct-navbar-inverse-background`, `--dct-navbar-inverse-text`, `--dct-navbar-inverse-text-muted` y `--dct-navbar-inverse-hover`. Comprueba marca, enlaces, enlace actual, botones, hover y foco en claro y oscuro.
 
 Los botones loading conservan el texto accesible aunque esté oculto visualmente. Dentro de la navbar inversa, los spinners neutros y secundarios usan `--dct-navbar-inverse-text`; primary y danger conservan sus tokens de contraste propios. Mantén `disabled` y `aria-busy="true"` mientras la aplicación ejecuta la acción.
 
@@ -551,20 +497,6 @@ Esta sección cubre exclusivamente atributos que dctcss requiere o restringe. No
 
 No todos los atributos inventariados se aplican a todos los componentes. Sigue el contrato de cada sección, usa identificadores únicos y completa el HTML con sus atributos semánticos ordinarios.
 
-## Responsabilidades y límites
-
-- La aplicación valida y envía formularios, gestiona archivos, evita envíos repetidos y sincroniza estados dinámicos.
-- La aplicación impide activación de enlaces disabled/loading, incluso desde handlers o código.
-- La aplicación inserta y retira mensajes, actualiza progress, ordena/pagina/selecciona tablas y genera URLs actuales.
-- La aplicación controla navbar, dialog y cualquier política programática de popover, incluido foco cuando corresponda.
-- Usa HTML semántico, nombres accesibles y texto que no dependa solo del color.
-- No elimines `:focus-visible` sin alternativa equivalente; prueba teclado, zoom, contenido largo, ambos temas y reduced motion.
-- `dctcss-validate.php` comprueba contratos estáticos, pero no sustituye validación HTML, contraste, teclado, comportamiento JavaScript ni pruebas en navegador.
-- No existe `.dct-dropdown`, no hay JavaScript distribuido y no existen familias de utilidades responsive fuera de display; `.dct-is-fullwidth-mobile` es un modificador exclusivo de botón.
-- No existen los componentes estables `.dct-toolbar`, `.dct-page-header`, `.dct-kpi`, `.dct-panel`, `.dct-activity-list` ni `.dct-empty-state`. Usa las recetas `app-*` y no inventes equivalentes `.dct-*`.
-- Métricas financieras, grids de filtros de doce columnas, cabeceras administrativas y barras de acciones sticky son composiciones de aplicación, no componentes del núcleo.
-- No inventes aliases, modificadores, tokens, atributos `data-dct-*` ni utilidades fuera del inventario.
-
 ## Checklist obligatorio de salida
 
 Antes de devolver código, comprueba:
@@ -575,25 +507,9 @@ Antes de devolver código, comprueba:
 - Existen labels, captions, legends, nombres accesibles y relaciones ARIA cuando corresponden.
 - Los estados no dependen solo del color.
 - `disabled`, `readonly`, `required`, `open` y otros estados nativos no se sustituyen por clases visuales.
-- El contenido tolera móvil, zoom y texto largo.
+- El contenido tolera móvil, zoom y texto largo. Comprueba contraste en ambos temas, teclado, foco visible y movimiento reducido.
 - Si se ha diseñado una pantalla nueva, la tarea se reconoce en los títulos, el contenido que destaca y la acción disponible; la pantalla supera el test del intercambio.
+- Si se pudo revisar una pantalla nueva en móvil, el primer dato útil y la acción o su entrada tienen prioridad sobre la cabecera decorativa.
 - La aplicación implementa los comportamientos que CSS no puede mantener.
-- El validador de contratos termina sin errores cuando está disponible, sin confundir ese resultado con una auditoría completa de accesibilidad.
-- No se inventan dropdowns, JavaScript del framework ni variantes responsive fuera del inventario.
+- El validador de contratos termina sin errores cuando está disponible. Comprueba por separado la validez del HTML, la accesibilidad y el comportamiento en navegador.
 - Solo se enlaza una variante CSS.
-
-## Inventario estable por categoría
-
-Layout: `.dct-container`, `.dct-stack`, `.dct-cluster`, `.dct-grid`, `.dct-sidebar-layout`, `.dct-sidebar`, `.dct-main`.
-
-Componentes y partes: `.dct-button`, `.dct-icon`, `.dct-content`, `.dct-display`, `.dct-title`, `.dct-subtitle`, `.dct-meta`, `.dct-message`, `.dct-message-icon`, `.dct-message-body`, `.dct-message-title`, `.dct-message-content`, `.dct-message-actions`, `.dct-card`, `.dct-card-media`, `.dct-card-body`, `.dct-card-title`, `.dct-card-subtitle`, `.dct-card-content`, `.dct-card-actions`, `.dct-table-wrap`, `.dct-table`, `.dct-table-caption`, `.dct-badge`, `.dct-progress`, `.dct-avatar`.
-
-Nativos: `.dct-dialog`, `.dct-dialog-header`, `.dct-dialog-title`, `.dct-dialog-body`, `.dct-dialog-actions`, `.dct-accordion`, `.dct-disclosure`, `.dct-disclosure-summary`, `.dct-disclosure-content`, `.dct-popover`.
-
-Formularios: `.dct-field`, `.dct-field-group`, `.dct-fieldset`, `.dct-legend`, `.dct-label`, `.dct-help`, `.dct-input`, `.dct-textarea`, `.dct-select`, `.dct-choice`, `.dct-input-group`, `.dct-input-addon`, `.dct-switch`, `.dct-file`.
-
-Navegación: `.dct-skip-link`, `.dct-breadcrumb`, `.dct-breadcrumb-list`, `.dct-breadcrumb-item`, `.dct-tabs`, `.dct-tabs-list`, `.dct-tab`, `.dct-pagination`, `.dct-pagination-list`, `.dct-pagination-link`, `.dct-navbar`, `.dct-navbar-brand`, `.dct-navbar-toggle`, `.dct-navbar-menu`, `.dct-navbar-item`, `.dct-navbar-actions`, `.dct-menu`, `.dct-menu-list`, `.dct-menu-item`.
-
-Modificadores: `.dct-is-primary`, `.dct-is-secondary`, `.dct-is-danger`, `.dct-is-info`, `.dct-is-warning`, `.dct-is-elevated`, `.dct-is-hover-elevated`, `.dct-is-inverse`, `.dct-is-small`, `.dct-is-medium`, `.dct-is-large`, `.dct-is-fullwidth`, `.dct-is-fullwidth-mobile`, `.dct-is-icon-only`, `.dct-is-loading`, `.dct-is-error`, `.dct-is-success`, `.dct-is-striped`, `.dct-is-hoverable`, `.dct-is-compact`, `.dct-is-numeric`, `.dct-is-selected`.
-
-Las utilidades estables son exclusivamente las enumeradas en la sección Utilidades. La animación estable es `dct-spin`.
