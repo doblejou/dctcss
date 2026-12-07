@@ -11,6 +11,15 @@ a [AGENTS.md](../AGENTS.md).
 Priorizar PHP nativo y las funcionalidades estándar del lenguaje antes que
 librerías externas.
 
+Priorizar el código fácil de leer y mantener, aunque ocupe más líneas. Si una
+expresión encadena varias operaciones y cuesta seguir qué hace cada una,
+separarla en pasos claros y dar nombres descriptivos a los resultados
+intermedios que ayuden a entender la lógica.
+
+Para operaciones sencillas sobre cadenas, preferir funciones nativas como
+`str_contains()`, `str_starts_with()` o `str_replace()`. Usar expresiones
+regulares cuando describan el patrón con más claridad que las alternativas.
+
 ## Framework
 
 Utilizar `dctfrw` como framework por defecto salvo que `APP.md` indique lo contrario.
@@ -18,6 +27,12 @@ Utilizar `dctfrw` como framework por defecto salvo que `APP.md` indique lo contr
 Cuando el proyecto utilice `dctfrw`, su skill debe estar disponible. Cargarlo y
 consultarlo antes de trabajar con el framework. Si no está disponible, avisar al
 usuario y no inferir sus convenciones ni su API.
+
+Solo en proyectos que utilicen `dctfrw`: antes de implementar una función
+propia, es obligatorio cargar y consultar el skill de `dctfrw` para comprobar
+si el framework ya ofrece un método de una clase o un helper que cubra la
+necesidad. Si el skill no resuelve la duda, revisar el código de la versión que
+usa el proyecto. Si existe una solución adecuada, reutilizarla.
 
 ## Formato
 

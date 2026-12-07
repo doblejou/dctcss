@@ -8,46 +8,36 @@ declaradas en [APP.md](../APP.md), conforme a [AGENTS.md](../AGENTS.md).
 
 ## Informe de cierre obligatorio
 
-Incluye el informe en la respuesta final de cada tarea, también si es una
-consulta, una revisión sin cambios o una tarea incompleta o bloqueada. Incluye
-todos los apartados siguientes con los nombres y el orden indicados. Si un
-apartado no tiene entradas, escribe `Sin entradas`, salvo donde se indique
-otro texto.
+Incluye un cierre breve en cada respuesta final, también en consultas y tareas
+incompletas o bloqueadas. Incluye siempre **Resultado**. Añade los demás
+apartados solo si tienen información que registrar.
 
 - **Resultado:** resume qué has completado y qué queda pendiente.
-- **Flujo de ejecución:** registra los pasos en orden de inicio e identifica
-  los que se ejecutaron en paralelo. Incluye cada llamada a una herramienta,
-  comando y ejecución de un script, aunque haya fallado. Identifica la
-  herramienta por su nombre, el comando tal como se ejecutó o el script por
-  su ruta o nombre. Incluye los argumentos relevantes, el resultado y el
-  tiempo transcurrido de cada ejecución. Si una llamada ejecutó un comando
-  o script, regístralo como subpaso con su propio resultado y duración. Añade
-  las demás acciones que contribuyeron al resultado.
-- **Documentos `.md` consultados:** enumera las rutas de los documentos que
-  usaste. Indica si los leíste durante la tarea o si los reutilizaste desde
-  el contexto.
-- **Skills utilizados:** enumera los skills que consultaste durante la tarea o
-  cuyas instrucciones reutilizaste desde el contexto. Distingue ambos casos.
+- **Flujo de ejecución:** registra en orden de inicio las herramientas, los
+  comandos y los scripts usados. Usa una línea por paso con su nombre o ruta,
+  resultado breve y duración. Agrupa las llamadas rutinarias consecutivas o en
+  paralelo por finalidad (p. ej., «3 lecturas de configuración (`read`)»).
+  Si ejecutas un archivo `.sh`, cita su ruta y registra el resultado y la
+  duración del script completo. No enumeres sus comandos internos; detalla
+  solo los comandos ejecutados directamente fuera del script.
+  Registra aparte los fallos que afectaron al resultado. Incluye los argumentos
+  solo si son necesarios para entender el paso. Detalla cada llamada si el
+  usuario o `APP.md` lo pide.
+- **Documentos y skills:** indica en una línea las rutas de los documentos
+  `.md` y los nombres de los skills usados. Marca los reutilizados del contexto.
 - **Ficheros afectados:** enumera los archivos creados, modificados o eliminados
-  y resume el cambio en cada uno.
-- **Herramientas de sistema no encontradas:** incluye solo las herramientas
-  cuya ausencia hayas comprobado. Indica cómo lo comprobaste y qué tareas o
-  validaciones se vieron afectadas. Si encontraste la herramienta pero falló
-  al ejecutarla o no pudiste ejecutarla, anótalo en el flujo. Si no comprobaste
-  la disponibilidad de ninguna, escribe `Disponibilidad no comprobada`.
-- **Validaciones:** resume qué quedó verificado y con qué limitaciones.
-  Remite al paso correspondiente del flujo si ya consta allí el resultado.
-  Indica las comprobaciones pendientes que afecten a la confianza en el
-  resultado.
+  y resume los cambios sin repetir el resultado.
+- **Validaciones y limitaciones:** indica qué quedó verificado, qué comprobación
+  queda pendiente y qué herramientas cuya ausencia comprobaste limitaron el
+  trabajo. Si el resultado de una comprobación ya consta en el flujo, remite a
+  ese paso.
 
 ## Reglas del registro
 
-- Separa las propuestas de las acciones realizadas.
-- Expresa las duraciones medidas en `ms`, `s` o `min`. Usa el dato de la
-  herramienta o una medición directa. Escribe `No medido` si no dispones de
-  ese dato. Si incluyes un total, mídelo del inicio al fin del flujo.
+- Usa las duraciones medidas que ya tengas (`ms`, `s` o `min`). Si no hay
+  medición, escribe `No medido`. Para un grupo o para el flujo completo, usa
+  el tiempo transcurrido del inicio al fin; no sumes tiempos solapados ni
+  hagas llamadas adicionales solo para rellenar el informe.
 - Omite o enmascara secretos, credenciales y argumentos sensibles.
-- Guarda el informe también en un archivo solo si lo exige una instrucción
-  explícita o una regla documentada del proyecto.
-
-Antes de responder, revisa el informe con estas reglas y corrige las omisiones.
+- Guarda el informe en un archivo solo si una instrucción explícita o una regla
+  del proyecto lo exige.

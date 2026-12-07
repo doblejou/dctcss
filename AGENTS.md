@@ -25,6 +25,22 @@ ausente y no inferir su contenido.
 - Si dos documentos compartidos presentan un conflicto que `APP.md` no resuelve,
   solicitar aclaración para resolverlo en `APP.md`.
 
+## Comunicación durante la tarea
+
+Da actualizaciones breves a medida que avanzas: cuenta qué estás revisando,
+modificando o ejecutando y con qué propósito. Menciona los comandos
+relevantes y resume sus resultados cuando ayuden a entender el siguiente paso.
+En tareas largas, informa del progreso entre etapas sin esperar al resumen
+final. Agrupa las lecturas, búsquedas y demás operaciones rutinarias.
+
+## Herramientas auxiliares
+
+Si necesitas una herramienta auxiliar, comprueba primero si ya está instalada.
+Si falta, búscala con el gestor de paquetes del entorno. Si la encuentras, pide
+al propietario del proyecto que la instale e indica el nombre del paquete y para
+qué lo necesitas. Si no la encuentras o el entorno no tiene gestor de paquetes,
+consulta con el propietario antes de recurrir a otra fuente.
+
 ## Personalización
 
 No modificar `.ai-rules/` ni este fichero para adaptar las reglas al proyecto.

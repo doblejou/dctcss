@@ -76,6 +76,9 @@ Instala Gitleaks (probado con 8.16.0). En cada clon ejecuta una vez
 Si ya usas hooks propios, integra ambos antes de cambiar esa configuración.
 Cada commit analiza los cambios preparados y cada push el historial. Un hallazgo
 o un fallo del escáner bloquea la operación; los resultados se redactan.
+Los hooks y la publicación usan `scripts/check-secrets.sh`. Para revisar
+las salidas manualmente desde la raíz, ejecuta
+`sh scripts/check-secrets.sh artifacts public dist`.
 
 Para publicar los enlaces locales de `.ai-rules/` como ficheros normales:
 

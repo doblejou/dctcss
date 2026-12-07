@@ -18,7 +18,7 @@ invalid=$(find "$rules" -mindepth 1 \( -iname .git -o ! \( -type d -o -xtype f \
 for hook in pre-commit pre-push; do
     [ -x "$root/.githooks/$hook" ] || fail "Falta el hook ejecutable $hook."
 done
-command -v gitleaks >/dev/null || fail "Falta Gitleaks."
+sh "$root/scripts/check-secrets.sh" check
 
 # Reservar un destino nuevo: nunca reutilizar un clon con trabajo pendiente.
 mkdir -- "$clone"

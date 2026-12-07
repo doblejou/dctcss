@@ -11,8 +11,7 @@ check:
 
 check-release:
 	php scripts/validate.php --assert-production
-	gitleaks detect --redact --no-banner --no-git --source public
-	gitleaks detect --redact --no-banner --no-git --source dist
+	sh scripts/check-secrets.sh artifacts public dist
 	sh scripts/check.sh
 
 github-release:

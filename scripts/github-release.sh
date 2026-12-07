@@ -16,7 +16,7 @@ commit=$(git rev-parse --verify "refs/tags/$tag^{commit}")
   exit 1
 }
 
-gitleaks detect --redact --no-banner --log-opts="--all $commit"
+sh scripts/check-secrets.sh history "$commit"
 temp=$(mktemp -d -- "${TMPDIR:-/tmp}/dctcss-release.XXXXXX")
 trap 'rm -rf -- "$temp"' EXIT
 remote_tag=$(git ls-remote --exit-code origin "refs/tags/$tag")
@@ -29,7 +29,7 @@ if [ -n "${WEB_RELEASE_TAG:-}" ]; then
   mkdir "$temp/source"
   tar -xf "$temp/site-source.tar" -C "$temp/source"
   DCTCSS_ENV=production SITE_URL=https://dctcss.com sh "$temp/source/scripts/build.sh" "$temp/build"
-  gitleaks detect --redact --no-banner --no-git --source "$temp/build/public"
+  sh scripts/check-secrets.sh artifacts "$temp/build/public"
   tar -czf "$temp/dctcss-web.tar.gz" -C "$temp/build" public
   gh release create "$tag" "$temp/dctcss-web.tar.gz" --repo "$(git remote get-url origin)" \
     --verify-tag --latest=false --title "Web de dctcss · $tag" \
@@ -40,6 +40,6 @@ trap 'exit 1' HUP INT TERM
 git archive --output="$temp/dist.tar" "$commit" dist
 tar -xf "$temp/dist.tar" -C "$temp"
 (cd "$temp/dist" && sha256sum -c SHA256SUMS)
-gitleaks detect --redact --no-banner --no-git --source "$temp/dist"
+sh scripts/check-secrets.sh artifacts "$temp/dist"
 gh release create "$tag" "$temp"/dist/* --repo "$(git remote get-url origin)" \
   --verify-tag --title "dctcss $tag" --generate-notes
