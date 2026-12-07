@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.6.6 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
+description: Usa dctcss 1.6.7 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
 ---
 
-# dctcss 1.6.6
+# dctcss 1.6.7
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación. `references/dctcss-api.json`, con `schemaVersion: 2`, inventaría la API, `references/RECIPES.md` contiene composiciones completas y `references/CHANGELOG.md` permite evaluar actualizaciones.
 
@@ -14,7 +14,7 @@ El inventario `attributes` del manifiesto no es una lista blanca de HTML. Solo e
 ## Flujo operativo
 
 1. Lee las reglas de decisión de esta skill antes de generar marcado.
-2. Para una pantalla nueva, sigue «Diseña desde la tarea». Si editas una existente, parte de su sistema visual y conserva la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
+2. Para una pantalla nueva, sigue «Diseña desde la tarea». Si te piden revisar o pulir una existente, sigue «Revisa o pule una pantalla». Para cualquier otra edición, conserva el sistema visual, la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
 3. Consulta `references/dctcss-api.json` cuando necesites confirmar nombres, elementos, ancestros, hijos, atributos o modificadores. No necesitas leerlo completo para tareas pequeñas.
 4. Consulta `references/RECIPES.md` para composiciones completas y `references/CHANGELOG.md` antes de actualizar una versión instalada.
 5. Genera solo API inventariada.
@@ -40,6 +40,15 @@ Antes de elegir un layout, completa esta frase con lo que sabes del proyecto: **
 Usa los nombres, datos e imágenes que aporta el proyecto. Si faltan, omite la afirmación o identifica los datos como ejemplo. No inventes métricas, testimonios ni confirmaciones: si un envío no está conectado, deja claro qué hace la demo y no muestres un éxito.
 
 **Test del intercambio:** imagina la pantalla con el nombre de otro producto. Si la composición, los títulos y las acciones siguen encajando igual, cambia al menos una decisión que importe para la tarea, como qué aparece primero o dónde se actúa. La navegación y los controles familiares pueden seguir siéndolo; variar solo el color no resuelve el problema.
+
+## Revisa o pule una pantalla
+
+Si el encargo es una auditoría, entrega los hallazgos sin editar archivos. Si te piden pulir la pantalla, aplica cambios locales dentro del sistema visual existente; si hace falta recomponerla, explica por qué antes de ampliar el alcance.
+
+1. **Mira la pantalla como llega al usuario.** Revisa el primer pantallazo y el resto en móvil y escritorio. Antes de leer el código, identifica para qué sirve, dónde empezarías y qué parte parece intercambiable con cualquier otra pantalla. Si solo tienes el código, distingue lo que verificaste de lo que requeriría verla en navegador.
+2. **Prioriza hasta tres hallazgos.** Empieza por los que impidan ver información o completar la tarea. Para cada uno, indica dónde aparece, a quién afecta, en qué tamaño ocurre si es relevante y qué cambio concreto lo resolvería. Señala una decisión de la pantalla que merezca conservarse.
+3. **Si vas a editar, anota primero lo que debe seguir funcionando.** Conserva destinos, datos, formularios (incluidos su método, nombres y estados), acciones, selectores usados por scripts y pruebas, y recorrido del foco. Usa los tokens y patrones del proyecto antes de añadir estilos propios.
+4. **Compara el antes y el después.** Comprueba en ambos tamaños que la tarea es más clara y que los recorridos afectados siguen funcionando. Ejecuta las pruebas disponibles y el validador para el HTML resultante cuando corresponda. Indica qué se verificó en navegador.
 
 ## Matriz de decisión
 

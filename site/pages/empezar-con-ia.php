@@ -5,10 +5,11 @@ declare(strict_types=1);
 $page = [
     'slug' => 'empezar-con-ia',
     'title' => 'Empezar con IA: instalación y primer ejemplo',
-    'description' => 'Instala la skill de dctcss en tu agente de IA, prueba un primer encargo y aprende a actualizar el CSS y la skill en tu proyecto.',
+    'description' => 'Instala la skill de dctcss, prepara un encargo a partir de la tarea de quien usará la pantalla y aprende a actualizar tu proyecto.',
     'index' => [
         'trabajar-con-ia' => 'Instalar la skill',
-        'ejemplo' => 'Un encargo de ejemplo',
+        'encargo' => 'Preparar el primer encargo',
+        'ejemplo' => 'Una ayuda en un formulario existente',
         'temas' => 'Claro y oscuro',
         'actualizar-con-ia' => 'Actualizar un proyecto',
     ],
@@ -22,11 +23,25 @@ $page['content'] = static function (): void {
   <?= agent_install_prompt() ?>
 </section>
 
+<section class="dct-stack" id="encargo" aria-labelledby="encargo-title">
+  <h2 id="encargo-title">Preparar el primer encargo</h2>
+  <p>Indica quién usa la pantalla, qué necesita consultar y qué debe poder hacer. Si ya existe, señala también qué navegación, estilos y flujos debe conservar el agente.</p>
+  <?= code_example(
+      'disenar-cola-pedidos',
+      'Prompt para una pantalla nueva',
+      "Usa la skill de dctcss. Diseña una pantalla para que el equipo de almacén pueda desbloquear los pedidos que salen hoy.\n"
+      . "Pon primero los pedidos retenidos en orden de salida e indica el bloqueo y qué revisar en cada caso. Usa los datos del proyecto o identifica los de ejemplo. Si la demo no modifica pedidos, enlaza a las fichas y deja claro qué puede probarse.",
+      'encargo de la cola de pedidos'
+  ) ?>
+  <p><a href="ejemplos.html#comparacion-pedidos">Compara el panel de indicadores con la cola de pedidos</a> para ver cómo cambia la primera decisión del equipo.</p>
+</section>
+
 <section class="dct-stack" id="ejemplo" aria-labelledby="ejemplo-title">
-  <h2 id="ejemplo-title">Un encargo de ejemplo</h2>
+  <h2 id="ejemplo-title">Añadir ayuda a un formulario existente</h2>
+  <p>En una pantalla existente, conserva la tarea principal y añade la ayuda donde haga falta.</p>
   <div class="dct-card">
     <div class="dct-card-body">
-      <blockquote>Añade al formulario de facturación una ayuda que pueda abrir con el teclado para encontrar mi número de cliente.</blockquote>
+      <blockquote>Conserva los campos y el flujo de envío del formulario de facturación. Añade junto al número de cliente una ayuda que pueda abrir con el teclado.</blockquote>
       <details class="dct-disclosure">
         <summary class="dct-disclosure-summary">¿Dónde encuentro mi número de cliente?</summary>
         <div class="dct-disclosure-content">

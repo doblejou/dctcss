@@ -2,6 +2,14 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.6.7 - 2026-12-07
+
+- La skill orienta el diseño de pantallas nuevas desde la tarea principal y ayuda a conservar la jerarquía y los flujos de las pantallas existentes.
+- La skill añade un flujo para revisar y pulir pantallas: priorizar hallazgos, preservar los recorridos y comparar el resultado en móvil y escritorio.
+- Ajustado el marcado de los indicadores y del aviso en la receta de dashboard para que la jerarquía de encabezados refleje la estructura de la pantalla.
+- La portada demuestra el proceso con una cola de pedidos y la guía de IA incluye el encargo para reproducirla.
+- Sin cambios en la API CSS ni en los mínimos de navegador.
+
 ## 1.6.6 - 2026-11-26
 
 - Rediseñadas la portada y la documentación con una demostración de componentes, un índice adaptable y un favicon SVG local.
