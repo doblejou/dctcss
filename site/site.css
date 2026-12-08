@@ -23,7 +23,7 @@
   }
 
   .site-header {
-    background: rgb(7 27 24 / 0.94);
+    background: var(--site-ink);
     border-block-end: 1px solid rgb(255 255 255 / 0.1);
     inset-block-start: 0;
     position: sticky;
@@ -70,23 +70,30 @@
 
   .site-order-queue
   {
-    border-block-start: 1px solid var(--dct-color-border);
+    background: var(--dct-color-surface);
+    border: 1px solid var(--dct-color-border-subtle);
+    border-radius: var(--dct-radius-lg);
     margin: 0;
-    padding: 0;
+    padding: 0 var(--dct-panel-padding);
   }
 
   :is(ol, ul).site-order-queue
   {
-    padding-inline-start: var(--dct-space-5);
+    padding-inline-start: calc(var(--dct-panel-padding) + var(--dct-space-5));
   }
 
   .site-order-queue > *
   {
-    border-block-end: 1px solid var(--dct-color-border);
     padding-block: var(--dct-space-3);
   }
 
+  .site-order-queue > * + *
+  {
+    border-block-start: 1px solid var(--dct-color-border-subtle);
+  }
+
   #comparacion-pedidos > section > p,
+  #pedidos-por-causa h4,
   .site-order-queue :is(p, dd)
   {
     margin: 0;

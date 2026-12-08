@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.1 - 2026-12-08
+
+- Los ejemplos de ajustes y pedidos conservan una superficie coherente; la cabecera de la web es opaca al desplazarse.
+- La skill concreta qué estilos preservar al reorganizar contenido y pide revisar el resultado dentro de la página.
+- Las pruebas visuales cubren ambas comparaciones y la cabecera desplazada. La API CSS y los mínimos de navegador se mantienen.
+
 ## 1.7.0 - 2026-12-08
 
 - Añadidas `.dct-detail-list` y `.dct-detail-pair` para mostrar etiquetas encima de sus valores en una fila adaptable. El componente mantiene cada par unido, permite partir textos largos y usa los temas y la densidad del framework.

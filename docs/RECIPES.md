@@ -1,4 +1,4 @@
-# Recetas dctcss 1.7.0
+# Recetas dctcss 1.7.1
 
 Toda API dctcss usada en estas recetas pertenece al inventario estable. Algunas composiciones incluyen CSS o JavaScript de aplicación identificado expresamente y sin prefijo `dct-`. Los atributos HTML ordinarios como `type`, `name`, `autocomplete`, `action` o `accept` siguen siendo necesarios cuando la semántica y la aplicación los requieran; el inventario de atributos del manifiesto no es una lista blanca de HTML.
 
@@ -389,10 +389,12 @@ Aplica la densidad al subárbol que la necesita. No inventes modificadores compa
 
 Pulido de «Ajustes con densidad compacta». La frecuencia estaba separada del resumen por correo y no decía a qué avisos afectaba. Agrupa el resumen y su frecuencia bajo «Correo», y separa el canal independiente bajo «Navegador». Conserva `POST /ajustes/notificaciones`, `email`, `browser`, `frequency`, las opciones y el guardado. No ocultes ni deshabilites la frecuencia sin que lo indique el comportamiento de la aplicación.
 
+Reutiliza el CSS de `.app-settings-panel` de la receta anterior para mantener la misma superficie en ambas versiones.
+
 Si colocas las dos versiones en columnas adaptables, comprueba que las leyendas siguen dentro de su columna al ampliar el texto y reducir la ventana. Si una leyenda conserva la anchura anterior al redimensionar en WebKit, aplica `inline-size: auto` a las leyendas de esa comparación desde el CSS de aplicación.
 
 ```html
-<section class="dct-stack" data-dct-density="compact" aria-labelledby="polished-settings-title">
+<section class="app-settings-panel dct-stack" data-dct-density="compact" aria-labelledby="polished-settings-title">
   <h2 class="dct-title" id="polished-settings-title">Preferencias de notificación</h2>
   <form action="/ajustes/notificaciones" method="post">
     <div class="dct-stack">

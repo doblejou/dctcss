@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.7.0 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
+description: Usa dctcss 1.7.1 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
 ---
 
-# dctcss 1.7.0
+# dctcss 1.7.1
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 
@@ -79,8 +79,8 @@ Si el encargo es una auditoría, entrega los hallazgos sin editar archivos. Si t
 
 1. **Mira la pantalla como llega al usuario.** Revisa el primer pantallazo y el resto en móvil y escritorio. Antes de leer el código, identifica para qué sirve, dónde empezarías y qué parte parece intercambiable con cualquier otra pantalla. Si solo tienes el código, distingue lo que verificaste de lo que requeriría verla en navegador.
 2. **Prioriza hasta tres hallazgos.** Empieza por los que impidan ver información o completar la tarea. Si un encabezado promocional deja la primera fila de trabajo fuera de vista en móvil, reduce el encabezado. Si un rótulo, un icono o una ilustración solo repiten lo que ya dice el título, prueba a quitarlos. Para cada hallazgo, indica dónde aparece, en qué tamaño ocurre si es relevante y qué cambio concreto lo resolvería. Señala una decisión que merezca conservarse.
-3. **Si vas a editar, anota primero lo que debe seguir funcionando.** Conserva destinos, datos, formularios (incluidos su método, nombres y estados), acciones, selectores usados por scripts y pruebas, y recorrido del foco. Un dato informativo no se convierte en un control editable para rellenar la interfaz: comprueba que la aplicación admite el cambio. Usa los tokens y patrones del proyecto antes de añadir estilos propios.
-4. **Compara el antes y el después.** Comprueba en ambos tamaños que la tarea es más clara y que los recorridos afectados siguen funcionando. Ejecuta las pruebas disponibles y el validador para el HTML resultante cuando corresponda. Indica qué se verificó en navegador.
+3. **Si vas a editar, anota primero lo que debe seguir funcionando.** Conserva destinos, datos, formularios (incluidos su método, nombres y estados), acciones, selectores usados por scripts y pruebas, y recorrido del foco. Un dato informativo no se convierte en un control editable para rellenar la interfaz: comprueba que la aplicación admite el cambio. Usa los tokens y patrones del proyecto antes de añadir estilos propios. Si el encargo consiste en reorganizar los controles o el contenido, conserva el fondo, el borde y el espaciado interior del bloque salvo que también quieras cambiar su aspecto.
+4. **Compara el antes y el después.** Comprueba en ambos tamaños que la tarea es más clara y que los recorridos afectados siguen funcionando. Revisa la página en su contexto, incluida la cabecera al desplazarte si es fija. Ejecuta las pruebas disponibles y el validador para el HTML resultante cuando corresponda. Indica qué se verificó en navegador.
 
 En un rediseño con rutas dinámicas, registra enlaces, formularios (destino,
 método y campos) y selectores de prueba antes de editar. Compara los mismos

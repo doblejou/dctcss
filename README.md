@@ -1,6 +1,6 @@
 # dctcss
 
-Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.7.0` y toda su API pública usa el prefijo `dct-`.
+Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.7.1` y toda su API pública usa el prefijo `dct-`.
 
 dctcss está diseñado principalmente para agentes de IA. El [manifiesto estructurado](src/dctcss-api.json) contiene el inventario de la API y la [skill](skills/dctcss/SKILL.md) define el marcado, las decisiones y las reglas de accesibilidad.
 
@@ -144,7 +144,7 @@ adjuntos antes de subirlos. Para el despliegue web, `make check-release` analiza
 también `public/` y `dist/`. Los hooks son locales: un clon nuevo necesita
 activarlos y la interfaz web de GitHub no los ejecuta.
 
-Las regresiones visuales se comparan con los cuatro PNG de `scripts/visual-baselines/`. Tras revisar un cambio visual deliberado en ambos tamaños y temas, actualízalos explícitamente con `sh scripts/visual-check.sh public /tmp/dctcss-visual --update-baselines` y vuelve a ejecutar `sh scripts/check.sh`.
+Las regresiones visuales se comparan con los PNG de `scripts/visual-baselines/`: la aplicación de referencia y las comparaciones de ajustes y pedidos a 390 y 1440 px, más la cabecera fija con la página desplazada a 1440 px, en temas claro y oscuro. Tras revisar un cambio visual deliberado, actualiza los patrones con `sh scripts/visual-check.sh public /tmp/dctcss-visual --update-baselines` y vuelve a ejecutar `sh scripts/check.sh`.
 
 El servidor local expone exclusivamente el document root generado `public/` en `http://localhost:8000/`. El puerto puede cambiarse con `PORT=8080 sh scripts/serve.sh`, sin cambiar `SITE_URL`. Para usar `http://dctcss.local/`, configura ese dominio en el servidor local con el mismo document root `public/`.
 

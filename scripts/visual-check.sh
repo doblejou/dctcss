@@ -50,8 +50,25 @@ if [ "$MODE" = "--update-baselines" ]; then
   mkdir -p -- "$BASELINE_DIR"
 fi
 
+captures=
+capture() {
+  name=$1
+  url=$2
+  capture_width=$3
+  height=$4
+  shift 4
+  target="$OUTPUT_DIR/$name.png"
+  node "$PLAYWRIGHT_RUNNER" screenshot "$url" "$capture_width" "$height" "$target" "$@"
+  if [ ! -s "$target" ]; then
+    printf 'visual-check: Chromium did not create %s\n' "$target" >&2
+    exit 1
+  fi
+  captures="$captures $name"
+}
+
 for theme in light dark; do
-  page="$WORK_DIR/application-$theme.html"
+  application_page="$WORK_DIR/application-$theme.html"
+  examples_page="$WORK_DIR/ejemplos-$theme.html"
   # PHP and JavaScript are intentionally single-quoted against shell expansion.
   # shellcheck disable=SC2016
   php -r '
@@ -64,6 +81,10 @@ libxml_use_internal_errors(true);
 $document->loadHTML($html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
 $document->documentElement->setAttribute("data-dct-theme", $theme);
 libxml_clear_errors();
+$xpath = new DOMXPath($document);
+$versionBadge = $xpath->query("//*[contains(concat(\" \", normalize-space(@class), \" \"), \" site-version \")]")->item(0);
+if ($versionBadge instanceof DOMElement) $versionBadge->textContent = "v0.0.0";
+file_put_contents($argv[5], $document->saveHTML());
 $target = $document->getElementById("application-preview");
 $body = $document->getElementsByTagName("body")->item(0);
 if (!$target instanceof DOMElement || !$body instanceof DOMElement) exit(1);
@@ -72,42 +93,44 @@ while ($body->firstChild !== null) $body->removeChild($body->firstChild);
 $body->appendChild($capture);
 $html = $document->saveHTML();
 file_put_contents($argv[4], $html);
-' -- "$APPLICATION" "$PUBLIC_DIR" "$theme" "$page"
+' -- "$APPLICATION" "$PUBLIC_DIR" "$theme" "$application_page" "$examples_page"
 
   for width in 390 1440; do
-    target="$OUTPUT_DIR/application-$width-$theme.png"
-    node "$PLAYWRIGHT_RUNNER" screenshot "file://$page" "$width" 1200 "$target" >/dev/null 2>&1
-    if [ ! -s "$target" ]; then
-      printf 'visual-check: Chromium did not create %s\n' "$target" >&2
-      exit 1
-    fi
-    baseline="$BASELINE_DIR/application-$width-$theme.png"
-    if [ "$MODE" = "--update-baselines" ]; then
-      cp -- "$target" "$baseline"
-      continue
-    fi
-    if [ ! -s "$baseline" ]; then
-      printf 'visual-check: baseline is missing: %s\n' "$baseline" >&2
-      exit 1
-    fi
-    status=0
-    metric=$(compare -metric RMSE "$baseline" "$target" null: 2>&1) || status=$?
-    if [ "$status" -gt 1 ]; then
-      printf 'visual-check: ImageMagick failed for %s: %s\n' "$target" "$metric" >&2
-      exit 1
-    fi
-    # PHP source is intentionally single-quoted against shell expansion.
-    # shellcheck disable=SC2016
-    if ! php -r '
+    capture "application-$width-$theme" "file://$application_page" "$width" 1200
+    capture "ajustes-pulidos-$width-$theme" "file://$examples_page?reduced" "$width" 1200 '#ajustes-pulidos'
+    capture "comparacion-pedidos-$width-$theme" "file://$examples_page?reduced" "$width" 1200 '#comparacion-pedidos'
+  done
+  capture "cabecera-desplazada-1440-$theme" "file://$examples_page?reduced#pedidos-por-hora" 1440 420
+done
+
+for name in $captures; do
+  target="$OUTPUT_DIR/$name.png"
+  baseline="$BASELINE_DIR/$name.png"
+  if [ "$MODE" = "--update-baselines" ]; then
+    cp -- "$target" "$baseline"
+    continue
+  fi
+  if [ ! -s "$baseline" ]; then
+    printf 'visual-check: baseline is missing: %s (capture: %s)\n' "$baseline" "$target" >&2
+    exit 1
+  fi
+  status=0
+  metric=$(compare -metric RMSE "$baseline" "$target" null: 2>&1) || status=$?
+  if [ "$status" -gt 1 ]; then
+    printf 'visual-check: ImageMagick failed for %s: %s\n' "$target" "$metric" >&2
+    exit 1
+  fi
+  # PHP source is intentionally single-quoted against shell expansion.
+  # shellcheck disable=SC2016
+  if ! php -r '
 $metric = $argv[1];
 $threshold = (float) $argv[2];
 if (preg_match("/\\((?<normalized>[0-9.eE+-]+)\\)/", $metric, $match) !== 1) exit(2);
 exit((float) $match["normalized"] <= $threshold ? 0 : 1);
 ' -- "$metric" "$THRESHOLD"; then
-      printf 'visual-check: regression in %s (RMSE %s, threshold %s)\n' "$target" "$metric" "$THRESHOLD" >&2
-      exit 1
-    fi
-  done
+    printf 'visual-check: regression in %s (RMSE %s, threshold %s)\n' "$target" "$metric" "$THRESHOLD" >&2
+    exit 1
+  fi
 done
 
 printf 'Visual captures written to %s\n' "$OUTPUT_DIR"
