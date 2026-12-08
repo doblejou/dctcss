@@ -1,6 +1,6 @@
 # Compatibilidad
 
-dctcss 1.6 requiere estas versiones mínimas:
+dctcss 1.7 requiere estas versiones mínimas:
 
 | Motor o navegador | Versión mínima |
 |---|---:|
@@ -43,4 +43,4 @@ El framework no transpila CSS, no incluye polyfills ni distribuye JavaScript. La
 
 Durante 1.x, clases, tokens, atributos requeridos y nombres de artefacto permanecen compatibles. Las adiciones usan versiones menores, las correcciones versiones patch y los cambios incompatibles requieren una versión mayor.
 
-`1.6.9` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la navbar inversa, la elevación de tablas, la elevación hover de botones y el validador son ampliaciones opcionales. La protección de ajuste de texto en tablas y badges no eleva los mínimos de navegador. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.
+`1.7.0` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la lista de pares y las demás ampliaciones son opcionales. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.

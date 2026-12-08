@@ -41,6 +41,21 @@
   </div>
 </section>
 
+<section class="dct-stack" id="detail-list" aria-labelledby="detail-list-title">
+  <h3 id="detail-list-title">Ficha de factura</h3>
+  <div class="dct-card" data-dct-density="compact">
+    <div class="dct-card-body">
+      <?= recipe_code_block('Lista compacta de pares', 'html') ?>
+    </div>
+  </div>
+  <details class="dct-disclosure">
+    <summary class="dct-disclosure-summary">Ver el HTML de la ficha</summary>
+    <div class="dct-disclosure-content">
+      <?= code_example('factura-pares', 'HTML', recipe_code_block('Lista compacta de pares', 'html'), 'el HTML de la ficha de factura') ?>
+    </div>
+  </details>
+</section>
+
 <section class="dct-stack" id="badge" aria-labelledby="badge-title">
   <h3 id="badge-title">Estados de un proyecto</h3>
   <div class="dct-card">

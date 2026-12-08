@@ -53,6 +53,54 @@ async function checkInteractiveRecipes(browser)
   await page.waitForFunction(() => document.activeElement?.id === "delete-project");
 }
 
+async function checkDetailList(browser)
+{
+  const css = readFileSync(resolve(process.argv[2], "downloads/dct.min.css"), "utf8");
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 900, height: 600 } });
+  try
+  {
+    await page.setContent(`<!doctype html><html lang="es"><style>${css}</style>${recipeHtml("Lista compacta de pares")}`);
+    const list = page.locator(".dct-detail-list");
+    const pairs = list.locator(".dct-detail-pair");
+    const comfortableGap = await list.evaluate(element => parseFloat(getComputedStyle(element).gap));
+    const lightLabel = await pairs.first().locator("dt").evaluate(term => getComputedStyle(term).color);
+    const wideRows = await pairs.evaluateAll(items => items.map(item => item.offsetTop));
+    assert.equal(new Set(wideRows).size, 1, "Los pares deben caber en una fila ancha");
+
+    await page.evaluate(() =>
+    {
+      document.documentElement.dataset.dctTheme = "dark";
+      document.documentElement.dataset.dctDensity = "compact";
+    });
+    const compactGap = await list.evaluate(element => parseFloat(getComputedStyle(element).gap));
+    assert.ok(compactGap < comfortableGap, "La densidad compacta debe reducir la separación");
+    assert.notEqual(await pairs.first().locator("dt").evaluate(term => getComputedStyle(term).color), lightLabel);
+
+    await page.setViewportSize({ width: 240, height: 600 });
+    await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+    const narrowRows = await pairs.evaluateAll(items => items.map(item => item.offsetTop));
+    assert.ok(new Set(narrowRows).size > 1, "Los pares deben pasar a otra fila en un ancho estrecho");
+    assert.equal(await pairs.evaluateAll(items => items.every(pair =>
+    {
+      const [term, value] = pair.children;
+      return term.getBoundingClientRect().bottom <= value.getBoundingClientRect().top
+        && pair.scrollWidth <= pair.clientWidth + 1;
+    })), true, "Cada etiqueta debe quedar sobre su valor y el par no debe desbordarse");
+    const emailLines = await pairs.last().locator("dd").evaluate(value =>
+    {
+      const text = document.createRange();
+      text.selectNodeContents(value);
+      return text.getClientRects().length;
+    });
+    assert.ok(emailLines > 1, "El correo debe partirse en varias líneas");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
+  }
+  finally
+  {
+    await page.close();
+  }
+}
+
 async function checkRecipes(engine)
 {
   const browser = await engine.launch();
@@ -88,6 +136,7 @@ async function checkRecipes(engine)
     const copyButton = page.locator("[data-site-copy]").first();
     assert.ok(await copyButton.count(), "La guía debe incluir un ejemplo copiable");
     assert.equal(await copyButton.isVisible(), false, "Sin JavaScript el botón de copia debe permanecer oculto");
+    await checkDetailList(browser);
     await checkInteractiveRecipes(browser);
     console.log(`${engine.name()} ${browser.version()}: recetas con y sin JavaScript verificadas`);
   }

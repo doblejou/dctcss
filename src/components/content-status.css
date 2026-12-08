@@ -36,6 +36,35 @@
     font-weight: var(--dct-font-weight-medium);
   }
 
+  :where(.dct-detail-list)
+  {
+    color: var(--dct-color-text);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dct-card-gap);
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  :where(.dct-detail-list > .dct-detail-pair)
+  {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.dct-detail-list > .dct-detail-pair > dt)
+  {
+    color: var(--dct-color-text-muted);
+    font-size: var(--dct-font-size-sm);
+    font-weight: var(--dct-font-weight-medium);
+    margin-block-end: var(--dct-space-1);
+  }
+
+  :where(.dct-detail-list > .dct-detail-pair > dd)
+  {
+    margin: 0;
+  }
+
   :where(.dct-content > :first-child) { margin-block-start: 0; }
   :where(.dct-content > * + *) { margin-block-start: var(--dct-space-4); }
   :where(.dct-content :is(h1, h2, h3, h4, h5, h6)) { font-weight: var(--dct-font-weight-bold); line-height: var(--dct-line-height-tight); margin-block-end: 0; }

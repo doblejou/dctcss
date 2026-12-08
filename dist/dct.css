@@ -1,4 +1,4 @@
-/*! dctcss v1.6.9 | MIT License | Generated from src/; do not edit. */
+/*! dctcss v1.7.0 | MIT License | Generated from src/; do not edit. */
 @layer dct-reset, dct-tokens, dct-base, dct-layout, dct-components, dct-utilities, dct-themes;
 
 
@@ -1033,6 +1033,35 @@
     color: var(--dct-color-text-muted);
     font-size: var(--dct-font-size-sm);
     font-weight: var(--dct-font-weight-medium);
+  }
+
+  :where(.dct-detail-list)
+  {
+    color: var(--dct-color-text);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dct-card-gap);
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  :where(.dct-detail-list > .dct-detail-pair)
+  {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.dct-detail-list > .dct-detail-pair > dt)
+  {
+    color: var(--dct-color-text-muted);
+    font-size: var(--dct-font-size-sm);
+    font-weight: var(--dct-font-weight-medium);
+    margin-block-end: var(--dct-space-1);
+  }
+
+  :where(.dct-detail-list > .dct-detail-pair > dd)
+  {
+    margin: 0;
   }
 
   :where(.dct-content > :first-child) { margin-block-start: 0; }

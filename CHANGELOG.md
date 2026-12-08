@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.0 - 2026-12-08
+
+- Añadidas `.dct-detail-list` y `.dct-detail-pair` para mostrar etiquetas encima de sus valores en una fila adaptable. El componente mantiene cada par unido, permite partir textos largos y usa los temas y la densidad del framework.
+- La receta «Lista compacta de pares», el manifiesto, la skill y la galería documentan el componente. Los mínimos de navegador se mantienen.
+- La galería abre con una mesa de expediciones: se puede recorrer la cola, consultar la ficha de un pedido retenido y simular el cierre del turno.
+- La skill incorpora un índice por tarea y lleva los contratos de marcado a referencias temáticas.
+
 ## 1.6.9 - 2026-12-08
 
 - La skill y las recetas muestran los estados de una cola, cómo recuperar un formulario rechazado y cómo mantener visible la identidad de fila en tablas móviles.

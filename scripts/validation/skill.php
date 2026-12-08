@@ -148,11 +148,8 @@ function validate_recipe_contracts(string $contents, array $manifest, string $ve
 {
     $requirements = [
         'compact list heading' => '## Lista compacta de pares',
-        'compact list semantic root' => '<dl class="app-compact-list">',
-        'compact list terms' => '<dt>Categoría</dt>',
-        'compact list descriptions' => '<dd>Servicios</dd>',
-        'compact list separators' => 'border-block-end: 1px solid var(--dct-color-border);',
-        'compact list application namespace' => '.app-compact-list__row',
+        'compact list semantic root' => '<dl class="dct-detail-list">',
+        'compact list pair' => '<div class="dct-detail-pair">',
     ];
     foreach ($requirements as $label => $needle) {
         if (!str_contains($contents, $needle)) {

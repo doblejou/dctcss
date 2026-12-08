@@ -4,21 +4,32 @@ declare(strict_types=1);
 
 $page = [
     'slug' => 'ejemplos',
-    'title' => 'Ejemplos de interfaces con CSS nativo',
-    'description' => 'Compara cómo organizar pedidos y pulir una pantalla de ajustes. Explora componentes, formularios y patrones de interfaz con dctcss.',
+    'title' => 'dctcss en acción',
+    'description' => 'Recorre una mesa de expediciones hecha con dctcss: abre una ficha desde la cola, revisa un bloqueo y explora los patrones que componen la interfaz.',
     'index' => [
+        'aplicacion-demo' => 'Mesa de expediciones',
         'casos-de-trabajo' => 'Estados y recuperación',
-        'comparacion-pedidos' => 'Del panel a la cola de trabajo',
-        'ajustes-pulidos' => 'Pulir una pantalla de ajustes',
+        'comparacion-pedidos' => 'Dos formas de ordenar una cola',
+        'ajustes-pulidos' => 'Antes y después: ajustes',
         'componentes' => 'Componentes',
         'formularios' => 'Formularios',
-        'diseno-y-navegacion' => 'Diseño y navegación',
-        'patrones' => 'Patrones de interfaz',
-        'aplicacion-demo' => 'Aplicación de referencia',
+        'diseno-y-navegacion' => 'Layout y navegación',
+        'patrones' => 'Composiciones reutilizables',
     ],
-    'indexLabel' => 'En esta página: Ejemplos de interfaz',
+    'indexLabel' => 'En esta página: dctcss en acción',
 ];
+$page['intro'] = static function (): void
+{
+?>
+  <p class="dct-subtitle">El pedido DCT-1043 está retenido: almacén debe confirmar el inventario antes de las 15:20. Explora cómo se resuelve en una interfaz hecha con dctcss.</p>
+  <div class="dct-cluster">
+    <a class="dct-button dct-is-primary dct-is-hover-elevated" href="#application-orders">Ver la cola</a>
+    <a class="dct-button" href="#application-detail">Abrir DCT-1043</a>
+  </div>
+<?php
+};
 $page['content'] = static function (): void {
+    require __DIR__ . '/../gallery/application.php';
     require __DIR__ . '/../gallery/workflows.php';
     require __DIR__ . '/../gallery/order-comparison.php';
     require __DIR__ . '/../gallery/settings-comparison.php';
@@ -34,7 +45,7 @@ $page['content'] = static function (): void {
 </section>
 
 <section class="dct-stack dct-gap-6" id="patrones" aria-labelledby="patrones-title">
-<h2 id="patrones-title">Patrones de interfaz</h2>
+<h2 id="patrones-title">Composiciones reutilizables</h2>
 <p>Combina las piezas en paneles, listas y bloques que se adaptan al espacio. Las composiciones completas están en las recetas que acompañan a la skill.</p>
 
 <section class="dct-stack" id="dashboard" aria-labelledby="dashboard-title">
@@ -68,6 +79,5 @@ $page['content'] = static function (): void {
 </section>
 </section>
 <?php
-    require __DIR__ . '/../gallery/application.php';
 };
 return $page;
