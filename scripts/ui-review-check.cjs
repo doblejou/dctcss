@@ -32,6 +32,9 @@ async function checkForm(page)
   assert.equal(await email.getAttribute("aria-describedby"), "recovery-email-help");
   assert.equal(await email.getAttribute("aria-invalid"), null);
   assert.equal(await page.locator("#recovery-name").inputValue(), "Noa Vidal");
+  assert.equal(await page.locator("#recovery-topic").inputValue(), "support");
+  assert.equal(await page.locator("#recovery-message").inputValue(), "Necesito cambiar el correo de facturación.");
+  assert.equal(await page.locator('[name="terms"]').isChecked(), true);
   assert.deepEqual(compare(snapshot, await inventory(page)), ['Destino retirado: "#recovery-email"']);
   await email.evaluate(element => { element.name = "renamed"; });
   assert.ok(compare(snapshot, await inventory(page)).some(finding => finding.startsWith("Campo retirado")));

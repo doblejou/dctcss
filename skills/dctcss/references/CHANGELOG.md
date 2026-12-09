@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.6 - 2026-12-10
+
+- Los formularios acercan etiquetas y ayudas a su control; las etiquetas pasan a seminegrita y las leyendas conservan el énfasis. Error y éxito se muestran con borde de color y mensaje, sin teñir el fondo del campo.
+- El formulario de contacto y su respuesta de error comparten composición. La receta incluye una acción secundaria de fondo suave con CSS de aplicación, y la mesa de expediciones concentra el estado retenido en una etiqueta.
+- Se conservan las clases, los tokens y los mínimos de navegador.
+
 ## 1.7.5 - 2026-12-09
 
 - El titular destacado crece en pantallas amplias y los títulos equilibran sus líneas cuando el navegador lo admite. Se conservan las clases, los tokens y los mínimos de navegador.

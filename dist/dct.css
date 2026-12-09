@@ -1,4 +1,4 @@
-/*! dctcss v1.7.5 | MIT License | Generated from src/; do not edit. */
+/*! dctcss v1.7.6 | MIT License | Generated from src/; do not edit. */
 @layer dct-reset, dct-tokens, dct-base, dct-layout, dct-components, dct-utilities, dct-themes;
 
 
@@ -370,7 +370,7 @@
   :where(.dct-field) {
     align-content: start;
     display: grid;
-    gap: var(--dct-space-2);
+    gap: var(--dct-space-1);
     min-inline-size: 0;
   }
 
@@ -391,10 +391,11 @@
 
   :where(.dct-legend, .dct-label) {
     color: var(--dct-color-text);
-    font-weight: var(--dct-font-weight-bold);
+    font-weight: var(--dct-font-weight-medium);
   }
 
   :where(.dct-legend) {
+    font-weight: var(--dct-font-weight-bold);
     inline-size: 100%;
     margin-block-end: var(--dct-space-3);
     padding: 0;
@@ -416,7 +417,7 @@
     min-inline-size: 0;
     padding-block: var(--dct-control-padding-block);
     padding-inline: var(--dct-control-padding-inline);
-    transition: background-color var(--dct-duration-fast) var(--dct-easing-standard), border-color var(--dct-duration-fast) var(--dct-easing-standard), box-shadow var(--dct-duration-fast) var(--dct-easing-standard);
+    transition: background-color var(--dct-duration-fast) var(--dct-easing-standard), border-color var(--dct-duration-fast) var(--dct-easing-standard);
   }
 
   :where(.dct-input, .dct-textarea)::placeholder {
@@ -449,7 +450,6 @@
   }
 
   .dct-field.dct-is-error :is(.dct-input, .dct-textarea, .dct-select) {
-    background-color: var(--dct-color-danger-soft);
     border-color: var(--dct-color-danger);
   }
 
@@ -458,7 +458,6 @@
   }
 
   :where(.dct-field.dct-is-success) :where(.dct-input, .dct-textarea, .dct-select) {
-    background-color: var(--dct-color-success-soft);
     border-color: var(--dct-color-success);
   }
 

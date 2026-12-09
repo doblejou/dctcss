@@ -402,12 +402,6 @@
     margin: 0;
   }
 
-  .site-recovery-preview > div
-  {
-    display: grid;
-    gap: var(--dct-space-4);
-  }
-
   .site-recovery-preview .dct-message-body ul
   {
     margin-block: 0;

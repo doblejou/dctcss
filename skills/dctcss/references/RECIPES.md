@@ -1,4 +1,4 @@
-# Recetas dctcss 1.7.5
+# Recetas dctcss 1.7.6
 
 Toda API dctcss usada en estas recetas pertenece al inventario estable. Algunas composiciones incluyen CSS o JavaScript de aplicación identificado expresamente y sin prefijo `dct-`. Los atributos HTML ordinarios como `type`, `name`, `autocomplete`, `action` o `accept` siguen siendo necesarios cuando la semántica y la aplicación los requieran; el inventario de atributos del manifiesto no es una lista blanca de HTML.
 
@@ -12,11 +12,14 @@ y la de [atributos estables](#referencia-de-atributos-estables).
 
 ## Formulario completo
 
-La aplicación procesa el envío y valida de nuevo los datos en el servidor.
+Junta nombre y correo cuando haya ancho; deja el mensaje a todo el ancho.
+El separador marca el final del formulario y el botón principal destaca sobre
+la acción de limpiar. La aplicación procesa el envío y valida de nuevo los datos
+en el servidor. Consulta [el mismo formulario después de un error](#formulario-que-conserva-los-valores-al-fallar).
 
 ```html
 <form action="/contacto" method="post">
-  <fieldset class="dct-fieldset">
+  <fieldset class="dct-fieldset dct-gap-5 app-contact-fields">
     <legend class="dct-legend">Solicitud de contacto</legend>
     <div class="dct-field-group">
       <div class="dct-field">
@@ -25,7 +28,8 @@ La aplicación procesa el envío y valida de nuevo los datos en el servidor.
       </div>
       <div class="dct-field">
         <label class="dct-label" for="contact-email">Correo electrónico</label>
-        <input class="dct-input" id="contact-email" name="email" type="email" autocomplete="email" required>
+        <input class="dct-input" id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-help">
+        <p class="dct-help" id="contact-email-help">Usaremos este correo para responderte.</p>
       </div>
     </div>
     <div class="dct-field">
@@ -45,12 +49,43 @@ La aplicación procesa el envío y valida de nuevo los datos en el servidor.
       <input name="terms" type="checkbox" required>
       <span>Acepto las condiciones de contacto.</span>
     </label>
-    <div class="dct-cluster">
+    <div class="dct-cluster app-contact-actions">
       <button class="dct-button dct-is-primary" type="submit">Enviar solicitud</button>
-      <button class="dct-button" type="reset">Limpiar</button>
+      <button class="dct-button app-button-soft" type="reset">Limpiar</button>
     </div>
   </fieldset>
 </form>
+```
+
+```css
+.app-contact-fields
+{
+  inline-size: 100%;
+  margin-inline: auto;
+  max-inline-size: 42rem;
+}
+
+.app-contact-actions
+{
+  border-block-start: 1px solid var(--dct-color-border-subtle);
+  padding-block-start: var(--dct-space-4);
+}
+
+.app-button-soft
+{
+  background-color: var(--dct-color-accent-soft);
+  border-color: transparent;
+  color: var(--dct-color-accent);
+}
+
+@media (hover: hover)
+{
+  .app-button-soft:hover:not(:disabled)
+  {
+    background-color: var(--dct-color-surface-hover);
+    border-color: var(--dct-color-accent);
+  }
+}
 ```
 
 Para mostrar un error, aplica `.dct-is-error` al `.dct-field` y sincroniza en el control `aria-invalid="true"`, `aria-describedby` y un `.dct-help` visible con el id referenciado.
@@ -58,6 +93,9 @@ Para mostrar un error, aplica `.dct-is-error` al `.dct-field` y sincroniza en el
 ## Tabla responsive
 
 El wrapper conserva acceso por teclado cuando la tabla necesita desplazamiento horizontal. La aplicación es responsable de ordenar, paginar o seleccionar datos.
+
+Si el estado afecta solo a una celda, usa una `.dct-badge` con texto en lugar
+de teñir toda la fila. Reserva `.dct-is-selected` para una selección real.
 
 Conserva `--dct-table-min` (40rem por defecto) salvo que hayas validado otro mínimo con tus datos y texto ampliado. `overflow-x: auto` permite desplazamiento cuando el contenido necesita más anchura; no crea anchura por sí mismo. En ancestros Grid/Flex, permite que el área de contenido se contraiga (`min-inline-size: 0` o pistas `minmax(0, 1fr)`) para que el scroll quede dentro del wrapper.
 
@@ -758,28 +796,53 @@ la cola. La muestra enlaza al estado de ejemplo, no realiza la consulta.
 La muestra representa la respuesta HTML del servidor a un POST rechazado.
 El servidor vuelve a renderizar los valores sanitizados para su contexto HTML,
 mantiene la ayuda y añade los errores; tras un POST correcto puede redirigir
-a un GET de confirmación. Usa la protección de formularios del proyecto.
+a un GET de confirmación. Usa la protección de formularios del proyecto y
+el [CSS del formulario completo](#formulario-completo).
 
 ```html
-<form class="dct-stack app-recovery-form" action="/perfil/contacto" method="post">
-  <div class="dct-message dct-is-danger" role="group" aria-labelledby="contact-error-title" tabindex="-1">
-    <div class="dct-message-body">
-      <h3 id="contact-error-title" class="dct-message-title">No se pudo guardar el contacto</h3>
-      <ul><li><a href="#recovery-email">El correo ya está asociado a otro contacto</a></li></ul>
+<form class="app-recovery-form" action="/contacto" method="post">
+  <fieldset class="dct-fieldset dct-gap-5 app-contact-fields">
+    <legend class="dct-legend">Solicitud de contacto</legend>
+    <div class="dct-message dct-is-danger" role="group" aria-labelledby="contact-error-title" tabindex="-1">
+      <div class="dct-message-body">
+        <h3 id="contact-error-title" class="dct-message-title">No se pudo enviar la solicitud</h3>
+        <ul><li><a href="#recovery-email">Ya hay una solicitud abierta con este correo</a></li></ul>
+      </div>
     </div>
-  </div>
-  <div class="dct-field">
-    <label class="dct-label" for="recovery-name">Nombre</label>
-    <input class="dct-input" id="recovery-name" name="name" type="text" value="Noa Vidal" autocomplete="name" required>
-  </div>
-  <div class="dct-field dct-is-error">
-    <label class="dct-label" for="recovery-email">Correo electrónico</label>
-    <input class="dct-input" id="recovery-email" name="email" type="email" value="noa@example.com"
-      autocomplete="email" required aria-invalid="true" aria-describedby="recovery-email-help recovery-email-error">
-    <p class="dct-help" id="recovery-email-help">Usaremos este correo para los avisos del contacto.</p>
-    <p class="dct-help" id="recovery-email-error">Ya está asociado a otro contacto. Introduce uno diferente.</p>
-  </div>
-  <div class="dct-cluster"><button class="dct-button dct-is-primary" type="submit">Guardar contacto</button></div>
+    <div class="dct-field-group">
+      <div class="dct-field">
+        <label class="dct-label" for="recovery-name">Nombre</label>
+        <input class="dct-input" id="recovery-name" name="name" type="text" value="Noa Vidal" autocomplete="name" required>
+      </div>
+      <div class="dct-field dct-is-error">
+        <label class="dct-label" for="recovery-email">Correo electrónico</label>
+        <input class="dct-input" id="recovery-email" name="email" type="email" value="noa@example.com"
+          autocomplete="email" required aria-invalid="true" aria-describedby="recovery-email-help recovery-email-error">
+        <p class="dct-help dct-text-muted" id="recovery-email-help">Usaremos este correo para responderte.</p>
+        <p class="dct-help" id="recovery-email-error">Ya hay una solicitud abierta con este correo. Introduce otro o espera la respuesta.</p>
+      </div>
+    </div>
+    <div class="dct-field">
+      <label class="dct-label" for="recovery-topic">Motivo</label>
+      <select class="dct-select" id="recovery-topic" name="topic" required>
+        <option value="">Selecciona un motivo</option>
+        <option value="support" selected>Soporte</option>
+        <option value="sales">Ventas</option>
+      </select>
+    </div>
+    <div class="dct-field">
+      <label class="dct-label" for="recovery-message">Mensaje</label>
+      <textarea class="dct-textarea" id="recovery-message" name="message" rows="5" required aria-describedby="recovery-message-help">Necesito cambiar el correo de facturación.</textarea>
+      <p class="dct-help" id="recovery-message-help">No incluyas información sensible.</p>
+    </div>
+    <label class="dct-choice">
+      <input name="terms" type="checkbox" required checked>
+      <span>Acepto las condiciones de contacto.</span>
+    </label>
+    <div class="dct-cluster app-contact-actions">
+      <button class="dct-button dct-is-primary" type="submit">Enviar solicitud</button>
+    </div>
+  </fieldset>
 </form>
 ```
 
@@ -789,6 +852,7 @@ la validación con JS, revisa el campo después de que se haya usado; al corregi
 el valor elimina el mensaje obsoleto, `aria-invalid`, la clase de error y solo
 el ID de error de `aria-describedby`. Conserva la ayuda y el valor. Que
 desaparezca un error obsoleto no confirma que el nuevo valor esté disponible.
+Omite «Limpiar» en esa respuesta: la tarea es corregir los datos conservados.
 
 ```js
 const form = document.querySelector(".app-recovery-form");

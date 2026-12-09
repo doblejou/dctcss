@@ -75,7 +75,8 @@
 </section>
 
 <section class="dct-stack" id="formulario-completo" aria-labelledby="formulario-completo-title">
-  <h3 id="formulario-completo-title">Solicitud de contacto</h3>
+  <h3 id="formulario-completo-title">Formulario de contacto</h3>
+  <a href="#recuperacion-formulario">Ver cómo se conserva la solicitud si falla el envío</a>
   <div class="dct-card">
     <div class="dct-card-body">
       <?= inert_form_preview(recipe_code_block('Formulario completo', 'html')) ?>

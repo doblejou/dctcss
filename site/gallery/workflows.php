@@ -1,6 +1,6 @@
 <section class="dct-stack site-workflows" id="casos-de-trabajo" aria-labelledby="casos-de-trabajo-title">
   <h2 id="casos-de-trabajo-title">Qué pasa cuando el trabajo se interrumpe</h2>
-  <p>Explora tres situaciones de una aplicación de ejemplo. Las muestras no consultan pedidos ni guardan contactos.</p>
+  <p>Explora tres situaciones de una aplicación de ejemplo. Las muestras no consultan pedidos ni envían solicitudes.</p>
   <div class="site-workflow-grid">
     <section class="dct-stack" id="estados-de-la-cola" aria-labelledby="estados-cola-title">
       <h3 id="estados-cola-title">La misma cola, cinco muestras</h3>
@@ -11,13 +11,15 @@
     </section>
     <section class="dct-stack" id="recuperacion-formulario" aria-labelledby="recuperacion-title">
       <h3 id="recuperacion-title">Corregir sin volver a empezar</h3>
-      <p>El correo fue rechazado. Sigue el enlace del error: el nombre y la ayuda del campo siguen en su sitio. El envío está desactivado en la muestra.</p>
-      <div class="dct-stack site-recovery-preview">
-        <?= inert_form_preview(str_replace(
-            ['type="submit"', '<h3 id="contact-error-title"', '</h3>'],
-            ['type="button" disabled', '<p id="contact-error-title"', '</p>'],
-            recipe_code_block('Formulario que conserva los valores al fallar', 'html')
-        )) ?>
+      <p>El servidor rechazó el correo del <a href="#formulario-completo">formulario de contacto</a>. Sigue el enlace del error: el nombre, el motivo y el mensaje siguen en su sitio. La muestra no permite enviar datos.</p>
+      <div class="dct-card site-recovery-preview">
+        <div class="dct-card-body">
+          <?= inert_form_preview(str_replace(
+              ['type="submit"', '<h3 id="contact-error-title"', '</h3>'],
+              ['type="button" disabled', '<p id="contact-error-title"', '</p>'],
+              recipe_code_block('Formulario que conserva los valores al fallar', 'html')
+          )) ?>
+        </div>
       </div>
     </section>
   </div>

@@ -165,7 +165,7 @@ foreach (SITE_MOVED_PAGES as $slug => $destination)
 
 $sitemapUrl = $siteUrl . '/sitemap.xml';
 $recipeStyles = [];
-foreach (['Dashboard básico con KPIs', 'Lista de actividad', 'Resumen por contenedor', 'Ajustes con densidad compacta', 'Cola de pedidos: cuatro estados', 'Tabla móvil con identidad de fila'] as $heading)
+foreach (['Formulario completo', 'Dashboard básico con KPIs', 'Lista de actividad', 'Resumen por contenedor', 'Ajustes con densidad compacta', 'Cola de pedidos: cuatro estados', 'Tabla móvil con identidad de fila'] as $heading)
 {
     $recipeStyles[] = recipe_code_block($heading, 'css');
 }

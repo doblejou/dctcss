@@ -72,10 +72,10 @@ HTML;
                 </tr>
               </thead>
               <tbody>
-                <tr class="dct-is-warning">
+                <tr>
                   <th scope="row"><a href="#application-detail">DCT-1043</a></th>
                   <td>15:20</td>
-                  <td>Retenido · confirmar inventario</td>
+                  <td><span class="dct-badge dct-is-warning">Retenido</span> · confirmar inventario</td>
                   <td>Cooperativa del Norte</td>
                   <td class="dct-is-numeric">128,00 €</td>
                 </tr>
@@ -86,7 +86,7 @@ HTML;
                   <td>Laboratorio Hamilton</td>
                   <td class="dct-is-numeric">215,00 €</td>
                 </tr>
-                <tr class="dct-is-success">
+                <tr>
                   <th scope="row">DCT-1045</th>
                   <td>15:50</td>
                   <td>Listo · recoger en el muelle</td>
