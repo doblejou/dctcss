@@ -1,6 +1,6 @@
 <section class="dct-stack" id="navegacion" aria-labelledby="navegacion-title">
 <h3 id="navegacion-title">Navegación</h3>
-<p>Los ejemplos enlazan a contenido de la web para mostrar cómo se distinguen los destinos, la ubicación actual y los pasos no disponibles.</p>
+<p class="dct-mb-0">Los ejemplos enlazan a contenido de la web para mostrar cómo se distinguen los destinos, la ubicación actual y los pasos no disponibles.</p>
 <section class="dct-stack" id="breadcrumb" aria-labelledby="breadcrumb-title">
   <h4 id="breadcrumb-title">Ruta de navegación</h4>
   <div class="dct-card">
@@ -39,7 +39,7 @@
 
 <section class="dct-stack" id="pagination" aria-labelledby="pagination-title">
   <h4 id="pagination-title">Paginación</h4>
-  <p>Este ejemplo usa los apartados de diseño como destinos numerados.</p>
+  <p class="dct-mb-0">Este ejemplo usa los apartados de diseño como destinos numerados.</p>
   <div class="dct-card">
     <div class="dct-card-body">
       <nav class="dct-pagination" aria-label="Apartados de diseño, muestra de paginación">

@@ -643,12 +643,6 @@ El mismo resumen de entrega cabe en una columna lateral o en el área principal.
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--dct-space-3);
-  overflow-wrap: anywhere;
-}
-
-.app-resumen-entrega dd
-{
-  margin-inline-start: 0;
 }
 
 @container (min-width: 28rem)
@@ -663,17 +657,21 @@ El mismo resumen de entrega cabe en una columna lateral o en el área principal.
 
 ```html
 <div class="dct-stack">
-  <div class="app-panel-entrega app-panel-lateral">
-    <dl class="app-resumen-entrega">
-      <div><dt>Pedido</dt><dd>Atlas</dd></div>
-      <div><dt>Destino</dt><dd>Almacén de suministros del norte</dd></div>
-    </dl>
+  <div class="dct-card app-panel-entrega app-panel-lateral">
+    <div class="dct-card-body">
+      <dl class="dct-detail-list app-resumen-entrega">
+        <div class="dct-detail-pair"><dt>Pedido</dt><dd>Atlas</dd></div>
+        <div class="dct-detail-pair"><dt>Destino</dt><dd>Almacén de suministros del norte</dd></div>
+      </dl>
+    </div>
   </div>
-  <div class="app-panel-entrega">
-    <dl class="app-resumen-entrega">
-      <div><dt>Pedido</dt><dd>Boreal</dd></div>
-      <div><dt>Destino</dt><dd>Centro de distribución regional</dd></div>
-    </dl>
+  <div class="dct-card app-panel-entrega">
+    <div class="dct-card-body">
+      <dl class="dct-detail-list app-resumen-entrega">
+        <div class="dct-detail-pair"><dt>Pedido</dt><dd>Boreal</dd></div>
+        <div class="dct-detail-pair"><dt>Destino</dt><dd>Centro de distribución regional</dd></div>
+      </dl>
+    </div>
   </div>
 </div>
 ```
@@ -756,14 +754,14 @@ confundas una consulta fallida con una cola vacía.
 </details>
 <details class="dct-disclosure" open>
   <summary class="dct-disclosure-summary">Pedidos disponibles</summary>
-  <div class="dct-disclosure-content" id="cola-datos" tabindex="-1">
+  <div class="dct-disclosure-content dct-stack" id="cola-datos" tabindex="-1">
     <ol class="dct-stack">
       <li><a href="#cola-pedido-142">Pedido 142</a>: falta inventario. Sale a las <time datetime="11:00">11:00</time>.</li>
       <li><a href="#cola-pedido-145">Pedido 145</a>: falta confirmar el domicilio. Sale a las <time datetime="12:30">12:30</time>.</li>
     </ol>
-    <dl>
-      <dt id="cola-pedido-142" tabindex="-1">Pedido 142</dt><dd>Revisar el stock del lote antes de preparar el envío.</dd>
-      <dt id="cola-pedido-145" tabindex="-1">Pedido 145</dt><dd>Confirmar la calle y el número con el cliente.</dd>
+    <dl class="dct-detail-list dct-stack">
+      <div class="dct-detail-pair"><dt id="cola-pedido-142" tabindex="-1">Pedido 142</dt><dd>Revisar el stock del lote antes de preparar el envío.</dd></div>
+      <div class="dct-detail-pair"><dt id="cola-pedido-145" tabindex="-1">Pedido 145</dt><dd>Confirmar la calle y el número con el cliente.</dd></div>
     </dl>
   </div>
 </details>
@@ -907,7 +905,7 @@ la columna fija vale para identificadores cortos; no congeles nombres largos.
 ```
 
 ```html
-<div class="app-order-table">
+<div class="app-order-table dct-stack">
   <div class="dct-table-wrap" tabindex="0" role="region" aria-labelledby="mobile-orders-caption">
     <table class="dct-table">
       <caption class="dct-table-caption" id="mobile-orders-caption">Pedidos con seguimiento</caption>
@@ -918,9 +916,9 @@ la columna fija vale para identificadores cortos; no congeles nombres largos.
       </tbody>
     </table>
   </div>
-  <dl>
-    <dt id="mobile-order-142" tabindex="-1">Pedido 142</dt><dd>Revisar el stock del lote.</dd>
-    <dt id="mobile-order-145" tabindex="-1">Pedido 145</dt><dd>Confirmar el domicilio.</dd>
+  <dl class="dct-detail-list">
+    <div class="dct-detail-pair"><dt id="mobile-order-142" tabindex="-1">Pedido 142</dt><dd>Revisar el stock del lote.</dd></div>
+    <div class="dct-detail-pair"><dt id="mobile-order-145" tabindex="-1">Pedido 145</dt><dd>Confirmar el domicilio.</dd></div>
   </dl>
 </div>
 ```

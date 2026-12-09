@@ -168,6 +168,32 @@
     margin: 0;
   }
 
+  .site-gallery-section
+  {
+    border-block-start: 1px solid var(--site-line);
+    padding-block-start: var(--dct-space-6);
+  }
+
+  .site-gallery-project
+  {
+    max-inline-size: 30rem;
+  }
+
+  .site-gallery-form
+  {
+    max-inline-size: 42rem;
+  }
+
+  .site-gallery-projects
+  {
+    --dct-grid-min: 12rem;
+  }
+
+  .site-gallery-dashboard
+  {
+    --dct-container-gutter: 0rem;
+  }
+
   @media (max-width: 30rem)
   {
     .site-page > .dct-sidebar-layout,

@@ -1,10 +1,12 @@
-<section class="dct-stack dct-gap-6" id="formularios" aria-labelledby="formularios-title">
-<h2 id="formularios-title">Formularios</h2>
-<p>Prueba campos, opciones y mensajes de validación. El formulario completo es una demostración: puedes rellenarlo sin enviar datos.</p>
+<section class="dct-stack dct-gap-6 site-gallery-section" id="formularios" aria-labelledby="formularios-title">
+<header class="dct-stack dct-gap-2">
+  <h2 class="dct-title" id="formularios-title">Formularios</h2>
+  <p class="dct-subtitle">Prueba campos, opciones y mensajes de validación. Puedes rellenar y limpiar el formulario de contacto; el envío está desactivado.</p>
+</header>
 
 <section class="dct-stack" id="controles" aria-labelledby="controles-title">
   <h3 id="controles-title">Datos del perfil</h3>
-  <div class="dct-card">
+  <div class="dct-card site-gallery-form">
     <div class="dct-card-body">
       <div class="dct-stack">
         <div class="dct-field">
@@ -31,7 +33,7 @@
 
 <section class="dct-stack" id="elecciones" aria-labelledby="elecciones-title">
   <h3 id="elecciones-title">Preferencias de correo</h3>
-  <div class="dct-card">
+  <div class="dct-card site-gallery-form">
     <div class="dct-card-body">
       <div class="dct-stack">
         <label class="dct-choice">
@@ -79,7 +81,11 @@
   <a href="#recuperacion-formulario">Ver cómo se conserva la solicitud si falla el envío</a>
   <div class="dct-card">
     <div class="dct-card-body">
-      <?= inert_form_preview(recipe_code_block('Formulario completo', 'html')) ?>
+      <?= str_replace(
+          ['<form action="/contacto" method="post">', 'type="submit"'],
+          ['<form>', 'type="submit" disabled'],
+          recipe_code_block('Formulario completo', 'html')
+      ) ?>
     </div>
   </div>
 </section>

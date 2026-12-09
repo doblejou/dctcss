@@ -1,6 +1,8 @@
-<section class="dct-stack dct-gap-6" id="componentes" aria-labelledby="componentes-title">
-<h2 id="componentes-title">Componentes</h2>
-<p>Compara las acciones, tarjetas y estados de un panel de proyectos. Puedes abrir los desplegables y probar el diálogo; las acciones de muestra no cambian datos.</p>
+<section class="dct-stack dct-gap-6 site-gallery-section" id="componentes" aria-labelledby="componentes-title">
+<header class="dct-stack dct-gap-2">
+  <h2 class="dct-title" id="componentes-title">Componentes</h2>
+  <p class="dct-subtitle">Compara las acciones, tarjetas y estados de un panel de proyectos. Puedes abrir los desplegables y probar el diálogo; las acciones de muestra no cambian datos.</p>
+</header>
 
 <section class="dct-stack" id="button" aria-labelledby="button-title">
   <h3 id="button-title">Acciones</h3>
@@ -18,27 +20,26 @@
 
 <section class="dct-stack" id="card" aria-labelledby="card-title">
   <h3 id="card-title">Tarjeta de proyecto</h3>
-  <div class="dct-card">
+  <article class="dct-card dct-is-elevated site-gallery-project">
+    <figure class="dct-card-media">
+      <svg viewBox="0 0 640 360" role="img" aria-label="Panel del proyecto Atlas">
+        <rect width="640" height="360" fill="#10201d"></rect>
+        <rect x="55" y="50" width="530" height="260" rx="18" fill="#78e2cd"></rect>
+        <path d="M100 245l90-80 75 48 105-110 170 142" fill="none" stroke="#10201d" stroke-width="18"></path>
+      </svg>
+    </figure>
     <div class="dct-card-body">
-      <article class="dct-card dct-is-elevated">
-        <figure class="dct-card-media">
-          <svg viewBox="0 0 640 360" role="img" aria-label="Panel del proyecto Atlas">
-            <rect width="640" height="360" fill="#10201d"></rect>
-            <rect x="55" y="50" width="530" height="260" rx="18" fill="#78e2cd"></rect>
-            <path d="M100 245l90-80 75 48 105-110 170 142" fill="none" stroke="#10201d" stroke-width="18"></path></svg>
-        </figure>
-        <div class="dct-card-body">
-          <p class="dct-card-subtitle">Proyecto activo</p>
-          <h4 class="dct-card-title">Atlas</h4>
-          <p class="dct-card-content">Panel de seguimiento para el equipo de operaciones.</p>
-          <div class="dct-cluster dct-card-actions">
-            <a class="dct-button dct-is-primary" href="#aplicacion-demo">Ver el panel de muestra</a>
-            <button class="dct-button" type="button">Archivar</button>
-          </div>
-        </div>
-      </article>
+      <header class="dct-stack dct-gap-1">
+        <p class="dct-card-subtitle">Proyecto activo</p>
+        <h4 class="dct-card-title">Atlas</h4>
+      </header>
+      <p class="dct-card-content">Panel de seguimiento para el equipo de operaciones.</p>
+      <div class="dct-cluster dct-card-actions">
+        <a class="dct-button dct-is-primary" href="#aplicacion-demo">Ver el panel de muestra</a>
+        <button class="dct-button" type="button">Archivar</button>
+      </div>
     </div>
-  </div>
+  </article>
 </section>
 
 <section class="dct-stack" id="detail-list" aria-labelledby="detail-list-title">
@@ -74,17 +75,27 @@
 <section class="dct-stack" id="progress" aria-labelledby="progress-title">
   <h3 id="progress-title">Indicadores de progreso</h3>
   <div class="dct-card">
-    <div class="dct-card-body">
-      <label for="progress-base">Importación, 25 %</label>
-      <progress class="dct-progress" id="progress-base" max="100" value="25" aria-label="Importación, 25 %">25 %</progress>
-      <label for="progress-info">Análisis, 45 %</label>
-      <progress class="dct-progress dct-is-info" id="progress-info" max="100" value="45" aria-label="Análisis, 45 %">45 %</progress>
-      <label for="progress-success">Completado, 100 %</label>
-      <progress class="dct-progress dct-is-success" id="progress-success" max="100" value="100" aria-label="Completado, 100 %">100 %</progress>
-      <label for="progress-warning">Cuota utilizada, 75 %</label>
-      <progress class="dct-progress dct-is-warning" id="progress-warning" max="100" value="75" aria-label="Cuota utilizada, 75 %">75 %</progress>
-      <label for="progress-danger">Límite utilizado, 92 %</label>
-      <progress class="dct-progress dct-is-danger" id="progress-danger" max="100" value="92" aria-label="Límite utilizado, 92 %">92 %</progress>
+    <div class="dct-card-body dct-gap-4">
+      <div class="dct-stack dct-gap-2">
+        <label class="dct-label dct-cluster dct-justify-between" id="progress-base-label" for="progress-base">Importación <span class="dct-badge" aria-hidden="true">25 %</span></label>
+        <progress class="dct-progress" id="progress-base" max="100" value="25" aria-labelledby="progress-base-label">25 %</progress>
+      </div>
+      <div class="dct-stack dct-gap-2">
+        <label class="dct-label dct-cluster dct-justify-between" id="progress-info-label" for="progress-info">Análisis <span class="dct-badge dct-is-info" aria-hidden="true">45 %</span></label>
+        <progress class="dct-progress dct-is-info" id="progress-info" max="100" value="45" aria-labelledby="progress-info-label">45 %</progress>
+      </div>
+      <div class="dct-stack dct-gap-2">
+        <label class="dct-label dct-cluster dct-justify-between" id="progress-success-label" for="progress-success">Completado <span class="dct-badge dct-is-success" aria-hidden="true">100 %</span></label>
+        <progress class="dct-progress dct-is-success" id="progress-success" max="100" value="100" aria-labelledby="progress-success-label">100 %</progress>
+      </div>
+      <div class="dct-stack dct-gap-2">
+        <label class="dct-label dct-cluster dct-justify-between" id="progress-warning-label" for="progress-warning">Cuota utilizada <span class="dct-badge dct-is-warning" aria-hidden="true">75 %</span></label>
+        <progress class="dct-progress dct-is-warning" id="progress-warning" max="100" value="75" aria-labelledby="progress-warning-label">75 %</progress>
+      </div>
+      <div class="dct-stack dct-gap-2">
+        <label class="dct-label dct-cluster dct-justify-between" id="progress-danger-label" for="progress-danger">Límite utilizado <span class="dct-badge dct-is-danger" aria-hidden="true">92 %</span></label>
+        <progress class="dct-progress dct-is-danger" id="progress-danger" max="100" value="92" aria-labelledby="progress-danger-label">92 %</progress>
+      </div>
     </div>
   </div>
 </section>
