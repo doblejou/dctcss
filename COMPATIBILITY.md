@@ -37,10 +37,12 @@ La política se revisó el 2026-07-28. Los mínimos corresponden a la disponibil
 
 Las reglas para `forced-colors` son una mejora progresiva: se aplican cuando el navegador expone esa preferencia y se ignoran en los demás sin perder la funcionalidad base.
 
+El equilibrado de líneas de `.dct-display` y `.dct-title` con `text-wrap: balance` es optativo para el navegador. Si lo ignora, los títulos siguen partiendo líneas normalmente.
+
 Para reproducir la revisión, comprueba cada capacidad en las tablas de compatibilidad de [MDN](https://developer.mozilla.org/en-US/docs/Web) y toma, para cada navegador, la versión más alta requerida. Popover API fija los mínimos actuales: [Chrome 114, Firefox 125 y Safari 17](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API#browser_compatibility). Si el CSS incorpora una capacidad con un mínimo superior, este documento debe actualizarse en el mismo cambio.
 
 El framework no transpila CSS, no incluye polyfills ni distribuye JavaScript. La aplicación es responsable del estado interactivo, de probar sus plataformas concretas y de proporcionar degradaciones fuera del objetivo.
 
 Durante 1.x, clases, tokens, atributos requeridos y nombres de artefacto permanecen compatibles. Las adiciones usan versiones menores, las correcciones versiones patch y los cambios incompatibles requieren una versión mayor.
 
-`1.7.4` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la lista de pares y las demás ampliaciones son opcionales. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.
+`1.7.5` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la lista de pares y las demás ampliaciones son opcionales. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.

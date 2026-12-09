@@ -1,4 +1,4 @@
-/*! dctcss v1.7.4 | MIT License | Generated from src/; do not edit. */
+/*! dctcss v1.7.5 | MIT License | Generated from src/; do not edit. */
 @layer dct-reset, dct-tokens, dct-base, dct-layout, dct-components, dct-utilities, dct-themes;
 
 
@@ -41,10 +41,6 @@
     --dct-panel-padding: var(--dct-space-5);
     --dct-navigation-padding-block: var(--dct-space-3);
     --dct-navigation-padding-inline: var(--dct-space-4);
-    --dct-navbar-inverse-background: #10201d;
-    --dct-navbar-inverse-text: #ffffff;
-    --dct-navbar-inverse-text-muted: #c4d2ce;
-    --dct-navbar-inverse-hover: #243a35;
     --dct-duration-fast: 120ms;
     --dct-duration-normal: 200ms;
     --dct-easing-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -1008,18 +1004,22 @@
     overflow-wrap: anywhere;
   }
 
-  :where(.dct-display) {
+  :where(.dct-display, .dct-title)
+  {
     color: var(--dct-color-text);
-    font-size: var(--dct-font-size-3xl);
     font-weight: var(--dct-font-weight-bold);
     line-height: var(--dct-line-height-tight);
+    text-wrap: balance;
   }
 
-  :where(.dct-title) {
-    color: var(--dct-color-text);
+  :where(.dct-display)
+  {
+    font-size: clamp(var(--dct-font-size-3xl), 4vw, var(--dct-font-size-3xl) * 1.4);
+  }
+
+  :where(.dct-title)
+  {
     font-size: var(--dct-font-size-2xl);
-    font-weight: var(--dct-font-weight-bold);
-    line-height: var(--dct-line-height-tight);
   }
 
   :where(.dct-subtitle) {

@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.7.4 para construir o rediseñar interfaces web con su API CSS, con la apariencia predeterminada o conservando la identidad visual existente.
+description: Usa dctcss 1.7.5 para construir o rediseñar interfaces web con su API CSS, con la apariencia predeterminada o conservando la identidad visual existente.
 ---
 
-# dctcss 1.7.4
+# dctcss 1.7.5
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 

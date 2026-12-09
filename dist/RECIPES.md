@@ -1,4 +1,4 @@
-# Recetas dctcss 1.7.4
+# Recetas dctcss 1.7.5
 
 Toda API dctcss usada en estas recetas pertenece al inventario estable. Algunas composiciones incluyen CSS o JavaScript de aplicación identificado expresamente y sin prefijo `dct-`. Los atributos HTML ordinarios como `type`, `name`, `autocomplete`, `action` o `accept` siguen siendo necesarios cuando la semántica y la aplicación los requieran; el inventario de atributos del manifiesto no es una lista blanca de HTML.
 
@@ -669,6 +669,13 @@ Comparte un `name` no vacío entre los `details` del mismo grupo. Usa otro nombr
 </div>
 ```
 ## Cola de pedidos: cuatro estados
+
+Cuando la cola es la tarea principal de la pantalla, ponla justo debajo de
+`.dct-display`. Usa una sola superficie para el conjunto: después de la cola,
+apila la ficha en `.dct-stack` y distribuye filtros y acciones del informe con
+`.dct-grid`. Si hace falta marcar dónde empieza una sección, usa un borde
+superior con `--dct-color-border-subtle` en el CSS de la aplicación. Deja los
+avisos dentro de la sección a la que afectan.
 
 Renderiza solo el estado actual de cada región. Estas cuatro muestras están
 juntas para poder compararlas. Conserva el encabezado y el espacio de la cola

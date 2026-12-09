@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.5 - 2026-12-09
+
+- El titular destacado crece en pantallas amplias y los títulos equilibran sus líneas cuando el navegador lo admite. Se conservan las clases, los tokens y los mínimos de navegador.
+- La mesa de expediciones da prioridad a la cola y agrupa la ficha y el informe con espacio, sin añadir CSS al framework para esa composición.
+- Eliminadas las declaraciones de los tokens de navegación inversa que los temas ya definían en la raíz.
+
 ## 1.7.4 - 2026-12-09
 
 - La skill añade dos encargos breves para rediseñar una interfaz existente: adoptar la apariencia predeterminada de dctcss o conservar la identidad visual del proyecto.

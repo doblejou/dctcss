@@ -9,18 +9,22 @@
     overflow-wrap: anywhere;
   }
 
-  :where(.dct-display) {
+  :where(.dct-display, .dct-title)
+  {
     color: var(--dct-color-text);
-    font-size: var(--dct-font-size-3xl);
     font-weight: var(--dct-font-weight-bold);
     line-height: var(--dct-line-height-tight);
+    text-wrap: balance;
   }
 
-  :where(.dct-title) {
-    color: var(--dct-color-text);
+  :where(.dct-display)
+  {
+    font-size: clamp(var(--dct-font-size-3xl), 4vw, var(--dct-font-size-3xl) * 1.4);
+  }
+
+  :where(.dct-title)
+  {
     font-size: var(--dct-font-size-2xl);
-    font-weight: var(--dct-font-weight-bold);
-    line-height: var(--dct-line-height-tight);
   }
 
   :where(.dct-subtitle) {

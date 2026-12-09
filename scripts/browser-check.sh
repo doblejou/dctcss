@@ -229,7 +229,12 @@ cat > "$PROBE" <<'HTML'
       check(number(style("display").fontSize) > number(style("title").fontSize), "display hierarchy");
       check(number(style("title").fontSize) > number(style("subtitle").fontSize), "title hierarchy");
       check(number(style("meta").fontSize) < number(style("subtitle").fontSize), "metadata hierarchy");
-      check(number(style("content-title").fontSize) === number(style("display").fontSize), "content heading scale");
+      const contentTitleSize = number(style("content-title").fontSize);
+      const displaySize = number(style("display").fontSize);
+      check(query.has("wide") ? displaySize > contentTitleSize && displaySize <= contentTitleSize * 1.4 : displaySize === contentTitleSize, "fluid display heading and fixed content heading scale");
+      if (CSS.supports("text-wrap", "balance")) {
+        check(style("display").textWrap === "balance" && style("title").textWrap === "balance", "balanced display and title");
+      }
       check(number(style("compact").height) < number(style("normal").height), "compact controls");
       check(Math.abs(document.getElementById("field-without-help").getBoundingClientRect().height - document.getElementById("field-with-help").getBoundingClientRect().height) <= 0.5, "field controls keep equal height with optional help");
       check(Math.abs(number(style("icon").width) - number(style("icon").height)) <= 1, "square icon button");
@@ -293,7 +298,8 @@ HTML
 run_probe() {
   label=$1
   query=${2:-}
-  output=$(node "$PLAYWRIGHT_RUNNER" dump "file://$PROBE$query" 844 900)
+  width=${3:-844}
+  output=$(node "$PLAYWRIGHT_RUNNER" dump "file://$PROBE$query" "$width" 900)
   case "$output" in
     *'data-browser-check="passed"'*) ;;
     *)
@@ -306,6 +312,7 @@ run_probe() {
 }
 
 run_probe default
+run_probe wide '?wide=1' 1440
 run_probe dark '?dark=1'
 run_probe reduced-motion '?reduced=1'
 run_probe zoom-200 '?scale=200'
@@ -315,6 +322,7 @@ MINIFIED_PROBE="$TEMP_DIR/system-probe-minified.html"
 sed 's#downloads/dct\.css#downloads/dct.min.css#' "$PROBE" > "$MINIFIED_PROBE"
 PROBE=$MINIFIED_PROBE
 run_probe minified
+run_probe minified-wide '?wide=1' 1440
 run_probe minified-dark '?dark=1'
 
 printf '%s\n' 'Browser checks passed.'

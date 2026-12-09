@@ -76,7 +76,7 @@ diff -qr -- "$BUILD_TWO/skills/dctcss/references" "$ROOT_DIR/skills/dctcss/refer
 
 SITE_URL=$(php "$SCRIPT_DIR/validate.php" --print-site-url)
 cp -R -- "$BUILD_ONE/public" "$TEMP_DIR/public-nested-main"
-sed 's#<div class="dct-main dct-stack">#<main class="dct-main dct-stack">#' "$BUILD_ONE/public/ejemplos.html" > "$TEMP_DIR/public-nested-main/ejemplos.html"
+sed 's#<div class="dct-main dct-stack dct-gap-5">#<main class="dct-main dct-stack dct-gap-5">#' "$BUILD_ONE/public/ejemplos.html" > "$TEMP_DIR/public-nested-main/ejemplos.html"
 expect_failure 'a nested main landmark' php "$SCRIPT_DIR/validate.php" "$TEMP_DIR/public-nested-main" "$BUILD_ONE/dist" "$SITE_URL" "$ROOT_DIR/skills/dctcss/references"
 
 cp -R -- "$BUILD_ONE/public" "$TEMP_DIR/public-active-form"

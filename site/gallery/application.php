@@ -28,7 +28,7 @@ HTML;
   <h2 class="dct-title" id="aplicacion-demo-title">Mesa de expediciones</h2>
   <p id="alcance">Datos de muestra. Puedes abrir la ficha, probar los filtros y simular el envío del informe.</p>
 
-  <div class="dct-card dct-is-elevated" id="application-preview">
+  <div class="dct-card" id="application-preview">
     <div class="dct-card-body dct-p-3">
       <nav class="dct-navbar dct-is-inverse" aria-label="Mesa de expediciones" data-dct-density="compact">
         <a class="dct-navbar-brand" href="#aplicacion-demo">Muelle Norte</a>
@@ -48,7 +48,7 @@ HTML;
         <button class="dct-button dct-is-small" type="button" popovertarget="application-shift" popovertargetaction="hide">Cerrar nota</button>
       </div>
 
-      <div class="dct-main dct-stack">
+      <div class="dct-main dct-stack dct-gap-5">
         <header class="dct-cluster dct-justify-between">
           <div>
             <p class="dct-meta">Turno de tarde · Próximo corte a las 16:00</p>
@@ -98,43 +98,43 @@ HTML;
           </div>
         </section>
 
-        <article class="dct-card dct-is-elevated" id="application-detail" aria-labelledby="application-detail-title" tabindex="-1">
-          <div class="dct-card-body">
+        <article class="dct-stack dct-gap-3" id="application-detail" aria-labelledby="application-detail-title" tabindex="-1">
+          <header class="dct-stack dct-gap-1">
             <p class="dct-meta">Pedido DCT-1043 · Cooperativa del Norte</p>
-            <h4 class="dct-card-title" id="application-detail-title">Confirmar inventario antes de las 15:20</h4>
-            <dl class="dct-detail-list">
-              <div class="dct-detail-pair"><dt>Estado</dt><dd>Retenido</dd></div>
-              <div class="dct-detail-pair"><dt>Importe</dt><dd>128,00 €</dd></div>
-              <div class="dct-detail-pair"><dt>Responsable</dt><dd>Equipo de almacén</dd></div>
-              <div class="dct-detail-pair"><dt>Contacto</dt><dd>coordinaciondeexpedicionesdelnorte@example.com</dd></div>
-            </dl>
-            <aside class="dct-message dct-is-warning" aria-labelledby="application-warning-title">
-              <div class="dct-message-body">
-                <p class="dct-message-title" id="application-warning-title">Faltan dos unidades del lote B12</p>
-                <p class="dct-message-content">El recuento marca 10 de 12. Confirma la reserva antes de entregar el pedido al transportista.</p>
-              </div>
-            </aside>
-            <details class="dct-disclosure">
-              <summary class="dct-disclosure-summary">Ver el último movimiento</summary>
-              <div class="dct-disclosure-content"><p>A las 14:05, el equipo movió 10 unidades a la zona de expedición. La reserva de las otras dos sigue pendiente.</p></div>
-            </details>
-          </div>
+            <h4 class="dct-title" id="application-detail-title">Confirmar inventario antes de las 15:20</h4>
+          </header>
+          <dl class="dct-detail-list">
+            <div class="dct-detail-pair"><dt>Estado</dt><dd>Retenido</dd></div>
+            <div class="dct-detail-pair"><dt>Importe</dt><dd>128,00 €</dd></div>
+            <div class="dct-detail-pair"><dt>Responsable</dt><dd>Equipo de almacén</dd></div>
+            <div class="dct-detail-pair"><dt>Contacto</dt><dd>coordinaciondeexpedicionesdelnorte@example.com</dd></div>
+          </dl>
+          <aside class="dct-message dct-is-warning" aria-labelledby="application-warning-title">
+            <div class="dct-message-body">
+              <p class="dct-message-title" id="application-warning-title">Faltan dos unidades del lote B12</p>
+              <p class="dct-message-content">El recuento marca 10 de 12. Confirma la reserva antes de entregar el pedido al transportista.</p>
+            </div>
+          </aside>
+          <details class="dct-disclosure">
+            <summary class="dct-disclosure-summary">Ver el último movimiento</summary>
+            <div class="dct-disclosure-content"><p>A las 14:05, el equipo movió 10 unidades a la zona de expedición. La reserva de las otras dos sigue pendiente.</p></div>
+          </details>
         </article>
 
         <section class="dct-grid" aria-label="Cierre de turno">
-          <article class="dct-card" id="application-settings" data-dct-density="compact" aria-labelledby="application-settings-title">
-            <div class="dct-card-body">
-              <h4 class="dct-card-title" id="application-settings-title">Filtros del informe</h4><?= inert_form_preview($reportFilters) ?>
-            </div>
+          <article class="dct-stack dct-gap-3" id="application-settings" data-dct-density="compact" aria-labelledby="application-settings-title">
+            <h4 class="dct-title" id="application-settings-title">Filtros del informe</h4><?= inert_form_preview($reportFilters) ?>
           </article>
-          <article class="dct-card" aria-labelledby="application-report-title">
-            <div class="dct-card-body">
+          <article class="dct-stack dct-gap-3" aria-labelledby="application-report-title">
+            <header class="dct-stack dct-gap-1">
               <p class="dct-meta">Relevo</p>
-              <h4 class="dct-card-title" id="application-report-title">Informe del turno</h4>
-              <p class="dct-card-content">Deja constancia de los pedidos retenidos para que el siguiente turno sepa qué revisar.</p>
-              <div class="dct-cluster dct-card-actions">
-                <button class="dct-button dct-is-primary" id="application-dialog-trigger" type="button" aria-haspopup="dialog" aria-controls="application-dialog">Revisar publicación</button>
-              </div>
+              <h4 class="dct-title" id="application-report-title">Informe del turno</h4>
+            </header>
+            <div class="dct-content">
+              <p>Deja constancia de los pedidos retenidos para que el siguiente turno sepa qué revisar.</p>
+            </div>
+            <div class="dct-cluster">
+              <button class="dct-button dct-is-primary" id="application-dialog-trigger" type="button" aria-haspopup="dialog" aria-controls="application-dialog">Revisar publicación</button>
             </div>
           </article>
         </section>

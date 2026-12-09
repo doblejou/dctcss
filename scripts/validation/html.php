@@ -90,6 +90,8 @@ function validate_reference_application(DOMDocument $document, string $path): vo
     $required = [
         'navigation' => ['.dct-navbar'],
         'page title' => ['.dct-display', '.dct-title'],
+        'vertical layout' => ['.dct-stack'],
+        'responsive grid' => ['.dct-grid'],
         'table' => ['.dct-table'],
         'form control' => ['.dct-input', '.dct-select'],
         'message' => ['.dct-message'],
@@ -104,10 +106,6 @@ function validate_reference_application(DOMDocument $document, string $path): vo
         if (!$found) {
             fail("Reference application lacks its $label in $path.");
         }
-    }
-    $cards = $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " dct-card ")]', $root);
-    if (($cards?->length ?? 0) < 3) {
-        fail("Reference application must compose at least three KPI/content cards in $path.");
     }
     if (($xpath->query('.//*[@data-dct-density="compact"]', $root)?->length ?? 0) === 0) {
         fail("Reference application must demonstrate compact density in $path.");
