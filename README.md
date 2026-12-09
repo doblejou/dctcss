@@ -1,6 +1,6 @@
 # dctcss
 
-Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.7.2` y toda su API pública usa el prefijo `dct-`.
+Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.7.3` y toda su API pública usa el prefijo `dct-`.
 
 dctcss está diseñado principalmente para agentes de IA. El [manifiesto estructurado](src/dctcss-api.json) contiene el inventario de la API y la [skill](skills/dctcss/SKILL.md) define el marcado, las decisiones y las reglas de accesibilidad.
 
@@ -136,13 +136,36 @@ del remoto y prepara únicamente `.ai-rules/`, incluidas las bajas respecto al
 remoto. El clon usa los hooks de la carpeta de trabajo original. Si la preparación
 falla, no uses ese clon para publicar; corrige el fallo y repite con un destino nuevo.
 
-Para publicar en GitHub, sube la etiqueta `v` seguida de `VERSION` y ejecuta
-`make github-release` desde ese commit, con `origin` apuntando al proyecto y
-GitHub CLI autenticado. El comando comprueba la etiqueta remota, extrae `dist/`
-del commit etiquetado, verifica sus checksums y analiza el historial y los
-adjuntos antes de subirlos. Para el despliegue web, `make check-release` analiza
-también `public/` y `dist/`. Los hooks son locales: un clon nuevo necesita
-activarlos y la interfaz web de GitHub no los ejecuta.
+Para una release del framework desde el árbol de trabajo, usa `release.sh` con
+Git y GitHub CLI autenticados y la identidad de Git configurada. Enumera los
+archivos que deban entrar en la release, uno por uno. Por ejemplo, para un
+cambio del validador con los metadatos de versión ya actualizados:
+
+```sh
+sh scripts/release.sh prepare https://github.com/doblejou/dctcss ../dctcss-release \
+  VERSION CHANGELOG.md COMPATIBILITY.md README.md docs/RECIPES.md \
+  src/dctcss-api.json skills/dctcss/SKILL.md scripts/dctcss-validate.php
+git -C ../dctcss-release diff --cached
+sh scripts/release.sh publish ../dctcss-release
+```
+
+`prepare` usa un clon nuevo, incorpora las reglas compartidas, construye en
+producción y ejecuta `make check-release`. No copia `.env` ni las salidas locales:
+regenera los artefactos. Puedes fijar `SITE_URL` en el entorno si necesitas un
+origen distinto al de `.env.example`. Una ruta seleccionada que falta en el
+árbol de trabajo retira ese archivo del clon si existía en el remoto.
+
+`publish` exige que el contenido preparado siga intacto. Crea el commit y la
+etiqueta, los sube juntos con los hooks activos y llama a `make github-release`.
+Si se interrumpe tras el push, repite `publish` en el mismo clon. También
+descarga y verifica los adjuntos. Si encuentra un borrador o adjuntos distintos
+de los esperados, se detiene para que puedas revisar la release en GitHub. El
+comando no despliega la web.
+
+Para publicar manualmente desde un commit ya validado, sube la etiqueta `v`
+seguida de `VERSION` y ejecuta `make github-release` desde ese commit. Este
+comando comprueba la etiqueta remota, extrae `dist/` del commit etiquetado,
+verifica sus checksums y analiza el historial y los adjuntos antes de subirlos.
 
 Las regresiones visuales se comparan con los PNG de `scripts/visual-baselines/`: la aplicación de referencia y las comparaciones de ajustes y pedidos a 390 y 1440 px, más la cabecera fija con la página desplazada a 1440 px, en temas claro y oscuro. Tras revisar un cambio visual deliberado, actualiza los patrones con `sh scripts/visual-check.sh public /tmp/dctcss-visual --update-baselines` y vuelve a ejecutar `sh scripts/check.sh`.
 

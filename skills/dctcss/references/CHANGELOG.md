@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.3 - 2026-12-09
+
+- `scripts/release.sh` automatiza la preparación y la publicación de releases en dos pasos: deja los cambios listos para revisión, permite reanudar tras el push y comprueba los adjuntos publicados.
+- El README documenta el flujo. La API CSS y los mínimos de navegador se mantienen.
+
 ## 1.7.2 - 2026-12-09
 
 - La cabecera de la documentación deja visibles los destinos del índice al ampliar el texto.
