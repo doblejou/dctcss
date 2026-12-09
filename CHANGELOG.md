@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.4 - 2026-12-09
+
+- La skill añade dos encargos breves para rediseñar una interfaz existente: adoptar la apariencia predeterminada de dctcss o conservar la identidad visual del proyecto.
+- El flujo de rediseño cubre páginas, componentes compartidos y comprobación de los recorridos existentes. La API CSS y los mínimos de navegador se mantienen.
+
 ## 1.7.3 - 2026-12-09
 
 - `scripts/release.sh` automatiza la preparación y la publicación de releases en dos pasos: deja los cambios listos para revisión, permite reanudar tras el push y comprueba los adjuntos publicados.

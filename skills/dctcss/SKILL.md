@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.7.3 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
+description: Usa dctcss 1.7.4 para construir o rediseñar interfaces web con su API CSS, con la apariencia predeterminada o conservando la identidad visual existente.
 ---
 
-# dctcss 1.7.3
+# dctcss 1.7.4
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 
@@ -15,6 +15,7 @@ La unidad instalable es la carpeta completa `skills/dctcss/`, incluidos `SKILL.m
 |---|---|
 | Diseñar una pantalla | [Diseña desde la tarea](#diseña-desde-la-tarea) |
 | Auditar o pulir una pantalla | [Revisa o pule una pantalla](#revisa-o-pule-una-pantalla) |
+| Rediseñar una interfaz existente | [Rediseña la interfaz](#rediseña-la-interfaz) |
 | Elegir un patrón | [Matriz de decisión](#matriz-de-decisión) y [recetas copiables](references/RECIPES.md) |
 | Componer una página | [Layout](references/RECIPES.md#referencia-de-layout) y [utilidades](references/RECIPES.md#referencia-de-utilidades) |
 | Escribir el marcado | [Componentes](references/RECIPES.md#referencia-de-componentes), [formularios](references/RECIPES.md#referencia-de-formularios) y [navegación](references/RECIPES.md#referencia-de-navegación) |
@@ -24,7 +25,7 @@ La unidad instalable es la carpeta completa `skills/dctcss/`, incluidos `SKILL.m
 ## Flujo operativo
 
 1. Lee las reglas de decisión de esta skill antes de generar marcado.
-2. Para una pantalla nueva, sigue «Diseña desde la tarea». Si te piden revisar o pulir una existente, sigue «Revisa o pule una pantalla». Para cualquier otra edición, conserva el sistema visual, la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
+2. Para una pantalla nueva, sigue «Diseña desde la tarea». Si te piden revisar o pulir una existente, sigue «Revisa o pule una pantalla». Para un rediseño explícito, sigue «Rediseña la interfaz». En las demás ediciones, conserva el sistema visual, la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
 3. Usa el inventario `references/dctcss-api.json` (`schemaVersion: 2`) para confirmar qué API existe y qué marcado exige. No necesitas leerlo completo para tareas pequeñas.
 4. Consulta `references/RECIPES.md` para composiciones completas y `references/CHANGELOG.md` antes de actualizar una versión instalada.
 5. Valida el HTML con el CLI de la distribución cuando esté disponible. Si te falta, puedes obtener `dctcss-validate.php` de la [release de GitHub](https://github.com/doblejou/dctcss/releases) correspondiente a tu versión. Desde la carpeta de la skill, ejecuta `php ruta/al/dctcss-validate.php --manifest references/dctcss-api.json ruta/al/html`.
@@ -82,11 +83,21 @@ Si el encargo es una auditoría, entrega los hallazgos sin editar archivos. Si t
 3. **Si vas a editar, anota primero lo que debe seguir funcionando.** Conserva destinos, datos, formularios (incluidos su método, nombres y estados), acciones, selectores usados por scripts y pruebas, y recorrido del foco. Un dato informativo no se convierte en un control editable para rellenar la interfaz: comprueba que la aplicación admite el cambio. Usa los tokens y patrones del proyecto antes de añadir estilos propios. Si el encargo consiste en reorganizar los controles o el contenido, conserva el fondo, el borde y el espaciado interior del bloque salvo que también quieras cambiar su aspecto.
 4. **Compara el antes y el después.** Comprueba en ambos tamaños que la tarea es más clara y que los recorridos afectados siguen funcionando. Revisa la página en su contexto, incluida la cabecera al desplazarte si es fija. Ejecuta las pruebas disponibles y el validador para el HTML resultante cuando corresponda. Indica qué se verificó en navegador.
 
-En un rediseño con rutas dinámicas, registra enlaces, formularios (destino,
-método y campos) y selectores de prueba antes de editar. Compara los mismos
-recorridos y estados al terminar. Si la aplicación genera HTML en el cliente,
-valida el DOM renderizado y vuelve a comprobarlo tras interacciones relevantes:
-un inventario detecta pérdidas de marcado, pero no verifica los comportamientos.
+## Rediseña la interfaz
+
+En OpenCode basta con uno de estos encargos breves:
+
+| Encargo | Qué cambia |
+|---|---|
+| `@dctcss Rediseña todo con el estilo predeterminado` | Adopta la paleta, tipografía, espaciado, densidad y superficies predeterminados de la versión instalada de dctcss. Conserva el nombre y el logotipo. Revisa las sobreescrituras visuales que impidan aplicar esos valores. |
+| `@dctcss Rediseña todo conservando la marca` | Recompón las páginas con layouts y componentes de dctcss, conservando el logotipo, la paleta, la tipografía y los demás rasgos de la identidad existente. Adapta los tokens en el CSS de la aplicación cuando haga falta. |
+
+Estos encargos piden implementar el rediseño. «Todo» abarca las páginas y los
+componentes compartidos; si el encargo nombra páginas concretas, limita el alcance a ellas.
+
+1. Antes de editar, inventaría rutas, plantillas compartidas y estados de la UI. Registra enlaces, formularios (destino, método y campos), acciones y selectores que usan los scripts y las pruebas. Conserva su funcionamiento, el contenido y la lógica de negocio.
+2. Empieza por la navegación, el layout base y los componentes compartidos. Después revisa cada página según «Diseña desde la tarea»: recompón la jerarquía y el marcado para que el contenido y la acción principal respondan a la tarea de esa página. Conserva los estilos propios necesarios en el CSS de la aplicación.
+3. Compara los recorridos y estados antes y después en móvil y escritorio. Comprueba el teclado y el foco, ejecuta las pruebas disponibles y valida el marcado. Si la aplicación genera HTML en el cliente, valida el DOM renderizado y vuelve a comprobarlo tras las interacciones relevantes. Indica qué rutas y estados verificaste y cuáles quedaron sin comprobar.
 
 ## Matriz de decisión
 
