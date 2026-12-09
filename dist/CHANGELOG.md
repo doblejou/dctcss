@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.2 - 2026-12-09
+
+- La cabecera de la documentación deja visibles los destinos del índice al ampliar el texto.
+- El validador rechaza referencias vacías usadas como nombre accesible o descripción de un error.
+- Las URLs del CSS dependen de su contenido, y el build regenera la skill si faltan sus referencias.
+- La API CSS y los mínimos de navegador se mantienen.
+
 ## 1.7.1 - 2026-12-08
 
 - Los ejemplos de ajustes y pedidos conservan una superficie coherente; la cabecera de la web es opaca al desplazarse.

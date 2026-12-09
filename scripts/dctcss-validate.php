@@ -91,7 +91,7 @@ final class DctcssContractValidator
                         $this->error($path, $element, 'DCT_REQUIRED_CLASS', "$publicName requires $required on the same element.");
                     }
                 }
-                $this->validateCommon($path, $element, $publicName, $contract);
+                $this->validateCommon($path, $element, $publicName, $contract, $ids);
                 foreach ($contract['requiresAncestor'] ?? [] as $required) {
                     if (!$this->hasAncestor($element, $required)) {
                         $this->error($path, $element, 'DCT_REQUIRED_ANCESTOR', "$publicName requires ancestor $required.");
@@ -116,9 +116,9 @@ final class DctcssContractValidator
                 if ($valid === []) {
                     $this->error($path, $element, 'DCT_INVALID_MODIFIER', "$publicName is not valid on <$tag>.");
                 }
-                $this->validateCommon($path, $element, $publicName, $contract);
+                $this->validateCommon($path, $element, $publicName, $contract, $ids);
                 foreach ($contract['requiresAttributesByElement'][$tag] ?? [] as $required) {
-                    if (!$this->hasAttributeRequirement($element, $required)) {
+                    if (!$this->hasAttributeRequirement($element, $required, $ids)) {
                         $this->error($path, $element, 'DCT_REQUIRED_ATTRIBUTE', "$publicName on <$tag> requires $required.");
                     }
                 }
@@ -168,22 +168,22 @@ final class DctcssContractValidator
         }
     }
 
-    private function validateCommon(string $path, DOMElement $element, string $name, array $contract): void
+    private function validateCommon(string $path, DOMElement $element, string $name, array $contract, array $ids): void
     {
         foreach ($contract['requiresAttributes'] ?? [] as $required) {
-            if (!$this->hasAttributeRequirement($element, $required)) {
+            if (!$this->hasAttributeRequirement($element, $required, $ids)) {
                 $this->error($path, $element, 'DCT_REQUIRED_ATTRIBUTE', "$name requires $required.");
             }
         }
         if (isset($contract['requiresOneOfAttributes'])) {
-            $found = array_filter($contract['requiresOneOfAttributes'], fn(string $required): bool => $this->hasAttributeRequirement($element, $required));
+            $found = array_filter($contract['requiresOneOfAttributes'], fn(string $required): bool => $this->hasAttributeRequirement($element, $required, $ids));
             if ($found === []) {
                 $this->error($path, $element, 'DCT_REQUIRED_ATTRIBUTE', "$name requires one of " . implode(', ', $contract['requiresOneOfAttributes']) . '.');
             }
         }
         if (isset($contract['requiresDescendantAttributes'])) {
             foreach ($element->getElementsByTagName('*') as $descendant) {
-                $found = array_filter($contract['requiresDescendantAttributes'], fn(string $required): bool => $this->hasAttributeRequirement($descendant, $required));
+                $found = array_filter($contract['requiresDescendantAttributes'], fn(string $required): bool => $this->hasAttributeRequirement($descendant, $required, $ids));
                 if (count($found) === count($contract['requiresDescendantAttributes'])) {
                     return;
                 }
@@ -257,14 +257,105 @@ final class DctcssContractValidator
         return false;
     }
 
-    public static function hasAttributeRequirement(DOMElement $element, string $requirement): bool
+    ################################################
+    #
+    #  hasAttributeRequirement
+    #
+    #  Verifica el atributo y, si aporta texto accesible, que no esté vacío.
+    #
+    ################################################
+    private function hasAttributeRequirement(DOMElement $element, string $requirement, array $ids): bool
     {
         [$name, $value] = array_pad(explode('=', $requirement, 2), 2, null);
-        if (in_array($name, ['aria-label', 'aria-labelledby'], true) && trim($element->getAttribute($name)) === '') {
+        $actual = $element->getAttribute($name);
+        if (!$element->hasAttribute($name) || ($value !== null && $actual !== $value))
+        {
             return false;
         }
 
-        return $element->hasAttribute($name) && ($value === null || $element->getAttribute($name) === $value);
+        if ($name === 'aria-label')
+        {
+            return preg_match('/[^\s\p{Z}]/u', $actual) === 1;
+        }
+
+        if (!in_array($name, ['aria-labelledby', 'aria-describedby'], true))
+        {
+            return true;
+        }
+
+        $targets = preg_split('/\s+/', trim($actual), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        foreach ($targets as $id)
+        {
+            $target = $ids[$id] ?? null;
+            if (!$target instanceof DOMElement)
+            {
+                continue;
+            }
+
+            $includeHidden = false;
+            for ($ancestor = $target; $ancestor instanceof DOMElement; $ancestor = $ancestor->parentNode)
+            {
+                if ($ancestor->hasAttribute('hidden') || $ancestor->getAttribute('aria-hidden') === 'true')
+                {
+                    $includeHidden = true;
+                    break;
+                }
+            }
+
+            if ($this->hasReferenceContent($target, $includeHidden))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    ################################################
+    #
+    #  hasReferenceContent
+    #
+    #  Busca fuentes de texto accesible comprobables en el HTML estático.
+    #
+    ################################################
+    private function hasReferenceContent(DOMElement $element, bool $includeHidden): bool
+    {
+        $tag = strtolower($element->tagName);
+        if (in_array($tag, ['script', 'style', 'template'], true)
+            || (!$includeHidden && ($element->hasAttribute('hidden') || $element->getAttribute('aria-hidden') === 'true')))
+        {
+            return false;
+        }
+
+        foreach (['aria-label', 'title'] as $name)
+        {
+            if (preg_match('/[^\s\p{Z}]/u', $element->getAttribute($name)) === 1)
+            {
+                return true;
+            }
+        }
+
+        if ((in_array($tag, ['img', 'area'], true) || ($tag === 'input' && strtolower($element->getAttribute('type')) === 'image'))
+            && preg_match('/[^\s\p{Z}]/u', $element->getAttribute('alt')) === 1)
+        {
+            return true;
+        }
+
+        if ($tag === 'input' && preg_match('/[^\s\p{Z}]/u', $element->getAttribute('value')) === 1)
+        {
+            return true;
+        }
+
+        foreach ($element->childNodes as $child)
+        {
+            if (($child instanceof DOMText && preg_match('/[^\s\p{Z}]/u', $child->textContent) === 1)
+                || ($child instanceof DOMElement && $this->hasReferenceContent($child, $includeHidden)))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     ################################################

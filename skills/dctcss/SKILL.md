@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.7.1 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
+description: Usa dctcss 1.7.2 para construir aplicaciones web con su API CSS estable, accesible y legible por agentes.
 ---
 
-# dctcss 1.7.1
+# dctcss 1.7.2
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 

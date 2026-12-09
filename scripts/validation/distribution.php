@@ -17,10 +17,29 @@ function validate_generated_permissions(string $directory, string $label): void
     }
 }
 
-function validate_skill_package(string $root): void
+################################################
+#
+#  validate_skill_package
+#
+#  Comprueba las fuentes de la skill y admite referencias pendientes de generar.
+#
+################################################
+function validate_skill_package(string $root, string $referencesDirectory): void
 {
     $directory = "$root/skills/dctcss";
-    exact_set(directory_entries($directory), ['SKILL.md', 'LICENSE', 'references'], 'Skill package entries');
+    $entries = directory_entries($directory);
+    $expected = array
+    (
+        'SKILL.md',
+        'LICENSE',
+
+    );
+    if ($referencesDirectory === "$directory/references" || in_array('references', $entries, true))
+    {
+        $expected[] = 'references';
+    }
+
+    exact_set($entries, $expected, 'Skill package entries');
     if (read_file("$directory/LICENSE") !== read_file("$root/LICENSE")) {
         fail('The skill license differs from the project license.');
     }

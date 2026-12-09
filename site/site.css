@@ -13,8 +13,9 @@
   }
 
   html {
+    --site-scroll-offset: 1rem;
     scroll-behavior: smooth;
-    scroll-padding-block-start: 5.5rem;
+    scroll-padding-block-start: var(--site-scroll-offset);
   }
 
   [data-site-copy][hidden]
@@ -25,8 +26,7 @@
   .site-header {
     background: var(--site-ink);
     border-block-end: 1px solid rgb(255 255 255 / 0.1);
-    inset-block-start: 0;
-    position: sticky;
+    position: relative;
     z-index: 50;
   }
 
@@ -146,8 +146,8 @@
     border-inline-end: 1px solid var(--site-line);
     padding-inline-end: var(--dct-space-4);
     position: sticky;
-    inset-block-start: 5.5rem;
-    max-block-size: calc(100svh - 7rem);
+    inset-block-start: var(--site-scroll-offset);
+    max-block-size: calc(100svh - var(--site-scroll-offset) - 1.5rem);
     overflow-y: auto;
   }
 
@@ -567,12 +567,36 @@
   }
 
   @media (min-width: 64rem) {
+    html.site-has-sticky-header
+    {
+      --site-scroll-offset: max(5.5rem, calc(var(--site-header-height) + var(--dct-space-3)));
+    }
+
+    .site-has-sticky-header .site-header
+    {
+      inset-block-start: 0;
+      position: sticky;
+    }
+
     .site-mobile-index { display: none; }
     .site-desktop-index { display: block; }
 
-    .site-header { position: sticky; }
-    .site-navbar .dct-navbar-menu { justify-content: flex-end; }
-    .site-navbar .dct-navbar-item { font-size: 0.875rem; }
+    .site-page > .dct-sidebar-layout
+    {
+      grid-template-columns: minmax(0, min(18rem, 32%)) minmax(0, 1fr);
+    }
+
+    .site-navbar .dct-navbar-menu
+    {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .site-navbar .dct-navbar-item
+    {
+      font-size: 0.875rem;
+      overflow-wrap: normal;
+    }
 
     .site-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
@@ -590,11 +614,6 @@
       margin-block-start: var(--dct-space-2);
       padding-block-start: var(--dct-space-3);
     }
-  }
-
-  @media (max-width: 63.999rem) {
-    .site-header { position: relative; }
-    html { scroll-padding-block-start: 1rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {

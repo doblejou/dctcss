@@ -137,6 +137,34 @@ async function checkTableAndQueue(page)
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, "Texto al 200 %");
 }
 
+async function checkExpandedDesktopNavigation(page)
+{
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto(gallery);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  await page.waitForFunction(() =>
+  {
+    const header = document.querySelector(".site-header");
+    const root = getComputedStyle(document.documentElement);
+    return parseFloat(root.scrollPaddingTop) > header.getBoundingClientRect().height;
+  });
+  await page.locator('.site-desktop-index a[href="#componentes"]').press("Enter");
+  await page.waitForFunction(() => location.hash === "#componentes");
+  const layout = await page.evaluate(() =>
+  {
+    const heading = document.querySelector("#componentes h2").getBoundingClientRect();
+    const header = document.querySelector(".site-header");
+    return {
+      sticky: getComputedStyle(header).position === "sticky",
+      headingVisible: heading.top >= header.getBoundingClientRect().bottom && heading.bottom <= innerHeight,
+      overflow: document.documentElement.scrollWidth > innerWidth + 1,
+    };
+  });
+  assert.deepEqual(layout, { sticky: true, headingVisible: true, overflow: false });
+  await page.emulateMedia({ reducedMotion: null });
+}
+
 async function main()
 {
   const browser = await chromium.launch();
@@ -147,6 +175,7 @@ async function main()
     await checkObstructions(page);
     await checkFocusContrast(page);
     await checkTableAndQueue(page);
+    await checkExpandedDesktopNavigation(page);
     await page.setViewportSize({ width: 320, height: 900 });
     for (const slug of ["index", "empezar-con-ia"])
     {

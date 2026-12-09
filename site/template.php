@@ -285,8 +285,8 @@ function render_page(array $page, array $build): string
     <title><?= escape($title) ?></title>
     <link rel="canonical" href="<?= escape($canonical) ?>">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="downloads/<?= escape($build['css']['filename']) ?>?v=<?= $build['frameworkCssTime'] ?>">
-    <link rel="stylesheet" href="assets/site.css?v=<?= $build['siteCssTime'] ?>">
+    <link rel="stylesheet" href="downloads/<?= escape($build['css']['filename']) ?>?v=<?= $build['css']['hash'] ?>">
+    <link rel="stylesheet" href="assets/site.css?v=<?= $build['siteCssHash'] ?>">
 <?php if ($current === 'ejemplos'): ?>
     <link rel="stylesheet" href="assets/recipes.css">
 <?php endif; ?>

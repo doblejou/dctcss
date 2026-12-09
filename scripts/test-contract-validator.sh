@@ -38,6 +38,9 @@ expect_invalid 'an unknown dctcss class' '<div class="dct-invented"></div>'
 expect_invalid 'an unknown dctcss attribute' '<div data-dct-invented="true"></div>'
 expect_invalid 'a blank accessible name' '<progress class="dct-progress" max="10" aria-label="  "></progress>'
 expect_invalid 'an empty accessible name reference' '<progress class="dct-progress" max="10" aria-labelledby=""></progress>'
+expect_invalid 'a reference that supplies no accessible name' '<meta charset="utf-8"><button class="dct-button dct-is-icon-only" type="button" aria-labelledby="label"><svg class="dct-icon" aria-hidden="true"></svg></button><span id="label">&nbsp;<span hidden>No es el nombre</span></span>'
+expect_invalid 'a missing error description' '<div class="dct-field dct-is-error"><input aria-invalid="true" aria-describedby=""></div>'
+expect_invalid 'an error description referencing empty content' '<div class="dct-field dct-is-error"><input aria-invalid="true" aria-describedby="hint"><p id="hint"></p></div>'
 expect_invalid 'a non-button popover trigger' '<span popovertarget="p">Open</span><div class="dct-popover" id="p" popover>Details</div>'
 expect_invalid 'an invalid dctcss attribute value' '<div data-dct-theme="sepia"></div>'
 expect_invalid 'hover elevation without a button base' '<button class="dct-is-hover-elevated" type="button">Save</button>'
@@ -45,5 +48,18 @@ expect_invalid 'hover elevation on a card' '<article class="dct-card dct-is-hove
 
 printf '%s\n' '<button class="dct-button dct-is-hover-elevated" type="button">Save</button><a class="dct-button dct-is-secondary dct-is-hover-elevated" href="/docs">Docs</a>' > "$TEMP_DIR/hover-elevated.html"
 php "$VALIDATOR" --manifest "$MANIFEST" "$TEMP_DIR/hover-elevated.html" >/dev/null
+
+cat > "$TEMP_DIR/accessible-references.html" <<'HTML'
+<button class="dct-button dct-is-icon-only" type="button" aria-labelledby="empty named">
+  <svg class="dct-icon" aria-hidden="true"></svg>
+</button>
+<span id="empty"></span>
+<span id="named" hidden><img alt="Abrir ficha" src="documento.svg"></span>
+<div class="dct-field dct-is-error">
+  <input aria-invalid="true" aria-describedby="hint">
+  <p class="dct-help" id="hint">Indica el importe.</p>
+</div>
+HTML
+php "$VALIDATOR" --manifest "$MANIFEST" "$TEMP_DIR/accessible-references.html" >/dev/null
 
 printf '%s\n' 'Contract validator checks passed.'

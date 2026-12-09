@@ -91,3 +91,19 @@ document.querySelectorAll("[data-site-navbar-toggle]").forEach((toggle) =>
   desktopNavbar.addEventListener("change", syncNavbar);
   syncNavbar();
 });
+
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader && "ResizeObserver" in window)
+{
+  const root = document.documentElement;
+  const syncHeader = () =>
+  {
+    const height = siteHeader.offsetHeight;
+    root.style.setProperty("--site-header-height", `${height}px`);
+    root.classList.toggle("site-has-sticky-header", height <= window.innerHeight / 2);
+  };
+
+  new ResizeObserver(syncHeader).observe(siteHeader);
+  window.addEventListener("resize", syncHeader);
+  syncHeader();
+}

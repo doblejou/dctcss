@@ -43,7 +43,7 @@ try {
     validate_release_api($manifest, $version);
     validate_css($root, $manifest);
     validate_benchmarks("$root/benchmarks/framework-sizes.txt");
-    validate_skill_package($root);
+    validate_skill_package($root, $referencesDirectory);
     validate_references($root, $referencesDirectory);
     validate_skill($skillPath, $referencesDirectory, $manifest, $version);
     $recipes = read_file("$root/docs/RECIPES.md");

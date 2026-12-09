@@ -44,7 +44,17 @@ build_status=0
 wait "$first_build" || build_status=1
 wait "$second_build" || build_status=1
 [ "$build_status" = 0 ] || fail 'concurrent builds to the same destination failed'
-sh "$SCRIPT_DIR/build.sh" "$BUILD_TWO" >/dev/null
+
+mkdir -p -- "$BUILD_TWO/skills/dctcss"
+for source in VERSION README.md CHANGELOG.md COMPATIBILITY.md LICENSE .env.example src site docs scripts benchmarks; do
+  cp -R -- "$ROOT_DIR/$source" "$BUILD_TWO/"
+done
+if [ -f "$ROOT_DIR/.env" ]; then
+  cp -- "$ROOT_DIR/.env" "$BUILD_TWO/.env"
+fi
+cp -- "$ROOT_DIR/skills/dctcss/SKILL.md" "$ROOT_DIR/skills/dctcss/LICENSE" "$BUILD_TWO/skills/dctcss/"
+touch -t 203701010000 -- "$BUILD_TWO/VERSION" "$BUILD_TWO/site/site.css"
+sh "$BUILD_TWO/scripts/build.sh" >/dev/null
 sh "$SCRIPT_DIR/test-contract-validator.sh" "$BUILD_ONE/dist/dctcss-validate.php" "$BUILD_ONE/dist/dctcss-api.json"
 php "$BUILD_ONE/dist/dctcss-validate.php" "$BUILD_ONE/public" >/dev/null || fail 'generated public HTML violates dctcss contracts'
 
@@ -62,7 +72,7 @@ if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1 \
   done
 fi
 [ ! -e "$BUILD_ONE/skills" ] || fail 'alternate output created a skills tree'
-[ ! -e "$BUILD_TWO/skills" ] || fail 'alternate output created a skills tree'
+diff -qr -- "$BUILD_TWO/skills/dctcss/references" "$ROOT_DIR/skills/dctcss/references" >/dev/null || fail 'clean build did not regenerate skill references'
 
 SITE_URL=$(php "$SCRIPT_DIR/validate.php" --print-site-url)
 cp -R -- "$BUILD_ONE/public" "$TEMP_DIR/public-nested-main"

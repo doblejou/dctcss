@@ -44,7 +44,12 @@ function artifact_metadata(string $directory, string $filename): array
         throw new RuntimeException("Cannot inspect staged CSS artifact: $path");
     }
 
-    return ['filename' => $filename, 'bytes' => strlen($contents), 'gzipBytes' => strlen($gzip)];
+    $metadata = array();
+    $metadata['filename'] = $filename;
+    $metadata['bytes'] = strlen($contents);
+    $metadata['gzipBytes'] = strlen($gzip);
+    $metadata['hash'] = hash('sha256', $contents);
+    return $metadata;
 }
 
 function read_benchmarks(string $path, string $version, array $minified): array
@@ -122,20 +127,14 @@ if (!is_array($manifest) || ($manifest['version'] ?? null) !== $version || !is_a
 $css = artifact_metadata($stagedDistDirectory, (string) ($manifest['artifacts']['css'] ?? ''));
 $cssMinified = artifact_metadata($stagedDistDirectory, (string) ($manifest['artifacts']['cssMinified'] ?? ''));
 $changelog = read_required_file($projectRoot . '/CHANGELOG.md', 'CHANGELOG.md');
-$frameworkCssTime = filemtime($outputDirectory . '/downloads/' . $css['filename']);
-$siteCssTime = filemtime($outputDirectory . '/assets/site.css');
-if ($frameworkCssTime === false || $siteCssTime === false)
-{
-    throw new RuntimeException('Cannot read stylesheet modification times.');
-}
+$siteCssHash = hash('sha256', read_file($outputDirectory . '/assets/site.css'));
 
 $build = [
     'version' => $version,
     'siteUrl' => $siteUrl,
     'production' => $environment === 'production',
     'css' => $css,
-    'frameworkCssTime' => $frameworkCssTime,
-    'siteCssTime' => $siteCssTime,
+    'siteCssHash' => $siteCssHash,
     'cssMinified' => $cssMinified,
     'changelog' => $changelog,
     'releaseDate' => current_release_date($changelog, $version),
