@@ -2,6 +2,11 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.7.7 - 2026-12-11
+
+- La skill mantiene por defecto la coherencia visual entre páginas públicas y áreas privadas: consulta las referencias del proyecto, reutiliza sus estilos y componentes compartidos y parte de las recetas de dctcss cuando falta un patrón equivalente.
+- El checklist compara vistas equivalentes en móvil y escritorio para comprobar la jerarquía, la apariencia y el comportamiento. La API CSS y los mínimos de navegador se mantienen.
+
 ## 1.7.6 - 2026-12-10
 
 - Los formularios acercan etiquetas y ayudas a su control; las etiquetas pasan a seminegrita y las leyendas conservan el énfasis. Error y éxito se muestran con borde de color y mensaje, sin teñir el fondo del campo.

@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.7.6 para construir o rediseñar interfaces web con su API CSS, con la apariencia predeterminada o conservando la identidad visual existente.
+description: Usa dctcss 1.7.7 para construir o rediseñar interfaces web con su API CSS, conservando por defecto la coherencia visual del proyecto.
 ---
 
-# dctcss 1.7.6
+# dctcss 1.7.7
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 
@@ -25,15 +25,16 @@ La unidad instalable es la carpeta completa `skills/dctcss/`, incluidos `SKILL.m
 ## Flujo operativo
 
 1. Lee las reglas de decisión de esta skill antes de generar marcado.
-2. Para una pantalla nueva, sigue «Diseña desde la tarea». Si te piden revisar o pulir una existente, sigue «Revisa o pule una pantalla». Para un rediseño explícito, sigue «Rediseña la interfaz». En las demás ediciones, conserva el sistema visual, la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
-3. Usa el inventario `references/dctcss-api.json` (`schemaVersion: 2`) para confirmar qué API existe y qué marcado exige. No necesitas leerlo completo para tareas pequeñas.
-4. Consulta `references/RECIPES.md` para composiciones completas y `references/CHANGELOG.md` antes de actualizar una versión instalada.
-5. Valida el HTML con el CLI de la distribución cuando esté disponible. Si te falta, puedes obtener `dctcss-validate.php` de la [release de GitHub](https://github.com/doblejou/dctcss/releases) correspondiente a tu versión. Desde la carpeta de la skill, ejecuta `php ruta/al/dctcss-validate.php --manifest references/dctcss-api.json ruta/al/html`.
-6. Ejecuta el checklist de salida antes de entregar el resultado.
+2. Antes de diseñar o modificar una pantalla, consulta las referencias visuales que indique el proyecto (por ejemplo, en `APP.md`). Si no las indica, revisa sus vistas equivalentes, plantillas, estilos y componentes compartidos. Mantén por defecto la coherencia visual de toda la web, incluidas las páginas públicas y las áreas privadas: reutiliza los estilos y componentes compartidos que correspondan a la función de cada elemento. Si el encargo pide expresamente una estética distinta, aplícala solo dentro del alcance solicitado.
+3. Para una pantalla nueva, sigue «Diseña desde la tarea». Si te piden revisar o pulir una existente, sigue «Revisa o pule una pantalla». Para un rediseño explícito, sigue «Rediseña la interfaz». En las demás ediciones, conserva la estructura y los flujos que el encargo no pida cambiar. Después elige elementos semánticos, layouts, componentes y estados.
+4. Usa el inventario `references/dctcss-api.json` (`schemaVersion: 2`) para confirmar qué API existe y qué marcado exige. No necesitas leerlo completo para tareas pequeñas.
+5. Si el proyecto aún no tiene un patrón equivalente, usa `references/RECIPES.md` como punto de partida y adapta la receta a los estilos del proyecto. Consulta `references/CHANGELOG.md` antes de actualizar una versión instalada.
+6. Valida el HTML con el CLI de la distribución cuando esté disponible. Si te falta, puedes obtener `dctcss-validate.php` de la [release de GitHub](https://github.com/doblejou/dctcss/releases) correspondiente a tu versión. Desde la carpeta de la skill, ejecuta `php ruta/al/dctcss-validate.php --manifest references/dctcss-api.json ruta/al/html`.
+7. Ejecuta el checklist de salida antes de entregar el resultado.
 
 ## Diseña desde la tarea
 
-Antes de elegir un layout, completa esta frase con lo que sabes del proyecto: **«Quien viene a [tarea] necesita ver [objeto principal] para poder [acción]»**. Decide qué debe aparecer primero y dónde debe estar la acción. Conserva la marca y la jerarquía visual del proyecto cuando ya existan. Compón con el HTML y los tokens disponibles; los estilos específicos pertenecen a la aplicación.
+Antes de elegir un layout, completa esta frase con lo que sabes del proyecto: **«Quien viene a [tarea] necesita ver [objeto principal] para poder [acción]»**. Decide qué debe aparecer primero y dónde debe estar la acción. Adapta la composición al contenido y a la tarea manteniendo los patrones establecidos de cabeceras, navegación, formularios, tablas y acciones. Compón con el HTML y los tokens disponibles; los estilos específicos pertenecen a la aplicación.
 
 - **Pantalla de trabajo:** da prioridad a aquello que se consulta o modifica: una cola, tabla, agenda o formulario. Si la tarea es desbloquear pedidos, muestra qué los retiene y qué se puede hacer por cada uno. Usa cifras de resumen solo si ayudan a decidir; un saludo y tres indicadores no son un punto de partida obligatorio.
 - **Página pública:** muestra lo que el visitante viene a consultar o usar, y pon la acción en su contexto. Para reservar una clase, el horario y las plazas disponibles pueden llevar la página. Para descargar una herramienta, un ejemplo de su salida puede explicar más que tres bloques de ventajas.
@@ -45,8 +46,9 @@ Si hay dos flujos plausibles, compara qué decisión facilita cada composición.
 **Datos y errores:** para una región que consulta datos, diseña a la vez la
 carga, el vacío, el error recuperable y el resultado. Si hay filtros, distingue
 entre «no hay registros» y «no coinciden los filtros»: cada caso tiene una
-salida diferente. Usa la [cola de pedidos](references/RECIPES.md#cola-de-pedidos-cuatro-estados)
-para componerlo con los componentes existentes.
+salida diferente. Si el proyecto no tiene un patrón para estos estados, toma
+la [cola de pedidos](references/RECIPES.md#cola-de-pedidos-cuatro-estados)
+como punto de partida y reutiliza los componentes del proyecto.
 
 ### Ficha visual de la aplicación
 
@@ -142,7 +144,7 @@ Toda API propia lleva `dct-`: clases `.dct-*`, tokens `--dct-*`, atributos `data
 
 ## Recetas autoritativas
 
-Las clases `app-*`, el CSS y los scripts de `references/RECIPES.md` pertenecen a la aplicación. Usa esas composiciones para toolbar, encabezado de página, KPI, panel, lista de actividad y empty state: no existen `.dct-toolbar`, `.dct-page-header`, `.dct-kpi`, `.dct-panel`, `.dct-activity-list` ni `.dct-empty-state`.
+Las clases `app-*`, el CSS y los scripts de `references/RECIPES.md` pertenecen a la aplicación. Si el proyecto no tiene un patrón equivalente, toma esas composiciones como punto de partida para toolbar, encabezado de página, KPI, panel, lista de actividad y empty state: no existen `.dct-toolbar`, `.dct-page-header`, `.dct-kpi`, `.dct-panel`, `.dct-activity-list` ni `.dct-empty-state`.
 
 Tampoco existe `.dct-dropdown`: consulta el contrato de popover en la referencia de componentes.
 
@@ -199,6 +201,7 @@ Antes de devolver código, comprueba:
 - Los estados no dependen solo del color.
 - `disabled`, `readonly`, `required`, `open` y otros estados nativos no se sustituyen por clases visuales.
 - El contenido tolera móvil, zoom y texto largo. Comprueba contraste en ambos temas, teclado, foco visible y movimiento reducido.
+- Compara la pantalla con una vista equivalente del proyecto en móvil y escritorio. Comprueba que los elementos con la misma función mantienen la misma jerarquía, apariencia y comportamiento, teniendo en cuenta las diferencias visuales pedidas expresamente. Si no existe una vista equivalente o no puedes revisarla, indica qué quedó sin comprobar.
 - Recorre con Tab también los elementos detrás de barras fijas o dentro de regiones con desplazamiento. Comprueba que se ven el foco y el texto, y que el foco contrasta con la superficie real de tarjetas, paneles y elementos emergentes.
 - Si se ha diseñado una pantalla nueva, la tarea se reconoce en los títulos, el contenido que destaca y la acción disponible; la pantalla supera el test del intercambio.
 - Si se pudo revisar una pantalla nueva en móvil, el primer dato útil y la acción o su entrada tienen prioridad sobre la cabecera decorativa.

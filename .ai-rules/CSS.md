@@ -2,9 +2,10 @@
 
 ## Ámbito
 
-Hojas de estilo CSS de los proyectos que seleccionen este documento en su
-`APP.md` raíz. Las particularidades y excepciones se declaran en
-[APP.md](../APP.md), conforme a [AGENTS.md](../AGENTS.md).
+Hojas de estilo CSS y coherencia visual de las interfaces de los proyectos que
+seleccionen este documento en su `APP.md` raíz. Las particularidades y
+excepciones se declaran en [APP.md](../APP.md), conforme a
+[AGENTS.md](../AGENTS.md).
 
 ## Framework y skill
 
@@ -18,6 +19,27 @@ usuario y no inferir sus convenciones ni su API.
 Reutilizar las clases, componentes y variables de `dctcss` antes de crear estilos
 equivalentes. Mantener los estilos propios separados del framework; no modificar
 sus archivos para personalizar la aplicación.
+
+## Coherencia entre pantallas
+
+Mantener por defecto un sistema visual coherente en toda la web, incluidas las
+páginas públicas y las áreas privadas. Aplicar una excepción visual solo si
+está definida en `APP.md` o el encargo la pide expresamente.
+
+- Antes de crear o modificar una pantalla, localizar las referencias indicadas
+  en `APP.md`. Si no las indica, buscar los estilos y componentes compartidos o
+  las vistas que ya establecen el patrón en el proyecto.
+- Reutilizar la tipografía, la paleta y la escala de espaciado del proyecto, así
+  como sus patrones de navegación, cabeceras, formularios, botones, tablas y
+  mensajes de estado. Los elementos con la misma función deben conservar su
+  jerarquía visual y comportamiento. La composición de cada página puede
+  adaptarse a su contenido y a la tarea manteniendo esas convenciones.
+- Si no hay un patrón establecido y su uso va a repetirse, definirlo en una
+  plantilla o componente compartido. Si ya hay variantes incompatibles y
+  ninguna es la referencia, señalar la discrepancia y proponer cuál adoptar.
+- Comprobar la vista afectada junto a las referencias pertinentes en los anchos
+  admitidos. Comparar los elementos y estados equivalentes, como carga, vacío
+  y error, cuando correspondan.
 
 ## Criterios de implementación
 
