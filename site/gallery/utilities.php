@@ -18,8 +18,8 @@
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-flex dct-gap-4 dct-wrap">
-        <button class="dct-button" type="button">Cancelar</button>
-        <button class="dct-button dct-is-primary" type="button">Guardar</button>
+        <button class="dct-button" type="button" disabled>Cancelar</button>
+        <button class="dct-button dct-is-primary" type="button" disabled>Guardar</button>
       </div>
     </div>
   </div>
@@ -34,7 +34,7 @@
           <strong>Proyecto Atlas</strong>
           <span class="dct-block dct-text-muted">Actualizado hoy</span>
         </div>
-        <button class="dct-button" type="button">Abrir</button>
+        <a class="dct-button" href="#card">Abrir</a>
       </div>
     </div>
   </div>

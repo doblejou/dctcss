@@ -32,8 +32,8 @@
       <div class="dct-cluster dct-gap-2 dct-justify-between">
         <strong>3 proyectos seleccionados</strong>
         <div class="dct-cluster dct-gap-2">
-          <button class="dct-button dct-is-primary" type="button">Mover</button>
-          <button class="dct-button dct-is-danger" type="button">Eliminar</button>
+          <button class="dct-button dct-is-primary" type="button" disabled>Mover</button>
+          <button class="dct-button dct-is-danger" type="button" disabled>Eliminar</button>
         </div>
       </div>
     </div>
@@ -53,7 +53,7 @@
         <input class="dct-input" id="layout-name-preview" name="display-name" type="text" value="Ada Lovelace">
       </div>
       <div class="dct-cluster">
-        <button class="dct-button dct-is-primary" type="button">Guardar</button>
+        <button class="dct-button dct-is-primary" type="button" disabled>Guardar</button>
       </div>
     </div>
   </div>

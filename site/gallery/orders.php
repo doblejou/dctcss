@@ -13,7 +13,7 @@ return array
         'detail' => 'Comprueba si hay dos unidades del recambio R-18 en la zona de reposición antes de liberar el pedido.',
     ],
     [
-        'id' => 'DCT-1043',
+        'id' => 'DCT-1046',
         'category' => 'Dirección',
         'deadline' => '13:00',
         'blocker' => 'Falta el número de portal.',
@@ -21,7 +21,7 @@ return array
         'detail' => 'Pide el número de portal y confirma la dirección completa antes de preparar la etiqueta de envío.',
     ],
     [
-        'id' => 'DCT-1044',
+        'id' => 'DCT-1047',
         'category' => 'Inventario',
         'deadline' => '16:00',
         'blocker' => 'La última unidad de la pieza P-7 está dañada.',

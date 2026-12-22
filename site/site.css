@@ -18,7 +18,8 @@
     scroll-padding-block-start: var(--site-scroll-offset);
   }
 
-  [data-site-copy][hidden]
+  [data-site-copy][hidden],
+  button[aria-haspopup="dialog"][hidden]
   {
     display: none;
   }
@@ -66,6 +67,137 @@
 
   .site-desktop-index {
     display: none;
+  }
+
+  @media (width < 64rem) and (min-height: 28rem)
+  {
+    html:has(.site-page-ejemplos .site-mobile-index:not([open]))
+    {
+      --site-scroll-offset: 5rem;
+    }
+
+    .site-page-ejemplos .site-mobile-index:not([open]),
+    .site-page-ejemplos .site-mobile-index.site-index-enhanced
+    {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+      max-block-size: 55svh;
+      overflow-y: auto;
+      background: var(--dct-color-surface);
+    }
+
+  }
+
+  #application-orders
+  {
+    container-type: inline-size;
+  }
+
+  @container (width < 35rem)
+  {
+    #application-orders .dct-table
+    {
+      table-layout: fixed;
+      inline-size: 36rem;
+      min-inline-size: 0;
+    }
+
+    #application-orders :is(th, td)
+    {
+      padding-inline: var(--dct-space-1);
+      overflow-wrap: anywhere;
+    }
+
+    #application-orders thead th:first-child
+    {
+      inline-size: 4rem;
+    }
+
+    #application-orders thead th:nth-child(2)
+    {
+      inline-size: 3.75rem;
+    }
+
+    #application-orders thead th:nth-child(3)
+    {
+      inline-size: clamp(7rem, 100cqi - 8rem, 13rem);
+    }
+
+  }
+
+  #sectores .dct-grid
+  {
+    display: grid;
+    --dct-grid-min: 17rem;
+  }
+
+  #sectores
+  {
+    --dct-card-padding: min(4vw, var(--dct-space-5));
+    overflow-wrap: anywhere;
+  }
+
+  #sectores > details > .dct-disclosure-content
+  {
+    padding-inline: min(3vw, var(--dct-space-4));
+  }
+
+  #sectores output
+  {
+    font-weight: 700;
+    border-block-start: 1px solid var(--site-line);
+    padding-block-start: var(--dct-space-3);
+  }
+
+  #sectores :is(fieldset, select)
+  {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  #sectores [data-price]
+  {
+    inline-size: 5rem;
+  }
+
+  .site-sector-heading
+  {
+    padding: var(--dct-panel-padding);
+    color: white;
+    background: var(--site-ink);
+  }
+
+  .site-sector-heading :is(h3, p, a)
+  {
+    color: inherit;
+    margin: 0;
+  }
+
+  :is(#restaurante, #empresa) h3
+  {
+    font: 700 2rem/1.2 Georgia, serif;
+  }
+
+  #restaurante .site-sector-heading
+  {
+    background: #763a24;
+  }
+
+  #tienda .site-sector-heading
+  {
+    background: #f1dfb7;
+    color: var(--site-ink);
+  }
+
+  #saas .site-sector-heading
+  {
+    background: #37306a;
+  }
+
+  #agenda .site-sector-heading
+  {
+    background: #134e65;
   }
 
   .site-order-queue
@@ -461,6 +593,7 @@
     box-shadow: none;
   }
 
+  #sectores pre,
   .site-agent pre,
   .site-page-empezar-con-ia main pre {
     white-space: pre-wrap;

@@ -161,7 +161,7 @@ $page['content'] = static function (string $version, array $build): void {
         <nav class="site-topic-list" aria-labelledby="paths-title">
           <div><h3>Piezas</h3><a href="ejemplos.html#componentes">Componentes</a><a href="ejemplos.html#formularios">Formularios</a></div>
           <div><h3>Composición</h3><a href="ejemplos.html#diseno-y-navegacion">Diseño y navegación</a><a href="ejemplos.html#patrones">Patrones de interfaz</a></div>
-          <div><h3>Pantalla completa</h3><a href="ejemplos.html#aplicacion-demo">Aplicación de referencia</a></div>
+          <div><h3>Pantallas completas</h3><a href="ejemplos.html#aplicacion-demo">Mesa de expediciones</a><a href="ejemplos.html#sectores">Restaurante, tienda, SaaS, agenda y empresa</a></div>
         </nav>
       </section>
 

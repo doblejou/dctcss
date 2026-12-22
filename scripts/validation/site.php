@@ -22,9 +22,21 @@ function validate_public(
     $legacyLinks = array_map(static fn(string $slug): string => "$slug.html", array_keys(SITE_MOVED_PAGES));
     $legacyLinks[] = 'index.html';
     exact_set(directory_entries($publicDirectory), array_merge($pageNames, ['assets', 'downloads', 'release.json', 'robots.txt', 'sitemap.xml', '.custom_apache_rules.conf']), 'Public root entries');
-    if (read_file("$publicDirectory/.custom_apache_rules.conf") !== read_file("$root/site/.custom_apache_rules.conf"))
+    $rules = read_file("$publicDirectory/.custom_apache_rules.conf");
+    if ($rules !== read_file("$root/site/.custom_apache_rules.conf"))
     {
         fail('Public Apache rules differ from their source.');
+    }
+
+    foreach (SITE_MOVED_PAGES as $slug => $destination)
+    {
+        $flags = isset($destination['anchor']) ? '[R=301,NE,L]' : '[R=301,L]';
+        $rule = 'RewriteRule ^' . $slug . '\.html$ /' . moved_page_href($destination) . ' ' . $flags;
+        if (!in_array($rule, explode("\n", $rules), true))
+        {
+            fail("Apache redirect does not match the fallback link for $slug.");
+        }
+
     }
 
     exact_set(directory_entries("$publicDirectory/assets"), ['site.css', 'recipes.css', 'site.js', 'favicon.svg'], 'Public assets');

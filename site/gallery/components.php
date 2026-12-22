@@ -1,7 +1,7 @@
 <section class="dct-stack dct-gap-6 site-gallery-section" id="componentes" aria-labelledby="componentes-title">
 <header class="dct-stack dct-gap-2">
   <h2 class="dct-title" id="componentes-title">Componentes</h2>
-  <p class="dct-subtitle">Compara las acciones, tarjetas y estados de un panel de proyectos. Puedes abrir los desplegables y probar el diálogo; las acciones de muestra no cambian datos.</p>
+  <p class="dct-subtitle">Abre los desplegables y, con JavaScript, prueba el diálogo de confirmación. Los botones desactivados solo muestran estilos.</p>
 </header>
 
 <section class="dct-stack" id="button" aria-labelledby="button-title">
@@ -9,10 +9,10 @@
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-cluster">
-        <button class="dct-button" type="button">Cancelar</button>
-        <button class="dct-button dct-is-primary" type="button">Guardar</button>
-        <button class="dct-button dct-is-secondary" type="button">Vista previa</button>
-        <button class="dct-button dct-is-danger" type="button">Eliminar</button>
+        <button class="dct-button" type="button" disabled>Cancelar</button>
+        <button class="dct-button dct-is-primary" type="button" disabled>Guardar</button>
+        <button class="dct-button dct-is-secondary" type="button" disabled>Vista previa</button>
+        <button class="dct-button dct-is-danger" type="button" disabled>Eliminar</button>
       </div>
     </div>
   </div>
@@ -36,7 +36,7 @@
       <p class="dct-card-content">Panel de seguimiento para el equipo de operaciones.</p>
       <div class="dct-cluster dct-card-actions">
         <a class="dct-button dct-is-primary" href="#aplicacion-demo">Ver el panel de muestra</a>
-        <button class="dct-button" type="button">Archivar</button>
+        <button class="dct-button" type="button" disabled>Archivar</button>
       </div>
     </div>
   </article>
@@ -126,7 +126,8 @@
   <h3 id="dialog-title">Confirmación</h3>
   <div class="dct-card">
     <div class="dct-card-body">
-      <button class="dct-button dct-is-danger" type="button" aria-haspopup="dialog" aria-controls="confirm-dialog">Eliminar proyecto</button>
+      <button hidden class="dct-button dct-is-danger" type="button" aria-haspopup="dialog" aria-controls="confirm-dialog">Eliminar proyecto</button>
+      <noscript>Activa JavaScript para probar la confirmación. No se eliminará ningún proyecto.</noscript>
     </div>
   </div>
 </section>

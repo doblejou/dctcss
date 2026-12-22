@@ -5,6 +5,65 @@ const copyResetTimers = new WeakMap();
 const copyOriginalLabels = new WeakMap();
 let statusTimer;
 
+const dialogSelector = 'button[aria-haspopup="dialog"][aria-controls]';
+
+document.querySelectorAll(dialogSelector).forEach((button) =>
+{
+  const dialog = document.getElementById(button.getAttribute("aria-controls"));
+  if (dialog instanceof HTMLDialogElement) button.hidden = false;
+});
+
+document.querySelectorAll("[data-preview]").forEach((fields) =>
+{
+  const summary = document.createElement("output");
+  fields.append(summary);
+  const products = fields.querySelectorAll("[data-price]");
+  const update = () =>
+  {
+    if (products.length)
+    {
+      let total = 0;
+      for (const product of products)
+      {
+        total += Number(product.value) * Number(product.dataset.price);
+      }
+
+      summary.textContent = total ? `Total de la cesta: ${total} €` : "La cesta está vacía";
+      return;
+    }
+
+    const choices = fields.querySelectorAll("select, input:checked");
+    summary.textContent = `${fields.dataset.preview}: ${Array.from(choices, field => field.value).join(" · ")}`;
+  };
+
+  fields.addEventListener("change", update);
+  update();
+});
+
+const galleryIndex = document.querySelector(".site-page-ejemplos .site-mobile-index");
+if (galleryIndex)
+{
+  galleryIndex.classList.add("site-index-enhanced");
+  galleryIndex.addEventListener("click", (event) =>
+  {
+    if (event.target.closest("a")) galleryIndex.open = false;
+  });
+
+  galleryIndex.addEventListener("focusout", (event) =>
+  {
+    if (event.relatedTarget && !galleryIndex.contains(event.relatedTarget)) galleryIndex.open = false;
+  });
+
+  galleryIndex.addEventListener("keydown", (event) =>
+  {
+    if (event.key === "Escape")
+    {
+      galleryIndex.open = false;
+      galleryIndex.querySelector("summary").focus();
+    }
+  });
+}
+
 document.querySelectorAll("[data-site-copy]").forEach((button) => {
   copyOriginalLabels.set(button, button.textContent);
   button.hidden = false;
@@ -54,11 +113,12 @@ document.addEventListener("click", async (event) => {
     return;
   }
 
-  const dialogButton = event.target.closest('button[aria-haspopup="dialog"][aria-controls]');
+  const dialogButton = event.target.closest(dialogSelector);
   if (dialogButton) {
     const dialog = document.getElementById(dialogButton.getAttribute("aria-controls"));
     if (dialog instanceof HTMLDialogElement) {
       dialog.addEventListener("close", () => window.setTimeout(() => dialogButton.focus()), { once: true });
+      dialog.returnValue = "";
       dialog.showModal();
     }
   }

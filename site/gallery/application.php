@@ -26,7 +26,7 @@ HTML;
 
 <section class="dct-stack" id="aplicacion-demo" aria-labelledby="aplicacion-demo-title">
   <h2 class="dct-title" id="aplicacion-demo-title">Mesa de expediciones</h2>
-  <p id="alcance">Datos de muestra. Puedes abrir la ficha, probar los filtros y simular el envío del informe.</p>
+  <p id="alcance">Datos de muestra. Abre la ficha y prueba los filtros. Con JavaScript también puedes simular la publicación del informe.</p>
 
   <div class="dct-card" id="application-preview">
     <div class="dct-card-body dct-p-3">
@@ -59,7 +59,8 @@ HTML;
 
         <section class="dct-stack" id="application-orders" aria-labelledby="application-orders-title">
           <h4 class="dct-title" id="application-orders-title">Cola por hora de salida</h4>
-          <div class="dct-table-wrap" tabindex="0" role="region" aria-labelledby="application-orders-caption">
+          <p class="dct-help" id="application-orders-help">En pantallas estrechas, desplaza la tabla para consultar el cliente y el importe.</p>
+          <div class="dct-table-wrap" tabindex="0" role="region" aria-labelledby="application-orders-caption" aria-describedby="application-orders-help">
             <table class="dct-table dct-is-hoverable">
               <caption class="dct-table-caption" id="application-orders-caption">Pedidos del corte de las 16:00</caption>
               <thead>
@@ -134,7 +135,8 @@ HTML;
               <p>Deja constancia de los pedidos retenidos para que el siguiente turno sepa qué revisar.</p>
             </div>
             <div class="dct-cluster">
-              <button class="dct-button dct-is-primary" id="application-dialog-trigger" type="button" aria-haspopup="dialog" aria-controls="application-dialog">Revisar publicación</button>
+              <button hidden class="dct-button dct-is-primary" id="application-dialog-trigger" type="button" aria-haspopup="dialog" aria-controls="application-dialog">Revisar publicación</button>
+              <noscript>El siguiente turno recibiría el informe. Esta demostración no envía datos.</noscript>
             </div>
           </article>
         </section>

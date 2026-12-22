@@ -8,6 +8,7 @@ $page = [
     'description' => 'Recorre una mesa de expediciones hecha con dctcss: abre una ficha desde la cola, revisa un bloqueo y explora los patrones que componen la interfaz.',
     'index' => [
         'aplicacion-demo' => 'Mesa de expediciones',
+        'sectores' => 'Cinco interfaces por sector',
         'casos-de-trabajo' => 'Estados y recuperación',
         'comparacion-pedidos' => 'Dos formas de ordenar una cola',
         'ajustes-pulidos' => 'Antes y después: ajustes',
@@ -25,11 +26,13 @@ $page['intro'] = static function (): void
   <div class="dct-cluster">
     <a class="dct-button dct-is-primary dct-is-hover-elevated" href="#application-orders">Ver la cola</a>
     <a class="dct-button" href="#application-detail">Abrir DCT-1043</a>
+    <a href="#sectores">Explorar otras interfaces</a>
   </div>
 <?php
 };
 $page['content'] = static function (): void {
     require __DIR__ . '/../gallery/application.php';
+    require __DIR__ . '/../gallery/sectors.php';
     require __DIR__ . '/../gallery/workflows.php';
     require __DIR__ . '/../gallery/order-comparison.php';
     require __DIR__ . '/../gallery/settings-comparison.php';

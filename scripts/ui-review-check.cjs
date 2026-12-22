@@ -168,6 +168,51 @@ async function checkExpandedDesktopNavigation(page)
   await page.emulateMedia({ reducedMotion: null });
 }
 
+async function checkGallery(browser, javaScriptEnabled)
+{
+  const page = await browser.newPage({ javaScriptEnabled, reducedMotion: "reduce", viewport: { width: 320, height: 800 } });
+  await page.goto(gallery);
+  assert.equal(await page.locator('button[aria-haspopup="dialog"]:visible').count(), javaScriptEnabled ? 2 : 0);
+  const index = page.locator(".site-mobile-index");
+  await index.locator("summary").press("Enter");
+  await index.locator('a[href="#sectores"]').press("Enter");
+  await page.waitForURL(/#sectores$/);
+  if (javaScriptEnabled)
+  {
+    assert.equal(await index.evaluate(element => element.open), false);
+    assert.ok((await page.locator("#sectores").boundingBox()).y >= (await index.boundingBox()).height);
+  }
+
+  const panels = page.locator("#sectores > details");
+  assert.equal(await panels.count(), 5);
+  for (const panel of await panels.all())
+  {
+    await panel.locator(":scope > summary").press("Enter");
+    assert.ok(await panel.locator("pre code").isVisible());
+    assert.equal(await panel.locator("[data-site-copy]").isVisible(), javaScriptEnabled);
+  }
+
+  if (javaScriptEnabled)
+  {
+    const basket = page.locator("#tienda output");
+    await page.locator("[data-price]").first().selectOption("2");
+    await page.locator("[data-price]").last().selectOption("1");
+    assert.equal(await basket.innerText(), "Total de la cesta: 26 €");
+    await page.locator("#agenda input").last().check();
+    assert.match(await page.locator("#agenda output").innerText(), /11:00/);
+    await page.locator("#restaurante select").first().selectOption("4 personas");
+    assert.match(await page.locator("#restaurante output").innerText(), /4 personas/);
+    await page.locator("#empresa select").first().selectOption("Local comercial");
+    assert.match(await page.locator("#empresa output").innerText(), /Local comercial/);
+  }
+
+  assert.ok(await page.locator("#application-orders").evaluate(section =>
+    section.querySelector("tbody td:nth-child(3)").getBoundingClientRect().right <= section.getBoundingClientRect().right));
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await page.close();
+}
+
 async function main()
 {
   const browser = await chromium.launch();
@@ -179,6 +224,8 @@ async function main()
     await checkFocusContrast(page);
     await checkTableAndQueue(page);
     await checkExpandedDesktopNavigation(page);
+    await checkGallery(browser, true);
+    await checkGallery(browser, false);
     await page.setViewportSize({ width: 320, height: 900 });
     for (const slug of ["index", "empezar-con-ia"])
     {

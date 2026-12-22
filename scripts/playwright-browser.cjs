@@ -34,7 +34,7 @@ async function main() {
         // Fixed navigation can overlap a section when it extends past the viewport.
         await page.locator(selector).screenshot({
           path: output,
-          style: ".site-header, .dct-skip-link { visibility: hidden; }",
+          style: ".site-header, .site-mobile-index, .dct-skip-link { visibility: hidden; }",
         });
       } else {
         await page.screenshot({ path: output });
