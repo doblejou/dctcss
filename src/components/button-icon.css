@@ -83,6 +83,25 @@
     pointer-events: none;
   }
 
+  :where(button.dct-button[aria-pressed="true"])
+  {
+    box-shadow: inset 0 0 0 2px currentColor;
+    text-decoration: underline;
+  }
+
+  @media (forced-colors: active)
+  {
+    :where(button.dct-button[aria-pressed="true"])::before
+    {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 2px solid ButtonText;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+
   :where(.dct-button.dct-is-small) {
     font-size: var(--dct-font-size-sm);
     min-block-size: 2.25rem;

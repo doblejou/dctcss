@@ -44,12 +44,12 @@ function validate_manifest(string $path, string $version): array
     }
     $classNames = [];
     $markers = [];
-    $classArrayFields = ['elements', 'requiresAncestor', 'requiresClasses', 'requiresChild', 'requiresAttributes', 'requiresOneOfAttributes', 'requiresOneOfChildren', 'allowedTypes'];
+    $classArrayFields = ['elements', 'requiresAncestor', 'requiresClasses', 'requiresChild', 'requiresAttributes', 'requiresOneOfAttributes', 'requiresOneOfChildren', 'allowedTypes', 'forbidsInteractiveDescendantsOn'];
     foreach ($api['classes'] as $index => $item) {
         if (!is_array($item)) {
             fail("classes[$index] must be an object.");
         }
-        exact_keys($item, ['name', 'kind'], array_merge($classArrayFields, ['minWidth', 'marker']), "classes[$index]");
+        exact_keys($item, ['name', 'kind'], array_merge($classArrayFields, ['minWidth', 'marker', 'requiresAttributesByElement']), "classes[$index]");
         if (!is_string($item['name']) || preg_match('/^\.dct-[a-z0-9-]+$/', $item['name']) !== 1 || !is_string($item['kind']) || $item['kind'] === '') {
             fail("classes[$index] has an invalid name or kind.");
         }
@@ -59,6 +59,11 @@ function validate_manifest(string $path, string $version): array
                 string_list($item[$field], "classes[$index].$field");
             }
         }
+        if (array_diff($item['forbidsInteractiveDescendantsOn'] ?? [], $item['elements'] ?? []))
+        {
+            fail("classes[$index].forbidsInteractiveDescendantsOn references an unsupported element.");
+        }
+
         if (array_key_exists('minWidth', $item) && (!is_string($item['minWidth']) || preg_match('/^\d+(?:\.\d+)?rem$/', $item['minWidth']) !== 1)) {
             fail("classes[$index].minWidth is invalid.");
         }
@@ -92,15 +97,19 @@ function validate_manifest(string $path, string $version): array
                 string_list($item[$field], "modifiers[$index].$field");
             }
         }
+    }
+    foreach (array_merge($api['classes'], $api['modifiers']) as $item)
+    {
+        $index = $item['name'];
         if (array_key_exists('requiresAttributesByElement', $item)) {
             if (!is_array($item['requiresAttributesByElement']) || array_is_list($item['requiresAttributesByElement']) || $item['requiresAttributesByElement'] === []) {
-                fail("modifiers[$index].requiresAttributesByElement must be a non-empty object.");
+                fail("$index.requiresAttributesByElement must be a non-empty object.");
             }
             foreach ($item['requiresAttributesByElement'] as $element => $requirements) {
                 if (!is_string($element) || preg_match('/^[a-z][a-z0-9-]*$/', $element) !== 1) {
-                    fail("modifiers[$index].requiresAttributesByElement has an invalid element.");
+                    fail("$index.requiresAttributesByElement has an invalid element.");
                 }
-                string_list($requirements, "modifiers[$index].requiresAttributesByElement.$element");
+                string_list($requirements, "$index.requiresAttributesByElement.$element");
             }
         }
     }
@@ -267,7 +276,22 @@ NAMES);
         'modifiers' => array_values(array_intersect_key($manifest['modifiersByName'], array_fill_keys($modifiers12, true))),
         'attributes' => array_values(array_intersect_key($manifest['attributesByName'], array_fill_keys($attributes12, true))),
     ];
+    // Proyectar solo las adiciones de 1.8 antes de cotejar el contrato histórico.
+    foreach ($contracts12['classes'] as &$contract)
+    {
+        if ($contract['name'] === '.dct-card' && ($contract['requiresAttributesByElement'] ?? null) === ['a' => ['href']]
+            && ($contract['forbidsInteractiveDescendantsOn'] ?? null) === ['a'])
+        {
+            $contract['elements'] = array_values(array_diff($contract['elements'], ['a']));
+            unset($contract['requiresAttributesByElement'], $contract['forbidsInteractiveDescendantsOn']);
+        }
+    }
+    unset($contract);
     foreach ($contracts12['modifiers'] as &$contract) {
+        if (in_array($contract['name'], ['.dct-is-danger', '.dct-is-info', '.dct-is-warning', '.dct-is-success'], true))
+        {
+            $contract['appliesTo'] = array_values(array_diff($contract['appliesTo'], ['.dct-card', '.dct-progress-segment']));
+        }
         if (($contract['name'] ?? null) === '.dct-is-elevated') {
             $contract['appliesTo'] = ['.dct-card'];
         }

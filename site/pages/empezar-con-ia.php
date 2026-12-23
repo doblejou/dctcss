@@ -45,6 +45,7 @@ $page['content'] = static function (): void {
     <li><strong>Comprueba el marcado activo.</strong> Valida la pantalla renderizada y contrasta enlaces y campos con el original si estás puliendo una vista existente.</li>
   </ol>
   <p><a href="ejemplos.html#casos-de-trabajo">Practica con la cola, el formulario y la tabla</a>.</p>
+  <p>Para un <a href="ejemplos.html#administracion">panel de inventario</a>, pide al agente que conserve los filtros al cambiar de página, muestre las cantidades junto al gráfico y deje disponibles los detalles con teclado.</p>
 </section>
 
 <section class="dct-stack" id="ejemplo" aria-labelledby="ejemplo-title">

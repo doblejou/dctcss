@@ -31,6 +31,21 @@
     z-index: 50;
   }
 
+  #stock-table
+  {
+    --dct-table-min: 100%;
+  }
+
+  #stock-table th:first-child
+  {
+    min-inline-size: 7rem;
+  }
+
+  #stock-table :is(td, th)
+  {
+    padding-inline: var(--dct-space-2);
+  }
+
   .site-navbar.dct-navbar {
     background: transparent;
     border: 0;
@@ -351,11 +366,6 @@
   .site-order-queue .dct-title
   {
     font-size: var(--dct-font-size-lg);
-  }
-
-  #ajustes-pulidos .dct-legend
-  {
-    inline-size: auto;
   }
 
   .site-page:not(.site-page-index) > .dct-sidebar-layout {
@@ -893,6 +903,18 @@
     }
 
     .site-mobile-index { display: none; }
+    #stock-panel
+    {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      --dct-grid-min: 13rem;
+    }
+
+    #stock-panel > aside
+    {
+      inset-block-start: var(--site-scroll-offset);
+      block-size: calc(100dvh - var(--site-scroll-offset));
+    }
+
     .site-desktop-index { display: block; }
 
     .site-page > .dct-sidebar-layout

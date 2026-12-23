@@ -86,6 +86,31 @@
   :where(.dct-content pre code) { background: transparent; color: inherit; padding: 0; }
   :where(.dct-content hr) { border: 0; border-block-start: 1px solid var(--dct-color-border); margin-block: var(--dct-space-6); }
 
+  :where(.dct-progress-stacked)
+  {
+    display: flex;
+    block-size: 0.75rem;
+    overflow: hidden;
+    border-radius: 100vw;
+    background: var(--dct-color-surface-subtle);
+  }
+
+  :where(.dct-progress-segment) { background: var(--dct-color-accent); }
+  :where(.dct-progress-segment.dct-is-success) { background: var(--dct-color-success); }
+  :where(.dct-progress-segment.dct-is-info) { background: var(--dct-color-info); }
+  :where(.dct-progress-segment.dct-is-warning) { background: var(--dct-color-warning); }
+  :where(.dct-progress-segment.dct-is-danger) { background: var(--dct-color-danger); }
+
+  :where(.dct-badge.dct-is-dotted)::before
+  {
+    content: "";
+    inline-size: 0.55em;
+    block-size: 0.55em;
+    border-radius: 50%;
+    background: currentColor;
+    margin-inline-end: var(--dct-space-1);
+  }
+
   :where(.dct-badge) {
     align-items: center;
     background: var(--dct-color-surface-subtle);

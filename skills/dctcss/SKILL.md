@@ -1,9 +1,9 @@
 ---
 name: dctcss
-description: Usa dctcss 1.7.7 para construir o rediseñar interfaces web con su API CSS, conservando por defecto la coherencia visual del proyecto.
+description: Usa dctcss 1.8.0 para construir o rediseñar interfaces web con su API CSS, conservando por defecto la coherencia visual del proyecto.
 ---
 
-# dctcss 1.7.7
+# dctcss 1.8.0
 
 Usa esta skill para generar marcado con dctcss. El framework solo aporta CSS: la aplicación controla datos, validación, estado interactivo, foco y navegación.
 
@@ -129,6 +129,20 @@ componentes compartidos; si el encargo nombra páginas concretas, limita el alca
 | Zona de muchos controles | `data-dct-density="compact"` en su ancestro |
 | Acción solo con icono | `.dct-button.dct-is-icon-only` con nombre accesible |
 | Sombra de botón solo al pasar el cursor | `.dct-button.dct-is-hover-elevated` |
+| Indicador con cifra | `.dct-card.dct-is-stat` con `.dct-card-value` dentro del cuerpo. Para navegar, `a.dct-card` con `href` y sin controles anidados. |
+| Estado breve | `.dct-badge.dct-is-dotted` con texto explícito |
+| Selección resaltada | `label.dct-choice.dct-is-chip` con checkbox o radio nativo |
+| Filtros | `.dct-filter-bar`, `.dct-filter-actions` y `.dct-filter-full` para grupos de fila completa |
+| Distribución de categorías | `.dct-progress-stacked` con `.dct-progress-segment` y leyenda visible; para avance individual, `progress` |
+| Acciones en tabla | `.dct-is-actions` en `th` y `td`, botones `.dct-is-small`; `aria-pressed` en botones conmutables de nombre estable |
+| Paginación de resultados | `.dct-pagination-summary`, lista con `.dct-pagination-label` junto a flechas y formulario `.dct-pagination-jump` |
+| Menú lateral persistente | `.dct-sidebar.dct-is-sticky` desde 64rem; comprueba el foco al desplazar |
+
+## Paneles administrativos
+
+Consulta el [panel de administración](references/RECIPES.md#panel-de-administración) y la [selección múltiple](references/RECIPES.md#selección-múltiple-con-buscador). Mantén los filtros al paginar. La aplicación calcula intervalos, responde a las búsquedas y actualiza `aria-pressed`. Usa `details` dentro de una celda para ampliar información de fila.
+
+Antes de crear CSS, revisa componente, modificadores, receta, utilidades y tokens. Para campos usa `.dct-field-group`; para columnas automáticas ajusta `--dct-grid-min`. Usa `.dct-col-full` en Grid, `.dct-items-end`, `.dct-justify-center` y `.dct-justify-end` para alinear. Prueba `.dct-min-w-0` y `.dct-break-anywhere` con identificadores largos, `.dct-tabular-nums` para cifras sin cambiar la alineación, `.dct-overflow-x-auto` o `.dct-overflow-y-auto` en regiones acotadas.
 
 ## Inclusión y nombres
 
@@ -161,17 +175,22 @@ Consulta las referencias de arriba para ver qué elementos y combinaciones admit
   `.dct-message-actions`, `.dct-card`, `.dct-card-media`, `.dct-card-body`, `.dct-card-title`,
   `.dct-card-subtitle`, `.dct-card-content`, `.dct-card-actions`, `.dct-detail-list`, `.dct-detail-pair`,
   `.dct-table-wrap`, `.dct-table`, `.dct-table-caption`, `.dct-content`, `.dct-badge`, `.dct-progress`,
+  `.dct-card-value`, `.dct-progress-stacked`, `.dct-progress-segment`,
   `.dct-avatar`, `.dct-dialog`, `.dct-dialog-header`, `.dct-dialog-title`, `.dct-dialog-body`,
   `.dct-dialog-actions`, `.dct-accordion`, `.dct-disclosure`, `.dct-disclosure-summary`,
   `.dct-disclosure-content`, `.dct-popover`.
 - **Formularios:** `.dct-field`, `.dct-field-group`, `.dct-fieldset`, `.dct-legend`, `.dct-label`,
+  `.dct-filter-bar`, `.dct-filter-actions`, `.dct-filter-full`,
   `.dct-help`, `.dct-input`, `.dct-textarea`, `.dct-select`, `.dct-choice`, `.dct-input-group`,
   `.dct-input-addon`, `.dct-switch`, `.dct-file`.
 - **Navegación:** `.dct-breadcrumb`, `.dct-breadcrumb-list`, `.dct-breadcrumb-item`, `.dct-tabs`,
   `.dct-tabs-list`, `.dct-tab`, `.dct-pagination`, `.dct-pagination-list`, `.dct-pagination-link`,
+  `.dct-pagination-summary`, `.dct-pagination-jump`, `.dct-pagination-label`,
   `.dct-skip-link`, `.dct-navbar`, `.dct-navbar-brand`, `.dct-navbar-toggle`, `.dct-navbar-menu`,
   `.dct-navbar-item`, `.dct-navbar-actions`, `.dct-menu`, `.dct-menu-list`, `.dct-menu-item`.
 - **Utilidades:** `.dct-block`, `.dct-inline`, `.dct-flex`, `.dct-inline-flex`, `.dct-hidden`,
+  `.dct-min-w-0`, `.dct-break-anywhere`, `.dct-tabular-nums`, `.dct-items-end`, `.dct-justify-end`,
+  `.dct-justify-center`, `.dct-overflow-x-auto`, `.dct-overflow-y-auto`, `.dct-col-full`,
   `.dct-text-start`, `.dct-text-center`, `.dct-text-end`, `.dct-text-muted`, `.dct-gap-1`, `.dct-gap-2`,
   `.dct-gap-3`, `.dct-gap-4`, `.dct-gap-5`, `.dct-gap-6`, `.dct-sm-block`, `.dct-sm-inline`, `.dct-sm-flex`,
   `.dct-sm-inline-flex`, `.dct-sm-hidden`, `.dct-md-block`, `.dct-md-inline`, `.dct-md-flex`,
@@ -181,6 +200,7 @@ Consulta las referencias de arriba para ver qué elementos y combinaciones admit
   `.dct-mb-6`, `.dct-items-center`, `.dct-justify-between`, `.dct-wrap`, `.dct-grow`, `.dct-w-full`,
   `.dct-max-w-full`, `.dct-overflow-auto`, `.dct-overflow-hidden`, `.dct-sr-only`.
 - **Modificadores:** `.dct-is-primary`, `.dct-is-secondary`, `.dct-is-danger`, `.dct-is-info`,
+  `.dct-is-stat`, `.dct-is-chip`, `.dct-is-sticky`, `.dct-is-dotted`, `.dct-is-actions`,
   `.dct-is-warning`, `.dct-is-elevated`, `.dct-is-hover-elevated`, `.dct-is-inverse`, `.dct-is-small`,
   `.dct-is-medium`, `.dct-is-large`, `.dct-is-fullwidth`, `.dct-is-fullwidth-mobile`, `.dct-is-icon-only`,
   `.dct-is-loading`, `.dct-is-error`, `.dct-is-success`, `.dct-is-striped`, `.dct-is-hoverable`,
@@ -188,17 +208,19 @@ Consulta las referencias de arriba para ver qué elementos y combinaciones admit
 - **Atributos:** `data-dct-theme`, `data-dct-density`, `type`, `disabled`, `readonly`, `required`, `hidden`,
   `open`, `href`, `id`, `for`, `alt`, `tabindex`, `aria-label`, `aria-labelledby`, `aria-describedby`,
   `aria-hidden`, `aria-disabled`, `aria-busy`, `aria-invalid`, `aria-current`, `aria-expanded`,
-  `aria-controls`, `aria-sort`, `role`, `scope`, `method`, `popover`, `popovertarget`, `max`, `value`.
+  `aria-controls`, `aria-pressed`, `aria-sort`, `role`, `scope`, `method`, `popover`, `popovertarget`, `max`, `value`.
 
 ## Checklist obligatorio de salida
 
 Antes de devolver código, comprueba:
 
+- Revisa CSS propio, media queries y scripts: elimina duplicados de componentes, tokens, Grid, Cluster y controles nativos. Conserva la identidad y las dimensiones específicas del producto.
 - Toda clase, modificador, token y atributo `data-dct-*` aparece en `references/dctcss-api.json`.
 - Cada parte tiene sus clases base, ancestros e hijos requeridos.
 - Las acciones usan `button`; la navegación usa enlaces con `href` real.
 - Existen labels, captions, legends, nombres accesibles y relaciones ARIA cuando corresponden.
 - Los estados no dependen solo del color.
+- Prueba las recetas con el CSS distribuido sin estilos privados de la galería. Comprueba `hidden` al cambiar de ancho, las leyendas con texto ampliado y los botones conmutables de icono con colores forzados.
 - `disabled`, `readonly`, `required`, `open` y otros estados nativos no se sustituyen por clases visuales.
 - El contenido tolera móvil, zoom y texto largo. Comprueba contraste en ambos temas, teclado, foco visible y movimiento reducido.
 - Compara la pantalla con una vista equivalente del proyecto en móvil y escritorio. Comprueba que los elementos con la misma función mantienen la misma jerarquía, apariencia y comportamiento, teniendo en cuenta las diferencias visuales pedidas expresamente. Si no existe una vista equivalente o no puedes revisarla, indica qué quedó sin comprobar.

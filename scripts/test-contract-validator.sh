@@ -35,6 +35,27 @@ json=$(php "$VALIDATOR" --manifest "$MANIFEST" --format json "$FIXTURES/valid.ht
 php -r '$result = json_decode($argv[1], true, 512, JSON_THROW_ON_ERROR); if (($result["valid"] ?? null) !== true || ($result["filesChecked"] ?? null) !== 1) exit(1);' -- "$json"
 
 expect_invalid 'an unknown dctcss class' '<div class="dct-invented"></div>'
+expect_invalid 'card without destination' '<a class="dct-card"><div class="dct-card-body">Pedidos</div></a>'
+expect_invalid 'interactive linked card' '<a class="dct-card" href="/"><div class="dct-card-body"><div><button type="button">Editar</button></div></div></a>'
+expect_invalid 'link inside linked card' '<a class="dct-card" href="/"><div class="dct-card-body"><a href="/edit">Editar</a></div></a>'
+expect_invalid 'focusable child of linked card' '<a class="dct-card" href="/"><div class="dct-card-body" tabindex="-1">Pedidos</div></a>'
+expect_invalid 'invalid toggle state' '<button class="dct-button" type="button" aria-pressed="wrong">Seguir</button>'
+expect_invalid 'toggle on navigation link' '<a class="dct-button" href="/" aria-pressed="true">Inicio</a>'
+cat > "$TEMP_DIR/toggles.html" <<'HTML'
+<a class="dct-card" href="/"><div class="dct-card-body"><strong>Pedidos</strong></div></a>
+<article class="dct-card"><div class="dct-card-body">
+  <button type="button" class="dct-button" aria-pressed="true">Seguir</button>
+  <button type="button" class="dct-button" aria-pressed="false">Destacar</button>
+  <button type="button" class="dct-button" aria-pressed="mixed">Todos</button>
+</div></article>
+HTML
+php "$VALIDATOR" --manifest "$MANIFEST" "$TEMP_DIR/toggles.html" >/dev/null
+expect_invalid 'chip without choice' '<label class="dct-is-chip"><input type="checkbox">Activo</label>'
+expect_invalid 'segment without distribution' '<span class="dct-progress-segment"></span>'
+expect_invalid 'empty distribution' '<div class="dct-progress-stacked" aria-hidden="true"></div>'
+expect_invalid 'actions outside table' '<div class="dct-is-actions"></div>'
+expect_invalid 'filters without bar' '<div class="dct-filter-actions"></div>'
+expect_invalid 'jump without controls' '<nav class="dct-pagination" aria-label="Páginas"><ul class="dct-pagination-list"></ul><form class="dct-pagination-jump"></form></nav>'
 expect_invalid 'an unknown dctcss attribute' '<div data-dct-invented="true"></div>'
 expect_invalid 'a blank accessible name' '<progress class="dct-progress" max="10" aria-label="  "></progress>'
 expect_invalid 'an empty accessible name reference' '<progress class="dct-progress" max="10" aria-labelledby=""></progress>'

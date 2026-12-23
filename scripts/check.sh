@@ -128,6 +128,9 @@ expect_failure 'a skill without its checklist' php "$SCRIPT_DIR/validate.php" "$
 sed 's/\.dct-container/removed-container/g; s/class="dct-container"/class="removed-container"/g' "$ROOT_DIR/skills/dctcss/SKILL.md" > "$TEMP_DIR/skill-incomplete-api.md"
 expect_failure 'incomplete skill API coverage' php "$SCRIPT_DIR/validate.php" "$BUILD_ONE/public" "$BUILD_ONE/dist" "$SITE_URL" "$TEMP_DIR/references" "$TEMP_DIR/skill-incomplete-api.md"
 
+sed '/^## Nombres de API por tema/,/^## Checklist obligatorio de salida/s/\.dct-card-value/removed-value/g' "$ROOT_DIR/skills/dctcss/SKILL.md" > "$TEMP_DIR/skill-incomplete-inventory.md"
+expect_failure 'API name only outside inventory' php "$SCRIPT_DIR/validate.php" "$BUILD_ONE/public" "$BUILD_ONE/dist" "$SITE_URL" "$TEMP_DIR/references" "$TEMP_DIR/skill-incomplete-inventory.md"
+
 cp -- "$ROOT_DIR/skills/dctcss/SKILL.md" "$TEMP_DIR/skill-invalid-icon-button.md"
 # Literal Markdown fence; shell expansion is intentionally disabled.
 # shellcheck disable=SC2016

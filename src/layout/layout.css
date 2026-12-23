@@ -29,6 +29,15 @@
   :where(.dct-sidebar, .dct-main) { min-inline-size: 0; }
 
   @media (min-width: 64rem) {
+    :where(.dct-sidebar.dct-is-sticky)
+    {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100dvh;
+      overflow-y: auto;
+      scroll-padding-block: var(--dct-space-2);
+    }
+
     :where(.dct-sidebar-layout) { grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); }
   }
 }

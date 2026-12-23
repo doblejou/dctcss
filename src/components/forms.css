@@ -28,7 +28,8 @@
 
   :where(.dct-legend) {
     font-weight: var(--dct-font-weight-bold);
-    inline-size: 100%;
+    inline-size: auto;
+    overflow-wrap: anywhere;
     margin-block-end: var(--dct-space-3);
     padding: 0;
   }
@@ -95,6 +96,39 @@
 
   :where(.dct-field.dct-is-success) :where(.dct-help) {
     color: var(--dct-color-success);
+  }
+
+  :where(.dct-filter-bar)
+  {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--dct-grid-min)), 1fr));
+    gap: var(--dct-space-4);
+    align-items: end;
+  }
+
+  :where(.dct-filter-full) { grid-column: 1 / -1; }
+
+  :where(.dct-filter-actions)
+  {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dct-space-2);
+  }
+
+  :where(.dct-choice.dct-is-chip)
+  {
+    padding: var(--dct-control-padding-block) var(--dct-control-padding-inline);
+    border: 1px solid var(--dct-color-border);
+    border-radius: var(--dct-radius-md);
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+  }
+
+  :where(.dct-choice.dct-is-chip:has(> input:checked))
+  {
+    background: var(--dct-color-accent-soft);
+    border-color: var(--dct-color-accent);
   }
 
   :where(.dct-choice) {

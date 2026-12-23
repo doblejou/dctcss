@@ -16,6 +16,31 @@
     box-shadow: var(--dct-shadow-md);
   }
 
+  :where(a.dct-card) { text-decoration: none; }
+
+  :where(a.dct-card:hover, a.dct-card:focus-visible)
+  {
+    border-color: var(--dct-color-accent);
+    text-decoration: underline;
+  }
+
+  :where(.dct-card.dct-is-stat > .dct-card-body) { gap: var(--dct-space-1); }
+
+  :where(.dct-card-value)
+  {
+    font-size: var(--dct-font-size-2xl);
+    font-weight: var(--dct-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--dct-line-height-tight);
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+
+  :where(.dct-card.dct-is-info) { border-color: var(--dct-color-info); background: var(--dct-color-info-soft); }
+  :where(.dct-card.dct-is-success) { border-color: var(--dct-color-success); background: var(--dct-color-success-soft); }
+  :where(.dct-card.dct-is-warning) { border-color: var(--dct-color-warning); background: var(--dct-color-warning-soft); }
+  :where(.dct-card.dct-is-danger) { border-color: var(--dct-color-danger); background: var(--dct-color-danger-soft); }
+
   :where(.dct-card-media) {
     aspect-ratio: var(--dct-card-media-ratio);
     background-color: var(--dct-color-surface-subtle);
@@ -158,6 +183,14 @@
 
   :where(.dct-table tbody tr.dct-is-danger) {
     background-color: var(--dct-color-danger-soft);
+  }
+
+  :where(.dct-table :is(th, td).dct-is-actions)
+  {
+    inline-size: 1%;
+    text-align: center;
+    white-space: nowrap;
+    padding-inline: var(--dct-space-2);
   }
 
   .dct-table :is(th, td).dct-is-numeric {

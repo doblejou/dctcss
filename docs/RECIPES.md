@@ -1,4 +1,4 @@
-# Recetas dctcss 1.7.7
+# Recetas dctcss 1.8.0
 
 Toda API dctcss usada en estas recetas pertenece al inventario estable. Algunas composiciones incluyen CSS o JavaScript de aplicación identificado expresamente y sin prefijo `dct-`. Los atributos HTML ordinarios como `type`, `name`, `autocomplete`, `action` o `accept` siguen siendo necesarios cuando la semántica y la aplicación los requieran; el inventario de atributos del manifiesto no es una lista blanca de HTML.
 
@@ -285,37 +285,25 @@ La toolbar y el page header son composiciones de aplicación; sus clases `app-*`
 
 ## Dashboard básico con KPIs
 
-Los KPI son artículos de aplicación compuestos con card; sus clases `app-*` no son API de dctcss y no existe una clase `.dct-kpi`. Mantén una etiqueta textual para que el significado no dependa del tamaño o el color.
+Usa `.dct-card.dct-is-stat` con una etiqueta textual y `.dct-card-value`. El único ajuste local de este ejemplo cambia el mínimo de columna. Para tarjetas enlazables consulta el [panel de administración](#panel-de-administración).
 
 ```css
-.app-dashboard {
-  display: grid;
-  gap: var(--dct-space-6);
-}
-
-.app-kpi-grid {
-  display: grid;
-  gap: var(--dct-space-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-}
-
-.app-kpi__value {
-  font-size: var(--dct-font-size-2xl);
-  font-weight: var(--dct-font-weight-bold);
-  line-height: var(--dct-line-height-tight);
+.app-kpi-grid
+{
+  --dct-grid-min: 13rem;
 }
 ```
 
 ```html
-<main class="app-dashboard dct-container">
+<main class="dct-stack dct-gap-6 dct-container">
   <header class="dct-stack">
     <p class="dct-meta">Actualizado hoy a las 09:30</p>
     <h1 class="dct-title">Resumen operativo</h1>
   </header>
-  <section class="app-kpi-grid" aria-label="Indicadores principales">
-    <div class="app-kpi dct-card"><div class="dct-card-body"><p class="dct-meta">Proyectos activos</p><p class="app-kpi__value">24</p><p class="dct-card-content">Tres requieren atención esta semana.</p></div></div>
-    <div class="app-kpi dct-card"><div class="dct-card-body"><p class="dct-meta">Entregas en plazo</p><p class="app-kpi__value">92 %</p><p class="dct-card-content">Dos puntos más que el mes anterior.</p></div></div>
-    <div class="app-kpi dct-card"><div class="dct-card-body"><p class="dct-meta">Revisiones abiertas</p><p class="app-kpi__value">7</p><p class="dct-card-content">La revisión más antigua lleva cuatro días.</p></div></div>
+  <section class="app-kpi-grid dct-grid dct-gap-4" aria-label="Indicadores principales">
+    <div class="dct-card dct-is-stat"><div class="dct-card-body"><p class="dct-meta">Proyectos activos</p><p class="dct-card-value">24</p><p class="dct-card-content">Tres requieren atención esta semana.</p></div></div>
+    <div class="dct-card dct-is-stat dct-is-success"><div class="dct-card-body"><p class="dct-meta">Entregas en plazo</p><p class="dct-card-value">92 %</p><p class="dct-card-content">Dos puntos más que el mes anterior.</p></div></div>
+    <div class="dct-card dct-is-stat"><div class="dct-card-body"><p class="dct-meta">Revisiones abiertas</p><p class="dct-card-value">7</p><p class="dct-card-content">La revisión más antigua lleva cuatro días.</p></div></div>
   </section>
   <section class="dct-stack" aria-labelledby="dashboard-work-title">
     <h2 class="dct-title" id="dashboard-work-title">Trabajo prioritario</h2>
@@ -326,7 +314,16 @@ Los KPI son artículos de aplicación compuestos con card; sus clases `app-*` no
 
 ## Empty state con acción opcional
 
-El empty state es una composición `app-*`. Si no existe una acción útil, omite el último párrafo en lugar de añadir un botón inerte.
+Si aún no hay registros, ofrece crear el primero. Si hay filtros, permite limpiarlos como en el panel. Omite las acciones sin destino útil. Esta versión usa solo el framework; más abajo se muestra una alternativa con borde discontinuo.
+
+```html
+<div class="dct-card">
+  <div class="dct-card-body dct-items-center dct-text-center">
+    <p class="dct-card-content">Ningún pedido coincide con los filtros.</p>
+    <a class="dct-button" href="/pedidos">Limpiar filtros</a>
+  </div>
+</div>
+```
 
 ```css
 .app-empty-state {
@@ -535,33 +532,13 @@ Combina navegación global inversa, menú local y contenido en un orden DOM úti
 
 ## Panel de filtros responsive
 
-El panel y su toolbar son composición de aplicación. El `fieldset` mantiene un nombre de grupo y el cluster permite que controles y acciones envuelvan sin una cuadrícula rígida.
-
-```css
-.app-filter-panel {
-  background: var(--dct-color-surface);
-  border: 1px solid var(--dct-color-border-subtle);
-  border-radius: var(--dct-radius-lg);
-  padding: var(--dct-panel-padding);
-}
-
-.app-filter-toolbar {
-  align-items: end;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--dct-space-4);
-}
-
-.app-filter-toolbar .dct-field {
-  flex: 1 1 12rem;
-}
-```
+Usa `.dct-filter-bar` en `form`, `fieldset` o `div`. Las columnas se ajustan con `--dct-grid-min`. Agrupa botones y enlaces en `.dct-filter-actions`. Reserva `.dct-filter-full` para un hijo directo que ocupe la fila completa.
 
 ```html
-<form class="app-filter-panel" action="/pedidos" method="get">
+<form action="/pedidos" method="get">
   <fieldset class="dct-fieldset">
     <legend class="dct-legend">Filtrar pedidos</legend>
-    <div class="app-filter-toolbar">
+    <div class="dct-filter-bar">
       <div class="dct-field">
         <label class="dct-label" for="filter-status">Estado</label>
         <select class="dct-select" id="filter-status" name="status"><option value="">Todos</option><option value="open">Abiertos</option></select>
@@ -570,13 +547,195 @@ El panel y su toolbar son composición de aplicación. El `fieldset` mantiene un
         <label class="dct-label" for="filter-query">Buscar</label>
         <input class="dct-input" id="filter-query" name="query" type="search">
       </div>
-      <div class="dct-cluster">
+      <div class="dct-filter-actions">
         <button class="dct-button dct-is-primary" type="submit">Aplicar filtros</button>
         <a class="dct-button" href="/pedidos">Limpiar</a>
       </div>
     </div>
   </fieldset>
 </form>
+```
+
+## Panel de administración
+
+Ejemplo de inventario. Sin JavaScript se ven todas las filas, los detalles y los destinos. La galería activa filtros, seguimiento temporal y paginación con código privado de la web. En una aplicación con servidor, entrega ya filtradas las filas y genera las URL y los controles en cada respuesta.
+
+### Barra lateral e indicadores
+
+`.dct-sidebar.dct-is-sticky` ocupa `100dvh` a partir de `64rem`. Deja espacio interior para el foco y ajusta la altura y el desplazamiento si la aplicación tiene cabecera fija. En móvil se integra en el flujo. Para el KPI usa `strong`, `p` o `span` con `.dct-card-value` y una etiqueta que identifique el destino.
+
+### Estados y distribución
+
+`.dct-badge.dct-is-dotted` añade un punto decorativo. En una distribución, calcula los porcentajes en la aplicación, comprueba el total y omite la barra si es cero. Cada `span.dct-progress-segment` recibe su ancho de los datos; aquí se usan porcentajes fijos de ejemplo. Admite los cuatro tonos de Card. Mantén `aria-hidden="true"` en el gráfico y publica la leyenda fuera. Para una tarea en curso usa `progress.dct-progress`.
+
+### Tabla con acciones y detalle
+
+Usa `.dct-is-actions` en `th` y `td`. Conserva el detalle dentro de la celda para que `summary` controle su contenido nativo. El botón conmutable conserva su nombre y la aplicación actualiza `aria-pressed` entre `true` y `false`.
+
+### Intervalo y salto de página
+
+Coloca `.dct-pagination-summary` antes de la lista. Reserva `.dct-pagination-label` para texto acompañado de una flecha visible: por debajo de `40rem` sigue disponible para lectores de pantalla. El formulario `.dct-pagination-jump` lleva input numérico etiquetado y botón de envío como hijos directos. Al paginar conserva los filtros en los enlaces y como campos ocultos del GET. Sustituye el enlace de un paso no disponible por `span` con `aria-disabled="true"`.
+
+```html
+<div class="dct-sidebar-layout" id="stock-panel" data-dct-density="compact">
+  <aside class="dct-sidebar dct-is-sticky dct-p-2">
+    <nav class="dct-stack" aria-label="Inventario">
+      <a href="#stock-summary">Existencias</a>
+      <a href="#stock-results">Artículos</a>
+    </nav>
+  </aside>
+  <div class="dct-main dct-stack">
+    <div class="dct-grid" id="stock-summary">
+      <a class="dct-card dct-is-stat dct-is-warning" href="#stock-orders">
+        <div class="dct-card-body">
+          <strong>Por reponer ↗</strong>
+          <span class="dct-card-value">2</span>
+          <p class="dct-card-content">Consultar lista de compra</p>
+        </div>
+      </a>
+      <div class="dct-card dct-is-stat dct-is-success">
+        <div class="dct-card-body">
+          <strong>Con existencias</strong>
+          <span class="dct-card-value">3</span>
+          <p class="dct-card-content">Listos para el envío</p>
+        </div>
+      </div>
+    </div>
+    <div class="dct-progress-stacked" aria-hidden="true">
+      <span class="dct-progress-segment dct-is-warning" style="width: 40%"></span>
+      <span class="dct-progress-segment dct-is-success" style="width: 60%"></span>
+    </div>
+    <p id="stock-orders">Por reponer: 2 de 5 (cajas y cinta). Con existencias: 3 de 5.</p>
+    <div hidden id="stock-tools">
+      <form class="dct-filter-bar" method="get" aria-label="Filtrar artículos">
+        <div class="dct-field">
+          <label class="dct-label" for="stock-query">Artículo</label>
+          <input class="dct-input" type="search" id="stock-query" name="q">
+        </div>
+        <div class="dct-filter-actions">
+          <button type="submit" class="dct-button dct-is-primary">Filtrar</button>
+          <button type="reset" class="dct-button">Limpiar</button>
+        </div>
+        <fieldset class="dct-fieldset dct-filter-full">
+          <legend class="dct-legend">Disponibilidad</legend>
+          <div class="dct-cluster">
+            <label class="dct-choice dct-is-chip"><input type="radio" name="estado" value="todos" checked>Todos</label>
+            <label class="dct-choice dct-is-chip"><input type="radio" name="estado" value="agotado">Por reponer</label>
+            <label class="dct-choice dct-is-chip"><input type="radio" name="estado" value="disponible">Con existencias</label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+    <div class="dct-stack" id="stock-results" tabindex="-1">
+      <div class="dct-table-wrap" tabindex="0" role="region" aria-label="Artículos del almacén" id="stock-table">
+        <table class="dct-table dct-is-compact">
+          <caption class="dct-table-caption">Almacén central</caption>
+          <thead><tr><th scope="col">Artículo y ubicación</th><th scope="col">Estado y prioridad</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><details><summary>Cajas</summary>Pasillo 1</details></th>
+              <td><span class="dct-badge dct-is-dotted dct-is-warning">Agotado</span> <span class="dct-block dct-meta">Urgente</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><details><summary>Sobres</summary>Pasillo 2</details></th>
+              <td><span class="dct-badge dct-is-dotted dct-is-success">Disponible</span> <span class="dct-block dct-meta">Normal</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><details><summary>Cinta</summary>Pasillo 3</details></th>
+              <td><span class="dct-badge dct-is-dotted dct-is-warning">Agotado</span> <span class="dct-block dct-meta">Urgente</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><details><summary>Etiquetas</summary>Pasillo 4</details></th>
+              <td><span class="dct-badge dct-is-dotted dct-is-success">Disponible</span> <span class="dct-block dct-meta">Normal</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><details><summary>Papel</summary>Pasillo 5</details></th>
+              <td><span class="dct-badge dct-is-dotted dct-is-success">Disponible</span> <span class="dct-block dct-meta">Normal</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div hidden id="stock-pages">
+        <nav class="dct-pagination" aria-label="Páginas del almacén">
+          <span class="dct-pagination-summary" role="status">1–2 de 5</span>
+          <ul class="dct-pagination-list">
+            <li><span class="dct-pagination-link" role="link" aria-disabled="true">← <span class="dct-pagination-label">Anterior</span></span></li>
+            <li>
+              <form class="dct-pagination-jump" method="get">
+                <label for="stock-page">Página</label>
+                <input id="stock-page" class="dct-input" type="number" name="p" min="1" max="3" value="1" required>
+                <button type="submit" class="dct-button">Ir</button>
+              </form>
+            </li>
+            <li><a class="dct-pagination-link" href="#stock-table"><span class="dct-pagination-label">Siguiente</span> →</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+La galería añade una columna de seguimiento independiente de la prioridad. Usa `th.dct-is-actions` y `td.dct-is-actions` para el encabezado y las celdas. El botón conserva el estado mientras permanezca en el documento. `aria-pressed="true"` activa el estilo pulsado incluso con colores forzados. El validador acepta también `false`, `mixed` (selección parcial) y `undefined` (sin estado conmutable); para un botón binario usa solo `true` y `false`.
+
+```html
+<button type="button" class="dct-button dct-is-small" aria-pressed="false" aria-label="Seguir Cajas" id="follow-boxes">Seguir</button>
+<script>
+  const follow = document.getElementById("follow-boxes");
+  follow.addEventListener("click", () =>
+  {
+    follow.setAttribute("aria-pressed", String(follow.getAttribute("aria-pressed") !== "true"));
+  });
+</script>
+```
+
+## Selección múltiple con buscador
+
+El buscador y las acciones masivas son mejoras locales. El formulario envía también las opciones marcadas que la búsqueda oculta. La altura máxima pertenece a la aplicación. Oculta el envoltorio de cada opción para conservar el comportamiento nativo de `hidden`.
+
+```html
+<form method="get" action="/articulos">
+  <details id="zones">
+    <summary>Filtrar por zona</summary>
+    <div hidden>
+      <label for="zone-query">Buscar zona</label>
+      <input class="dct-input" id="zone-query" type="search">
+      <button class="dct-button" type="button" value="all">Marcar visibles</button>
+      <button class="dct-button" type="button" value="none">Desmarcar visibles</button>
+    </div>
+    <fieldset class="dct-fieldset">
+      <legend class="dct-legend">Zonas de reparto</legend>
+      <div class="dct-grid dct-overflow-y-auto dct-p-2" role="region" aria-label="Opciones de zona" tabindex="0" style="max-block-size: 16rem">
+        <div><label class="dct-choice dct-is-chip"><input type="checkbox" name="zona[]" value="norte">Norte</label></div>
+        <div><label class="dct-choice dct-is-chip"><input type="checkbox" name="zona[]" value="sur">Sur</label></div>
+      </div>
+    </fieldset>
+  </details>
+  <button class="dct-button" type="submit">Aplicar zonas</button>
+</form>
+<script>
+  const zones = document.getElementById("zones");
+  const search = zones.querySelector("input[type=search]");
+  const choices = zones.querySelectorAll("input[type=checkbox]");
+  search.parentElement.hidden = false;
+  search.addEventListener("input", () =>
+  {
+    for (const choice of choices)
+    {
+      choice.closest("div").hidden = !choice.labels[0].textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+    }
+  });
+  for (const button of zones.querySelectorAll("button"))
+  {
+    button.addEventListener("click", () =>
+    {
+      for (const choice of choices)
+      {
+        if (!choice.closest("div").hidden && !choice.disabled) choice.checked = button.value === "all";
+      }
+    });
+  }
+</script>
 ```
 
 ## Formulario móvil con acciones sticky
@@ -1105,7 +1264,7 @@ Un mensaje estático usa `section` o `aside` nombrado. Una actualización dinám
 
 ### Card
 
-`.dct-card` admite `article` o `div` y requiere `.dct-card-body`. `.dct-card-media` es hermana opcional del body. Dentro del body usa `.dct-card-title`, `.dct-card-subtitle`, `.dct-card-content` y `.dct-card-actions`; actions requiere también `.dct-cluster`. Su modificador propio es `.dct-is-elevated`.
+`.dct-card` admite `article`, `div` o `a` con `href` y requiere `.dct-card-body`. `.dct-card-media` es hermana opcional del body. Dentro del body usa `.dct-card-title`, `.dct-card-subtitle`, `.dct-card-content` y `.dct-card-actions`; actions requiere también `.dct-cluster`. Una tarjeta enlazable no puede incluir otros controles ni enlaces. Admite `.dct-is-elevated`, `.dct-is-stat` y un tono `.dct-is-info`, `.dct-is-success`, `.dct-is-warning` o `.dct-is-danger`.
 
 ```html
 <article class="dct-card dct-is-elevated">
@@ -1216,7 +1375,7 @@ La aplicación gestiona datos, acciones y apertura programática. No uses popove
 - `.dct-help`: `p` o `div` con `id`; enlaza las instrucciones necesarias desde el control con `aria-describedby`.
 - `input.dct-input`: solo `text`, `email`, `password`, `search`, `url`, `tel`, `number`, `date`, `time`, `datetime-local`.
 - `textarea.dct-textarea` y `select.dct-select`: controles nativos correspondientes.
-- `label.dct-choice`: contiene directamente checkbox o radio; radios relacionados usan fieldset, legend y `name` común.
+- `label.dct-choice`: contiene directamente checkbox o radio; radios relacionados usan fieldset, legend y `name` común. Añade `.dct-is-chip` para resaltar la selección sin ocultar el control nativo.
 
 Usa `required`, `readonly` y `disabled`, no sustitutos visuales. La aplicación define nombres, autocomplete, validación cliente/servidor, envío y persistencia.
 
@@ -1273,7 +1432,7 @@ Consulta el [formulario de recuperación](#formulario-que-conserva-los-valores-a
 
 `nav.dct-tabs` requiere nombre mediante `aria-label` o `aria-labelledby` y `ul.dct-tabs-list`; `.dct-tab` solo se aplica a enlaces entre páginas. No uses roles de tab, `aria-selected` ni paneles dinámicos con esta API.
 
-`nav.dct-pagination` requiere nombre mediante `aria-label` o `aria-labelledby` y `ul.dct-pagination-list`; `.dct-pagination-link` admite enlace o `span`. Usa `span aria-disabled="true"` para pasos no disponibles y `aria-current="page"` para la página actual. La aplicación genera URLs y datos.
+`nav.dct-pagination` requiere nombre mediante `aria-label` o `aria-labelledby` y `ul.dct-pagination-list`; `.dct-pagination-link` admite enlace o `span`. Usa `span role="link" aria-disabled="true"` para pasos no disponibles y `aria-current="page"` para la página actual. La aplicación genera URLs y datos.
 
 ### Navbar
 
@@ -1291,6 +1450,18 @@ Los botones loading conservan el texto accesible aunque esté oculto visualmente
 
 ## Referencia de utilidades
 
+Usa `.dct-min-w-0` para permitir que un hijo se encoja, `.dct-break-anywhere` para URL largas y `.dct-tabular-nums` para alinear cifras sin cambiar la alineación del párrafo. `.dct-items-end`, `.dct-justify-center` y `.dct-justify-end` ajustan la alineación; `.dct-col-full` abarca todas las columnas explícitas. `.dct-overflow-x-auto` y `.dct-overflow-y-auto` habilitan desplazamiento por eje; acota la dimensión y comprueba el foco.
+
+```html
+<div class="dct-grid dct-items-end">
+  <div class="dct-min-w-0 dct-break-anywhere">documentos.inventario.ejemplo.org</div>
+  <div class="dct-cluster dct-justify-end dct-tabular-nums">2026 · 48 documentos</div>
+  <div class="dct-col-full dct-overflow-x-auto" role="region" aria-label="Código de archivo" tabindex="0">
+    <pre>archivo-2026-12-23-inventario-consolidado</pre>
+  </div>
+</div>
+```
+
 Display: `.dct-block`, `.dct-inline`, `.dct-flex`, `.dct-inline-flex`, `.dct-hidden`.
 
 Texto: `.dct-text-start`, `.dct-text-center`, `.dct-text-end`, `.dct-text-muted`.
@@ -1305,7 +1476,7 @@ Flex: `.dct-items-center`, `.dct-justify-between`, `.dct-wrap`, `.dct-grow`; no 
 
 Ancho y overflow: `.dct-w-full`, `.dct-max-w-full`, `.dct-overflow-auto`, `.dct-overflow-hidden`. Una región desplazable relevante debe ser enfocable y nombrada; no recortes controles o contenido necesario.
 
-Accesibilidad: `.dct-sr-only` oculta visualmente sin retirar del árbol accesible. `.dct-hidden` usa `display: none` y no es equivalente.
+Accesibilidad: `.dct-sr-only` oculta visualmente sin retirar del árbol accesible. `.dct-hidden` usa `display: none`. El atributo HTML `hidden` mantiene ocultos los componentes incluso si cambia el ancho de pantalla. Retíralo para mostrarlos. Se exceptúa `hidden="until-found"` para permitir la búsqueda nativa donde esté disponible.
 
 Display responsive mobile-first:
 
@@ -1313,7 +1484,7 @@ Display responsive mobile-first:
 - Desde `64rem`: `.dct-md-block`, `.dct-md-inline`, `.dct-md-flex`, `.dct-md-inline-flex`, `.dct-md-hidden`.
 - Desde `80rem`: `.dct-lg-block`, `.dct-lg-inline`, `.dct-lg-flex`, `.dct-lg-inline-flex`, `.dct-lg-hidden`.
 
-Solo display tiene una familia de utilidades responsive. El modificador de botón `.dct-is-fullwidth-mobile` es la única excepción específica de componente. Para mostrar desde `md`, combina `class="dct-hidden dct-md-block"`; para ocultar desde `md`, combina un display base con `.dct-md-hidden`.
+Solo display tiene una familia de utilidades responsive. Para mostrar desde `md`, combina `class="dct-hidden dct-md-block"`; para ocultar desde `md`, combina un display base con `.dct-md-hidden`.
 
 ## Referencia de atributos estables
 
@@ -1324,7 +1495,7 @@ Esta sección cubre exclusivamente atributos que dctcss requiere o restringe. No
 - Estados nativos: `disabled`, `readonly`, `required`, `hidden`, `open`.
 - Relaciones y alternativas: `href`, `id`, `for`, `alt`, `tabindex="0|-1"`.
 - Nombres y descripciones: `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-hidden="true"`.
-- Estados ARIA: `aria-disabled="true"`, `aria-busy="true"`, `aria-invalid="true"`, `aria-current="page"`, `aria-expanded="true|false"`, `aria-controls`.
+- Estados ARIA: `aria-disabled="true"`, `aria-busy="true"`, `aria-invalid="true"`, `aria-current="page"`, `aria-expanded="true|false"`, `aria-pressed="true|false"`, `aria-controls`.
 - Tablas: `scope="col|row"`; la aplicación puede mantener `aria-sort="ascending|descending|none|other"`.
 - Roles usados por contratos: `role="alert|img|region|status|switch"`.
 - Nativos avanzados: `method="dialog"`, `popover`, `popovertarget`, `max`, `value`.

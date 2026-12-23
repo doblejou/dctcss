@@ -1,6 +1,6 @@
 # Compatibilidad
 
-dctcss 1.7 requiere estas versiones mínimas:
+dctcss 1.8 requiere estas versiones mínimas:
 
 | Motor o navegador | Versión mínima |
 |---|---:|
@@ -45,4 +45,6 @@ El framework no transpila CSS, no incluye polyfills ni distribuye JavaScript. La
 
 Durante 1.x, clases, tokens, atributos requeridos y nombres de artefacto permanecen compatibles. Las adiciones usan versiones menores, las correcciones versiones patch y los cambios incompatibles requieren una versión mayor.
 
-`1.7.7` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la lista de pares y las demás ampliaciones son opcionales. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.
+`1.8.0` es la versión actual. El HTML válido en 1.2.0 continúa siendo válido; la lista de pares y las demás ampliaciones son opcionales. `1.0.0` fue la primera publicación y el manifiesto `schemaVersion: 2` continúa definiendo el contrato estructurado público de la serie 1.x.
+
+La barra lateral opcional usa `100dvh` desde `64rem`. Choice y Pagination aprovechan `:has()`. Estas capacidades están disponibles en los mínimos declarados. Para validar tarjetas enlazables utiliza juntos el manifiesto y el CLI de 1.8: `requiresAttributesByElement` también se comprueba en clases base.

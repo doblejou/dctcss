@@ -1,4 +1,14 @@
 @layer dct-utilities {
+  .dct-min-w-0 { min-inline-size: 0; }
+  .dct-break-anywhere { overflow-wrap: anywhere; }
+  .dct-tabular-nums { font-variant-numeric: tabular-nums; }
+  .dct-items-end { align-items: end; }
+  .dct-justify-end { justify-content: flex-end; }
+  .dct-justify-center { justify-content: center; }
+  .dct-overflow-x-auto { overflow-x: auto; }
+  .dct-overflow-y-auto { overflow-y: auto; }
+  .dct-col-full { grid-column: 1 / -1; }
+
   .dct-block { display: block; }
   .dct-inline { display: inline; }
   .dct-flex { display: flex; }
@@ -64,4 +74,7 @@
     .dct-lg-inline-flex { display: inline-flex; }
     .dct-lg-hidden { display: none; }
   }
+
+  /* El estado HTML prevalece incluso al cambiar de breakpoint. */
+  [hidden]:not([hidden="until-found" i]) { display: none; }
 }

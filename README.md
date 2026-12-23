@@ -1,6 +1,8 @@
 # dctcss
 
-Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.7.7` y toda su API pública usa el prefijo `dct-`.
+Framework CSS reutilizable basado en CSS moderno nativo, sin JavaScript ni dependencias externas de ejecución. La versión actual es `1.8.0` y toda su API pública usa el prefijo `dct-`.
+
+El [panel de administración](docs/RECIPES.md#panel-de-administración) reúne filtros, indicadores, acciones y paginación. Prueba los controles en `/ejemplos.html#administracion`.
 
 dctcss está diseñado principalmente para agentes de IA. El [manifiesto estructurado](src/dctcss-api.json) contiene el inventario de la API y la [skill](skills/dctcss/SKILL.md) define el marcado, las decisiones y las reglas de accesibilidad.
 

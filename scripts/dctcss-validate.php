@@ -92,6 +92,17 @@ final class DctcssContractValidator
                     }
                 }
                 $this->validateCommon($path, $element, $publicName, $contract, $ids);
+                if (in_array($tag, $contract['forbidsInteractiveDescendantsOn'] ?? [], true))
+                {
+                    foreach ($element->getElementsByTagName('*') as $child)
+                    {
+                        if ($this->isInteractive($child))
+                        {
+                            $this->error($path, $child, 'DCT_INTERACTIVE_DESCENDANT', "$publicName on <$tag> cannot contain interactive content or descendants with tabindex.");
+                        }
+                    }
+                }
+
                 foreach ($contract['requiresAncestor'] ?? [] as $required) {
                     if (!$this->hasAncestor($element, $required)) {
                         $this->error($path, $element, 'DCT_REQUIRED_ANCESTOR', "$publicName requires ancestor $required.");
@@ -117,11 +128,6 @@ final class DctcssContractValidator
                     $this->error($path, $element, 'DCT_INVALID_MODIFIER', "$publicName is not valid on <$tag>.");
                 }
                 $this->validateCommon($path, $element, $publicName, $contract, $ids);
-                foreach ($contract['requiresAttributesByElement'][$tag] ?? [] as $required) {
-                    if (!$this->hasAttributeRequirement($element, $required, $ids)) {
-                        $this->error($path, $element, 'DCT_REQUIRED_ATTRIBUTE', "$publicName on <$tag> requires $required.");
-                    }
-                }
                 continue;
             }
             $this->error($path, $element, 'DCT_UNKNOWN_CLASS', "Unknown dctcss class or modifier: $publicName");
@@ -129,6 +135,17 @@ final class DctcssContractValidator
 
         foreach ($element->attributes as $attribute) {
             $name = strtolower($attribute->name);
+            if ($name === 'aria-pressed' && $this->hasClass($element, '.dct-button'))
+            {
+                $allowed = $this->attributes[$name]['values'] ?? [];
+                if ($allowed && ($tag !== 'button' || !in_array($attribute->value, $allowed, true)))
+                {
+                    $this->error($path, $element, 'DCT_INVALID_ATTRIBUTE_VALUE', 'aria-pressed requires a button and a valid toggle state.');
+                }
+
+                continue;
+            }
+
             if (!str_starts_with($name, 'data-dct-')) {
                 continue;
             }
@@ -168,9 +185,35 @@ final class DctcssContractValidator
         }
     }
 
+    ################################################
+    #
+    #  isInteractive
+    #
+    #  Detecta contenido interactivo y destinos de foco dentro de tarjetas enlazadas.
+    #
+    ################################################
+    private function isInteractive(DOMElement $element): bool
+    {
+        if ($element->hasAttribute('tabindex'))
+        {
+            return true;
+        }
+
+        return match (strtolower($element->tagName))
+        {
+            'a', 'button', 'details', 'embed', 'iframe', 'label', 'select', 'textarea' => true,
+            'input' => strtolower($element->getAttribute('type')) !== 'hidden',
+            'audio', 'video' => $element->hasAttribute('controls'),
+            'img' => $element->hasAttribute('usemap'),
+            default => false,
+        };
+    }
+
     private function validateCommon(string $path, DOMElement $element, string $name, array $contract, array $ids): void
     {
-        foreach ($contract['requiresAttributes'] ?? [] as $required) {
+        $tag = strtolower($element->tagName);
+        $requirements = array_merge($contract['requiresAttributes'] ?? [], $contract['requiresAttributesByElement'][$tag] ?? []);
+        foreach ($requirements as $required) {
             if (!$this->hasAttributeRequirement($element, $required, $ids)) {
                 $this->error($path, $element, 'DCT_REQUIRED_ATTRIBUTE', "$name requires $required.");
             }
@@ -273,7 +316,7 @@ final class DctcssContractValidator
             return false;
         }
 
-        if ($name === 'aria-label')
+        if ($name === 'aria-label' || $name === 'href')
         {
             return preg_match('/[^\s\p{Z}]/u', $actual) === 1;
         }

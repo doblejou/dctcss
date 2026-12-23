@@ -5,7 +5,7 @@ declare(strict_types=1);
 $page = [
     'slug' => 'ejemplos',
     'title' => 'Ejemplos de interfaz',
-    'description' => 'Prueba una reserva, una cesta de compra, una agenda y otras interfaces hechas con dctcss. Explora sus componentes y copia los prompts para tu agente.',
+    'description' => 'Prueba el panel de inventario, los filtros, la tabla paginada, una reserva y otras interfaces de dctcss. Copia los prompts para tu agente.',
     'index' => [
         'sectores' => 'Ejemplos por sector',
         'aplicacion-demo' => 'Mesa de expediciones',
@@ -16,6 +16,7 @@ $page = [
         'formularios' => 'Formularios',
         'diseno-y-navegacion' => 'Layout y navegación',
         'patrones' => 'Composiciones reutilizables',
+        'administracion' => 'Panel de inventario',
     ],
     'indexLabel' => 'En esta página: ejemplos de interfaz',
 ];
@@ -77,5 +78,6 @@ $page['content'] = static function (): void {
 </section>
 </section>
 <?php
+    require __DIR__ . '/../gallery/inventory.php';
 };
 return $page;

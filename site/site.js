@@ -3,6 +3,113 @@
 const statusRegion = document.querySelector("[data-site-status]");
 let statusTimer;
 
+const inventory = document.getElementById("stock-panel");
+if (inventory)
+{
+  const filters = inventory.querySelector(".dct-filter-bar");
+  const table = inventory.querySelector("#stock-table");
+  const rows = [...table.querySelectorAll("tbody tr")];
+  const pages = inventory.querySelector("#stock-pages");
+  const summary = pages.querySelector(".dct-pagination-summary");
+  const jump = pages.querySelector("form");
+  const number = jump.elements.p;
+  const list = pages.querySelector("ul");
+  const pageSize = 2;
+  let matches = rows;
+
+  const heading = document.createElement("th");
+  heading.scope = "col";
+  heading.className = "dct-is-actions";
+  heading.textContent = "Seguimiento";
+  table.querySelector("thead tr").append(heading);
+
+  for (const row of rows)
+  {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "dct-button dct-is-small";
+    button.textContent = "Seguir";
+    button.setAttribute("aria-label", `Seguir ${row.querySelector("summary").textContent}`);
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () =>
+    {
+      button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    });
+    const actions = row.insertCell();
+    actions.className = "dct-is-actions";
+    actions.append(button);
+  }
+
+  const setStep = (item, target, enabled) =>
+  {
+    const step = document.createElement(enabled ? "a" : "span");
+    step.className = "dct-pagination-link";
+    step.append(...item.firstElementChild.childNodes);
+    if (enabled)
+    {
+      step.href = "#stock-table";
+      step.addEventListener("click", (event) =>
+      {
+        event.preventDefault();
+        renderPage(target);
+        table.focus();
+      });
+    }
+    else
+    {
+      step.setAttribute("role", "link");
+      step.setAttribute("aria-disabled", "true");
+    }
+    item.replaceChildren(step);
+  };
+
+  const renderPage = (page) =>
+  {
+    const start = (page - 1) * pageSize;
+    const visible = matches.slice(start, start + pageSize);
+    for (const row of rows) row.hidden = !visible.includes(row);
+    const count = matches.length;
+    const last = Math.max(1, Math.ceil(count / pageSize));
+    number.max = String(last);
+    number.value = String(page);
+    list.hidden = last === 1;
+    table.hidden = count === 0;
+    summary.textContent = count
+      ? `${start + 1}–${start + visible.length} de ${count}`
+      : "Ningún artículo coincide. Pulsa Limpiar para ver todos.";
+    setStep(list.firstElementChild, page - 1, page > 1);
+    setStep(list.lastElementChild, page + 1, page < last);
+  };
+
+  filters.addEventListener("submit", (event) =>
+  {
+    event.preventDefault();
+    const query = filters.elements.q.value.trim().toLowerCase();
+    const state = filters.elements.estado.value;
+    matches = rows.filter((row) =>
+    {
+      const name = row.querySelector("summary").textContent.toLowerCase();
+      const availability = row.querySelector(".dct-badge").textContent.toLowerCase();
+      return name.includes(query) && (state === "todos" || availability === state);
+    });
+    renderPage(1);
+  });
+  filters.addEventListener("reset", () =>
+  {
+    matches = rows;
+    renderPage(1);
+  });
+  jump.addEventListener("submit", (event) =>
+  {
+    event.preventDefault();
+    renderPage(number.valueAsNumber);
+    table.focus();
+  });
+  inventory.querySelector("#stock-tools").hidden = false;
+  pages.hidden = false;
+  renderPage(1);
+}
+
 document.querySelectorAll("#validacion input").forEach((input) =>
 {
   const field = input.closest(".dct-field");

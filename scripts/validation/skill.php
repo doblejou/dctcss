@@ -78,10 +78,11 @@ function validate_skill(string $path, string $referencesDirectory, array $manife
             }
         }
     }
+    $inventory = markdown_section($skill, 'Nombres de API por tema', 'API inventory');
     foreach (['classNames', 'modifierNames', 'animations', 'attributeNames'] as $section) {
         foreach ($manifest[$section] as $name) {
             $pattern = '/(?<![\w-])' . preg_quote(ltrim($name, '.'), '/') . '(?![\w-])/';
-            if (preg_match($pattern, $skill) !== 1) {
+            if (preg_match($pattern, $section === 'animations' ? $skill : $inventory) !== 1) {
                 fail("Skill does not cover $name.");
             }
         }

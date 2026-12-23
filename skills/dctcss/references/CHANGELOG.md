@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes de dctcss se documentan en este archivo.
 
+## 1.8.0 - 2026-12-24
+
+- Los componentes respetan `hidden` al cambiar de ancho. Las leyendas se reajustan en WebKit y los botones pulsados muestran un borde interior en modo de colores forzados.
+- El validador comprueba `aria-pressed` en botones y rechaza controles o descendientes con `tabindex` dentro de tarjetas enlazadas.
+- Filter Bar organiza campos y acciones. Progress Stacked representa distribuciones con una leyenda textual.
+- Card admite enlaces, valores y colores semánticos. Badge incorpora un punto opcional y Choice resalta las opciones marcadas. Button refleja `aria-pressed`.
+- Table incorpora celdas de acciones, Pagination admite intervalo y salto directo y Sidebar puede mantenerse visible en escritorio.
+- Nueve utilidades de tamaño, texto, alineación, cuadrícula y desplazamiento. La skill, las recetas, el validador y la galería incluyen los nuevos contratos. Los mínimos de navegador se mantienen.
+
 ## 1.7.7 - 2026-12-11
 
 - La skill mantiene por defecto la coherencia visual entre páginas públicas y áreas privadas: consulta las referencias del proyecto, reutiliza sus estilos y componentes compartidos y parte de las recetas de dctcss cuando falta un patrón equivalente.
