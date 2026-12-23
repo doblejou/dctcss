@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 $page = [
     'slug' => 'ejemplos',
-    'title' => 'dctcss en acción',
-    'description' => 'Recorre una mesa de expediciones hecha con dctcss: abre una ficha desde la cola, revisa un bloqueo y explora los patrones que componen la interfaz.',
+    'title' => 'Ejemplos de interfaz',
+    'description' => 'Prueba una reserva, una cesta de compra, una agenda y otras interfaces hechas con dctcss. Explora sus componentes y copia los prompts para tu agente.',
     'index' => [
+        'sectores' => 'Ejemplos por sector',
         'aplicacion-demo' => 'Mesa de expediciones',
-        'sectores' => 'Cinco interfaces por sector',
         'casos-de-trabajo' => 'Estados y recuperación',
         'comparacion-pedidos' => 'Dos formas de ordenar una cola',
         'ajustes-pulidos' => 'Antes y después: ajustes',
@@ -17,22 +17,17 @@ $page = [
         'diseno-y-navegacion' => 'Layout y navegación',
         'patrones' => 'Composiciones reutilizables',
     ],
-    'indexLabel' => 'En esta página: dctcss en acción',
+    'indexLabel' => 'En esta página: ejemplos de interfaz',
 ];
 $page['intro'] = static function (): void
 {
 ?>
-  <p class="dct-subtitle">El pedido DCT-1043 está retenido: almacén debe confirmar el inventario antes de las 15:20. Explora cómo se resuelve en una interfaz hecha con dctcss.</p>
-  <div class="dct-cluster">
-    <a class="dct-button dct-is-primary dct-is-hover-elevated" href="#application-orders">Ver la cola</a>
-    <a class="dct-button" href="#application-detail">Abrir DCT-1043</a>
-    <a href="#sectores">Explorar otras interfaces</a>
-  </div>
+  <p class="dct-subtitle">Elige una pantalla, prueba sus controles y copia el prompt para adaptarla con tu agente.</p>
 <?php
 };
 $page['content'] = static function (): void {
-    require __DIR__ . '/../gallery/application.php';
     require __DIR__ . '/../gallery/sectors.php';
+    require __DIR__ . '/../gallery/application.php';
     require __DIR__ . '/../gallery/workflows.php';
     require __DIR__ . '/../gallery/order-comparison.php';
     require __DIR__ . '/../gallery/settings-comparison.php';

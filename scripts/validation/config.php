@@ -30,8 +30,7 @@ function ip_is_in_cidr(string $ip, string $cidr): bool
 function is_public_ip(string $ip): bool
 {
     $blockedRanges = str_contains($ip, ':') ? [
-        '::/128',
-        '::1/128',
+        '::/96',
         '::ffff:0:0/96',
         '64:ff9b:1::/48',
         '100::/64',
@@ -41,6 +40,7 @@ function is_public_ip(string $ip): bool
         '3fff::/20',
         'fc00::/7',
         'fe80::/10',
+        'fec0::/10',
         'ff00::/8',
     ] : [
         '0.0.0.0/8',
@@ -72,7 +72,7 @@ function validate_site_url(string $siteUrl, string $environment = 'development')
     $parts = parse_url($siteUrl);
     if ($siteUrl === ''
         || trim($siteUrl) !== $siteUrl
-        || str_ends_with($siteUrl, '/')
+        || str_ends_with($siteUrl, ':')
         || filter_var($siteUrl, FILTER_VALIDATE_URL) === false
         || $parts === false
         || !in_array($parts['scheme'] ?? '', ['http', 'https'], true)
@@ -90,20 +90,36 @@ function validate_site_url(string $siteUrl, string $environment = 'development')
     }
     if ($environment === 'production') {
         $host = strtolower((string) $parts['host']);
-        $ipHost = trim($host, '[]');
-        $ip = filter_var($ipHost, FILTER_VALIDATE_IP);
-        if (($parts['scheme'] ?? '') !== 'https'
-            || str_ends_with($host, '.')
-            || $host === 'localhost'
-            || str_ends_with($host, '.localhost')
-            || str_ends_with($host, '.local')
-            || (!str_contains($host, '.') && $ip === false)
-            || ($ip !== false && !is_public_ip($ipHost))
-        ) {
+        if ($parts['scheme'] !== 'https' || !is_public_host($host))
+        {
             fail('Production SITE_URL must use HTTPS and a non-local public host.');
         }
+
     }
     return $siteUrl;
+}
+
+################################################
+#
+#  is_public_host
+#
+#  Distingue IP públicas de dominios sin resolverlos mediante DNS.
+#
+################################################
+function is_public_host(string $host): bool
+{
+    $ip = trim($host, '[]');
+    if (filter_var($ip, FILTER_VALIDATE_IP) !== false)
+    {
+        return is_public_ip($ip);
+    }
+
+    // Los navegadores interpretan sufijos numéricos como IPv4, incluso en 127.1.
+    return str_contains($host, '.')
+        && !str_ends_with($host, '.')
+        && !str_ends_with($host, '.localhost')
+        && !str_ends_with($host, '.local')
+        && !preg_match('/\.(?:[0-9]+|0x[0-9a-f]*)$/', $host);
 }
 
 function load_site_config(string $root): array
@@ -197,25 +213,18 @@ function canonical_output_root(string $root, string $requested, bool $inspectCon
         fail('Managed dist must be a directory.');
     }
     if (is_dir("$candidate/public")) {
-        $slugs = array_map(static fn(string $path): string => basename($path, '.php'), glob("$root/site/pages/*.php") ?: []);
-        $pages = array_map(static fn(string $slug): string => "$slug.html", array_merge($slugs, array_keys(SITE_MOVED_PAGES)));
-        assert_managed_entries("$candidate/public", array_merge($pages, ['assets', 'downloads', 'release.json', 'robots.txt', 'sitemap.xml', '.custom_apache_rules.conf']), 'Managed public');
+        assert_managed_entries("$candidate/public", public_entries(), 'Managed public');
         foreach (directory_entries("$candidate/public") as $entry) {
             $path = "$candidate/public/$entry";
             if ($entry === 'assets') {
                 if (!is_dir($path)) fail('Managed public assets must be a directory.');
-                assert_managed_entries($path, ['site.css', 'recipes.css', 'site.js', 'favicon.svg'], 'Managed public assets');
+                assert_managed_entries($path, SITE_ASSETS, 'Managed public assets');
                 foreach (directory_entries($path) as $asset) {
                     if (!is_file("$path/$asset")) fail("Managed public asset is not a file: $asset");
                 }
             } elseif ($entry === 'downloads') {
                 if (!is_dir($path)) fail('Managed public downloads must be a directory.');
-                assert_managed_entries($path, [
-                    $manifest['artifacts']['css'],
-                    $manifest['artifacts']['cssMinified'],
-                    $manifest['artifacts']['api'],
-                    $manifest['artifacts']['validator'],
-                ], 'Managed public downloads');
+                assert_managed_entries($path, public_downloads($manifest['artifacts']), 'Managed public downloads');
                 foreach (directory_entries($path) as $download) {
                     if (!is_file("$path/$download")) fail("Managed public download is not a file: $download");
                 }

@@ -16,17 +16,17 @@ $page['content'] = static function (string $version, array $build): void {
       <section class="site-hero">
         <div class="dct-container site-hero-grid">
           <div class="dct-stack site-hero-copy">
-            <p class="site-eyebrow">CSS nativo · API estable · v<?= escape($version) ?></p>
-            <h1>dctcss: CSS nativo y ligero.<br><span>Diseñado para la IA.</span></h1>
-            <p class="site-hero-lead">Describe la pantalla que necesitas. Tu agente consulta la skill de dctcss para elegir los componentes y darles un estilo coherente con una sola hoja de CSS.</p>
+            <p class="site-eyebrow">dctcss · v<?= escape($version) ?> · <?= comparison_size($minified['gzipBytes']) ?> con gzip</p>
+            <h1>CSS nativo para<br><span>interfaces reales.</span></h1>
+            <p class="site-hero-lead">Una sola hoja de estilos para tus páginas, formularios y paneles. Escribe el HTML o usa la skill de dctcss con tu agente de IA.</p>
             <div class="dct-cluster site-hero-actions">
-              <a class="dct-button dct-is-primary dct-is-medium dct-is-fullwidth-mobile" href="#uso-con-ia">Ver el prompt para mi agente de IA</a>
+              <a class="dct-button dct-is-primary dct-is-medium dct-is-fullwidth-mobile" href="ejemplos.html">Probar los ejemplos <span aria-hidden="true">→</span></a>
               <a class="dct-button dct-is-medium dct-is-fullwidth-mobile" href="#downloads">Descargar el CSS</a>
             </div>
-            <p class="site-hero-note"><span aria-hidden="true">✓</span> MIT · Sin JavaScript · Listo para producción</p>
+            <p class="site-hero-note">MIT · Sin JavaScript · <a href="#uso-con-ia">Instalar con IA</a></p>
           </div>
 
-          <article class="dct-card dct-is-elevated site-hero-demo" aria-labelledby="sample-title">
+          <article class="dct-card dct-is-elevated site-hero-demo" aria-labelledby="sample-title" data-checklist="atlas-count">
             <div class="dct-card-media">
               <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <defs>
@@ -66,23 +66,23 @@ $page['content'] = static function (string $version, array $build): void {
                   <span class="dct-badge dct-is-info">En curso</span>
                 </div>
                 <h2 class="dct-card-title" id="sample-title">Lanzamiento de Atlas</h2>
-                <p class="dct-card-content">Falta revisar la página en móvil antes de publicarla.</p>
+                <p class="dct-card-content">Consulta la lista de tareas antes de publicar.</p>
               </header>
               <div class="dct-stack dct-gap-2">
                 <div class="dct-cluster dct-justify-between">
                   <span id="atlas-progress-label">Tareas completadas</span>
-                  <strong>2 de 3</strong>
+                  <strong id="atlas-count">2 de 3</strong>
                 </div>
                 <progress class="dct-progress dct-is-success" max="3" value="2" aria-labelledby="atlas-progress-label">2 de 3</progress>
               </div>
               <details class="dct-disclosure">
                 <summary class="dct-disclosure-summary">Ver tareas del lanzamiento</summary>
                 <div class="dct-disclosure-content">
-                  <ul class="dct-stack dct-gap-1">
-                    <li>Redactar el contenido — completada</li>
-                    <li>Preparar las imágenes — completada</li>
-                    <li>Revisar la página en móvil — pendiente</li>
-                  </ul>
+                  <div class="dct-stack dct-gap-2">
+                    <label class="dct-choice"><input type="checkbox" checked disabled><span>Redactar el contenido</span></label>
+                    <label class="dct-choice"><input type="checkbox" checked disabled><span>Preparar las imágenes</span></label>
+                    <label class="dct-choice"><input type="checkbox" disabled><span>Revisar la página en móvil</span></label>
+                  </div>
                 </div>
               </details>
               <a href="ejemplos.html#componentes">Explorar los componentes</a>

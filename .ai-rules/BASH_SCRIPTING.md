@@ -1,3 +1,10 @@
+---
+title: "Convenciones para scripts Bash"
+description: "Criterios para crear, modificar y revisar scripts Bash."
+lang: "es"
+version: 1
+---
+
 # Convenciones para scripts Bash
 
 ## Ámbito

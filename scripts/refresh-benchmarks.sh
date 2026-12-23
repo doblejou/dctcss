@@ -22,8 +22,6 @@ EOF
 
 while IFS='|' read -r name package path; do
     fetch "https://registry.npmjs.org/$package/latest" "$temp/latest.json"
-    # PHP interprets $argv and $data, not the shell.
-    # shellcheck disable=SC2016
     # PHP lee sus argumentos; el shell no debe expandir sus variables.
     # shellcheck disable=SC2016
     version=$(php -r '

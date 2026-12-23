@@ -59,7 +59,7 @@ function validate_manifest(string $path, string $version): array
                 string_list($item[$field], "classes[$index].$field");
             }
         }
-        if (isset($item['minWidth']) && (!is_string($item['minWidth']) || preg_match('/^\d+(?:\.\d+)?rem$/', $item['minWidth']) !== 1)) {
+        if (array_key_exists('minWidth', $item) && (!is_string($item['minWidth']) || preg_match('/^\d+(?:\.\d+)?rem$/', $item['minWidth']) !== 1)) {
             fail("classes[$index].minWidth is invalid.");
         }
         if (array_key_exists('marker', $item)) {
@@ -92,7 +92,7 @@ function validate_manifest(string $path, string $version): array
                 string_list($item[$field], "modifiers[$index].$field");
             }
         }
-        if (isset($item['requiresAttributesByElement'])) {
+        if (array_key_exists('requiresAttributesByElement', $item)) {
             if (!is_array($item['requiresAttributesByElement']) || array_is_list($item['requiresAttributesByElement']) || $item['requiresAttributesByElement'] === []) {
                 fail("modifiers[$index].requiresAttributesByElement must be a non-empty object.");
             }
@@ -123,15 +123,15 @@ function validate_manifest(string $path, string $version): array
         if (!is_string($item['name']) || preg_match('/^(?:data-dct-[a-z0-9-]+|[a-z][a-z0-9-]*)$/', $item['name']) !== 1 || !is_string($item['use']) || $item['use'] === '') {
             fail("attributes[$index] has an invalid name or use.");
         }
-        if (array_key_exists('value', $item) === array_key_exists('values', $item)) {
-            if (array_key_exists('value', $item)) {
-                fail("attributes[$index] must not define both value and values.");
-            }
+        if (array_key_exists('value', $item) && array_key_exists('values', $item))
+        {
+            fail("attributes[$index] must not define both value and values.");
         }
-        if (isset($item['value']) && (!is_string($item['value']) || $item['value'] === '')) {
+
+        if (array_key_exists('value', $item) && (!is_string($item['value']) || $item['value'] === '')) {
             fail("attributes[$index].value is invalid.");
         }
-        if (isset($item['values'])) {
+        if (array_key_exists('values', $item)) {
             string_list($item['values'], "attributes[$index].values");
         }
         $attributeNames[] = $item['name'];
@@ -140,34 +140,6 @@ function validate_manifest(string $path, string $version): array
         fail('The API manifest contains duplicate attributes.');
     }
     $knownAttributes = array_fill_keys($attributeNames, true);
-    foreach ($api['classes'] as $index => $item) {
-        foreach (['requiresAttributes', 'requiresOneOfAttributes'] as $field) {
-            foreach ($item[$field] ?? [] as $requirement) {
-                $attribute = explode('=', $requirement, 2)[0];
-                if (!isset($knownAttributes[$attribute])) {
-                    fail("classes[$index].$field references an uninventoried attribute: $attribute");
-                }
-            }
-        }
-    }
-    foreach ($api['modifiers'] as $index => $item) {
-        foreach (['requiresAttributes', 'requiresOneOfAttributes', 'requiresDescendantAttributes'] as $field) {
-            foreach ($item[$field] ?? [] as $requirement) {
-                $attribute = explode('=', $requirement, 2)[0];
-                if (!isset($knownAttributes[$attribute])) {
-                    fail("modifiers[$index].$field references an uninventoried attribute: $attribute");
-                }
-            }
-        }
-        foreach ($item['requiresAttributesByElement'] ?? [] as $element => $requirements) {
-            foreach ($requirements as $requirement) {
-                $attribute = explode('=', $requirement, 2)[0];
-                if (!isset($knownAttributes[$attribute])) {
-                    fail("modifiers[$index].requiresAttributesByElement.$element references an uninventoried attribute: $attribute");
-                }
-            }
-        }
-    }
 
     $tokens = string_list($api['tokens'], 'tokens');
     foreach ($tokens as $token) {
@@ -188,6 +160,7 @@ function validate_manifest(string $path, string $version): array
 
     $knownClasses = array_fill_keys($classNames, true);
     foreach (array_merge($api['classes'], $api['modifiers']) as $item) {
+        validate_attribute_references($item, $knownAttributes);
         foreach ($item as $value) {
             $values = is_array($value) ? $value : [$value];
             foreach ($values as $candidate) {
@@ -208,6 +181,42 @@ function validate_manifest(string $path, string $version): array
     $modifiersByName = array_column($api['modifiers'], null, 'name');
     $attributesByName = array_column($api['attributes'], null, 'name');
     return compact('api', 'artifacts', 'classNames', 'modifierNames', 'attributeNames', 'tokens', 'animations', 'markers', 'unavailable', 'classesByName', 'modifiersByName', 'attributesByName');
+}
+
+################################################
+#
+#  validate_attribute_references
+#
+#  Comprueba que cada requisito de marcado usa atributos inventariados.
+#
+################################################
+function validate_attribute_references(array $item, array $knownAttributes): void
+{
+    $groups = array();
+    foreach (['requiresAttributes', 'requiresOneOfAttributes', 'requiresDescendantAttributes'] as $field)
+    {
+        $groups[$field] = $item[$field] ?? [];
+    }
+
+    foreach ($item['requiresAttributesByElement'] ?? [] as $element => $requirements)
+    {
+        $groups["requiresAttributesByElement.$element"] = $requirements;
+    }
+
+    foreach ($groups as $field => $requirements)
+    {
+        foreach ($requirements as $requirement)
+        {
+            $attribute = explode('=', $requirement, 2)[0];
+            if (!isset($knownAttributes[$attribute]))
+            {
+                fail("{$item['name']}.$field references an uninventoried attribute: $attribute");
+            }
+
+        }
+
+    }
+
 }
 
 function names_from_lines(string $names): array

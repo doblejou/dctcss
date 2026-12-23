@@ -4,6 +4,7 @@
   <p class="dct-subtitle">Prueba campos, opciones y mensajes de validación. Puedes rellenar y limpiar el formulario de contacto; el envío está desactivado.</p>
 </header>
 
+<div class="dct-grid site-gallery-fields">
 <section class="dct-stack" id="controles" aria-labelledby="controles-title">
   <h3 id="controles-title">Datos del perfil</h3>
   <div class="dct-card site-gallery-form">
@@ -56,6 +57,7 @@
   </div>
 </section>
 
+</div>
 <section class="dct-stack" id="validacion" aria-labelledby="validacion-title">
   <h3 id="validacion-title">Mensajes de validación</h3>
   <div class="dct-card">
@@ -63,13 +65,13 @@
       <div class="dct-field-group">
         <div class="dct-field dct-is-error">
           <label class="dct-label" for="validation-email">Correo electrónico</label>
-          <input class="dct-input" id="validation-email" name="email" type="email" value="correo-invalido" aria-invalid="true" aria-describedby="validation-email-error">
-          <p class="dct-help" id="validation-email-error">Introduce una dirección de correo válida.</p>
+          <input class="dct-input" id="validation-email" name="email" type="email" value="correo-invalido" readonly aria-invalid="true" aria-describedby="validation-email-error">
+          <p class="dct-help" id="validation-email-error" role="status">Introduce una dirección de correo válida.</p>
         </div>
         <div class="dct-field dct-is-success">
           <label class="dct-label" for="validation-user">Nombre de usuario</label>
-          <input class="dct-input" id="validation-user" name="username" type="text" value="dct-user" aria-describedby="validation-user-success">
-          <p class="dct-help" id="validation-user-success">Nombre disponible.</p>
+          <input class="dct-input" id="validation-user" name="username" type="text" value="dct-user" pattern="[a-zA-Z0-9_\-]{3,20}" readonly aria-describedby="validation-user-success">
+          <p class="dct-help" id="validation-user-success" role="status">Formato válido.</p>
         </div>
       </div>
     </div>

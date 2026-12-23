@@ -24,9 +24,13 @@ $reportFilters = <<<'HTML'
 HTML;
 ?>
 
-<section class="dct-stack" id="aplicacion-demo" aria-labelledby="aplicacion-demo-title">
+<section class="dct-stack site-gallery-section" id="aplicacion-demo" aria-labelledby="aplicacion-demo-title">
   <h2 class="dct-title" id="aplicacion-demo-title">Mesa de expediciones</h2>
-  <p id="alcance">Datos de muestra. Abre la ficha y prueba los filtros. Con JavaScript también puedes simular la publicación del informe.</p>
+  <p id="alcance">El pedido DCT-1043 está retenido. Averigua qué falta antes de las 15:20 y prepara el informe para el siguiente turno.</p>
+  <div class="dct-cluster">
+    <a class="dct-button dct-is-primary dct-is-hover-elevated" href="#application-orders">Ver la cola</a>
+    <a class="dct-button" href="#application-detail">Abrir DCT-1043</a>
+  </div>
 
   <div class="dct-card" id="application-preview">
     <div class="dct-card-body dct-p-3">
@@ -145,7 +149,10 @@ HTML;
           <header class="dct-dialog-header">
             <h3 class="dct-dialog-title" id="application-dialog-title">Publicar el informe del turno</h3>
           </header>
-          <div class="dct-dialog-body"><p>En una aplicación, el siguiente turno recibiría el informe. Esta demostración no envía datos.</p></div>
+          <div class="dct-dialog-body">
+            <p id="report-summary"></p>
+            <p>Esta demostración no envía datos al siguiente turno.</p>
+          </div>
           <form class="dct-dialog-actions" method="dialog">
             <button class="dct-button" type="submit" value="cancel">Cancelar</button>
             <button class="dct-button dct-is-primary" type="submit" value="publish">Simular publicación</button>

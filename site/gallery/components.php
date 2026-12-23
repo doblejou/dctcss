@@ -1,7 +1,7 @@
 <section class="dct-stack dct-gap-6 site-gallery-section" id="componentes" aria-labelledby="componentes-title">
 <header class="dct-stack dct-gap-2">
   <h2 class="dct-title" id="componentes-title">Componentes</h2>
-  <p class="dct-subtitle">Abre los desplegables y, con JavaScript, prueba el diálogo de confirmación. Los botones desactivados solo muestran estilos.</p>
+  <p class="dct-subtitle">Prueba las acciones de un proyecto, consulta una factura y compara los estados de una tarea.</p>
 </header>
 
 <section class="dct-stack" id="button" aria-labelledby="button-title">
@@ -9,23 +9,30 @@
   <div class="dct-card">
     <div class="dct-card-body">
       <div class="dct-cluster">
-        <button class="dct-button" type="button" disabled>Cancelar</button>
-        <button class="dct-button dct-is-primary" type="button" disabled>Guardar</button>
-        <button class="dct-button dct-is-secondary" type="button" disabled>Vista previa</button>
-        <button class="dct-button dct-is-danger" type="button" disabled>Eliminar</button>
+        <a class="dct-button dct-is-primary dct-is-hover-elevated" href="#card">Abrir proyecto</a>
+        <button class="dct-button dct-is-secondary" type="button" popovertarget="atlas-preview">Vista previa</button>
+        <a class="dct-button" href="#progress">Consultar progreso</a>
+        <button class="dct-button dct-is-danger" type="button" disabled>Eliminar (sin permiso)</button>
+      </div>
+      <div class="dct-popover" id="atlas-preview" popover>
+        <p class="dct-title">Atlas</p>
+        <p>Panel de expediciones con la cola de pedidos, la ficha del pedido retenido y el informe de turno.</p>
+        <button class="dct-button dct-is-small" type="button" popovertarget="atlas-preview" popovertargetaction="hide">Cerrar vista previa</button>
       </div>
     </div>
   </div>
 </section>
 
-<section class="dct-stack" id="card" aria-labelledby="card-title">
+<section class="dct-stack site-gallery-project" id="card" aria-labelledby="card-title">
   <h3 id="card-title">Tarjeta de proyecto</h3>
-  <article class="dct-card dct-is-elevated site-gallery-project">
+  <article class="dct-card dct-is-elevated">
     <figure class="dct-card-media">
-      <svg viewBox="0 0 640 360" role="img" aria-label="Panel del proyecto Atlas">
+      <svg viewBox="0 0 640 360" aria-hidden="true">
         <rect width="640" height="360" fill="#10201d"></rect>
-        <rect x="55" y="50" width="530" height="260" rx="18" fill="#78e2cd"></rect>
-        <path d="M100 245l90-80 75 48 105-110 170 142" fill="none" stroke="#10201d" stroke-width="18"></path>
+        <path d="M0 235 146 99l129 117L440 65l200 166v129H0z" fill="#216654"/>
+        <path d="M0 297 166 171l109 93L447 123l193 169v68H0z" fill="#78e2cd"/>
+        <path d="M0 350 166 228l109 98L447 177l193 164v19H0z" fill="#10201d"/>
+        <path d="M440 65V12l62 13-62 15" fill="#d8ff6a" stroke="#d8ff6a" stroke-width="5"/>
       </svg>
     </figure>
     <div class="dct-card-body">
@@ -36,7 +43,7 @@
       <p class="dct-card-content">Panel de seguimiento para el equipo de operaciones.</p>
       <div class="dct-cluster dct-card-actions">
         <a class="dct-button dct-is-primary" href="#aplicacion-demo">Ver el panel de muestra</a>
-        <button class="dct-button" type="button" disabled>Archivar</button>
+        <a class="dct-button" href="#application-settings">Preparar informe</a>
       </div>
     </div>
   </article>

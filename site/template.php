@@ -4,17 +4,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/routes.php';
 
-const GITHUB_REPOSITORY = 'https://github.com/doblejou/dctcss';
-
-const SITE_PAGES = [
-    'index' => 'Inicio',
-    'empezar-con-ia' => 'Empezar con IA',
-    'ejemplos' => 'Ejemplos',
-    'changelog' => 'Cambios',
-    'aviso-legal' => 'Aviso legal',
-    'privacidad' => 'Política de privacidad',
-];
-
 const HEADER_PAGES = [
     'index',
     'empezar-con-ia',
@@ -42,12 +31,6 @@ function comparison_size(int|string $size): string
     }
 
     return number_format((int) $size / 1000, 2, ',', '.') . ' KB';
-}
-
-function canonical_url(string $siteUrl, string $slug): string
-{
-    $slug = SITE_MOVED_PAGES[$slug]['page'] ?? $slug;
-    return $slug === 'index' ? $siteUrl . '/' : $siteUrl . '/' . $slug . '.html';
 }
 
 ################################################
@@ -261,7 +244,7 @@ function page_navigation(string $current): string
 function render_page(array $page, array $build): string
 {
     $version = $build['version'];
-    $description = str_replace('{{VERSION}}', $version, $page['description']);
+    $description = $page['description'];
     $title = $page['title'] . ' | dctcss';
     $canonical = canonical_url($build['siteUrl'], $page['slug']);
 

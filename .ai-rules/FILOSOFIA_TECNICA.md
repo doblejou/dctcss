@@ -1,3 +1,10 @@
+---
+title: "Filosofía técnica"
+description: "Criterios generales de implementación y mantenimiento, con independencia de la tecnología."
+lang: "es"
+version: 1
+---
+
 # Filosofía técnica
 
 ## Ámbito

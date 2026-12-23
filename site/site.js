@@ -1,16 +1,79 @@
 "use strict";
 
 const statusRegion = document.querySelector("[data-site-status]");
-const copyResetTimers = new WeakMap();
-const copyOriginalLabels = new WeakMap();
 let statusTimer;
 
-const dialogSelector = 'button[aria-haspopup="dialog"][aria-controls]';
+document.querySelectorAll("#validacion input").forEach((input) =>
+{
+  const field = input.closest(".dct-field");
+  const help = field.querySelector(".dct-help");
+  const error = input.type === "email"
+    ? "Introduce una dirección de correo válida."
+    : "Usa de 3 a 20 letras sin tilde, números, guiones o guiones bajos.";
+  input.readOnly = false;
+  input.required = true;
+  const validate = () =>
+  {
+    const valid = input.validity.valid;
+    field.classList.toggle("dct-is-success", valid);
+    field.classList.toggle("dct-is-error", !valid);
+    input.setAttribute("aria-invalid", String(!valid));
+    const message = valid ? "Formato válido." : error;
+    if (help.textContent !== message) help.textContent = message;
+  };
 
-document.querySelectorAll(dialogSelector).forEach((button) =>
+  input.addEventListener("input", validate);
+  validate();
+});
+
+const reportButton = document.getElementById("application-dialog-trigger");
+reportButton?.addEventListener("click", () =>
+{
+  const period = document.getElementById("application-period").selectedOptions[0].textContent;
+  const owner = document.getElementById("application-owner").value.trim() || "Todos los equipos";
+  const retained = document.querySelector('#application-settings [name="risk-only"]').checked;
+  document.getElementById("report-summary").textContent =
+    `${period} · ${owner} · ${retained ? "Solo pedidos retenidos" : "Todos los pedidos"}`;
+});
+
+document.querySelectorAll("[data-checklist]").forEach((list) =>
+{
+  const tasks = list.querySelectorAll('input[type="checkbox"]');
+  const progress = list.querySelector("progress");
+  const count = document.getElementById(list.dataset.checklist);
+  const badge = list.querySelector(".dct-badge");
+  const update = () =>
+  {
+    const done = list.querySelectorAll("input:checked").length;
+    count.textContent = `${done} de ${tasks.length}`;
+    progress.value = done;
+    if (badge)
+    {
+      badge.textContent = done === tasks.length ? "Completado" : "En curso";
+      badge.classList.toggle("dct-is-success", done === tasks.length);
+      badge.classList.toggle("dct-is-info", done !== tasks.length);
+    }
+
+  };
+
+  for (const task of tasks) task.disabled = false;
+  progress.parentElement.hidden = false;
+  list.addEventListener("change", update);
+  update();
+});
+
+document.querySelectorAll('button[aria-haspopup="dialog"][aria-controls]').forEach((button) =>
 {
   const dialog = document.getElementById(button.getAttribute("aria-controls"));
-  if (dialog instanceof HTMLDialogElement) button.hidden = false;
+  if (!(dialog instanceof HTMLDialogElement)) return;
+
+  button.hidden = false;
+  button.addEventListener("click", () =>
+  {
+    dialog.addEventListener("close", () => button.focus(), { once: true });
+    dialog.returnValue = "";
+    dialog.showModal();
+  });
 });
 
 document.querySelectorAll("[data-preview]").forEach((fields) =>
@@ -32,8 +95,13 @@ document.querySelectorAll("[data-preview]").forEach((fields) =>
       return;
     }
 
-    const choices = fields.querySelectorAll("select, input:checked");
-    summary.textContent = `${fields.dataset.preview}: ${Array.from(choices, field => field.value).join(" · ")}`;
+    const choices = Array.from(fields.querySelectorAll("select, input:checked"), field => field.value);
+    if (fields.dataset.menuPrice)
+    {
+      choices.push(`${Number.parseInt(choices[0], 10) * Number(fields.dataset.menuPrice)} €`);
+    }
+
+    summary.textContent = `${fields.dataset.preview}: ${choices.join(" · ")}`;
   };
 
   fields.addEventListener("change", update);
@@ -64,64 +132,63 @@ if (galleryIndex)
   });
 }
 
-document.querySelectorAll("[data-site-copy]").forEach((button) => {
-  copyOriginalLabels.set(button, button.textContent);
-  button.hidden = false;
-});
-
-function setStatus(message) {
+function setStatus(message)
+{
   if (!statusRegion) return;
   window.clearTimeout(statusTimer);
   statusRegion.textContent = "";
-  statusTimer = window.setTimeout(() => {
+  statusTimer = window.setTimeout(() =>
+  {
     statusRegion.textContent = message;
   }, 20);
 }
 
-document.addEventListener("click", async (event) => {
-  const copyButton = event.target.closest("[data-site-copy]");
-  if (copyButton) {
-    const code = document.getElementById(copyButton.dataset.siteCopy);
-    if (!code) return;
+document.querySelectorAll("[data-site-copy]").forEach((button) =>
+{
+  const code = document.getElementById(button.dataset.siteCopy);
+  if (!code) return;
 
-    const originalText = copyOriginalLabels.get(copyButton);
-    const context = copyButton.getAttribute("aria-label")?.replace(/^Copiar\s+/i, "") || "codigo";
+  const originalText = button.textContent;
+  const context = button.getAttribute("aria-label")?.replace(/^Copiar\s+/i, "") || "el código";
+  let resetTimer;
+  let copying = false;
 
-    try {
+  button.hidden = false;
+  button.addEventListener("click", async () =>
+  {
+    if (copying) return;
+    copying = true;
+    window.clearTimeout(resetTimer);
+    button.textContent = originalText;
+
+    try
+    {
       await navigator.clipboard.writeText(code.textContent);
-      copyButton.textContent = "Copiado";
+      button.textContent = "Copiado";
+      resetTimer = window.setTimeout(() =>
+      {
+        button.textContent = originalText;
+      }, 2000);
       setStatus(`Se ha copiado ${context} al portapapeles.`);
-    } catch {
+    }
+    catch
+    {
       const selection = window.getSelection();
-      if (!selection) {
+      if (!selection)
+      {
         setStatus(`No se pudo copiar ${context} automáticamente.`);
         return;
       }
-      const range = document.createRange();
-      range.selectNodeContents(code);
-      selection.removeAllRanges();
-      selection.addRange(range);
+
+      selection.selectAllChildren(code);
       setStatus(`No se pudo copiar ${context} automáticamente. El código queda seleccionado para copiarlo manualmente.`);
     }
-
-    window.clearTimeout(copyResetTimers.get(copyButton));
-    const resetTimer = window.setTimeout(() => {
-      copyButton.textContent = originalText;
-      copyResetTimers.delete(copyButton);
-    }, 2000);
-    copyResetTimers.set(copyButton, resetTimer);
-    return;
-  }
-
-  const dialogButton = event.target.closest(dialogSelector);
-  if (dialogButton) {
-    const dialog = document.getElementById(dialogButton.getAttribute("aria-controls"));
-    if (dialog instanceof HTMLDialogElement) {
-      dialog.addEventListener("close", () => window.setTimeout(() => dialogButton.focus()), { once: true });
-      dialog.returnValue = "";
-      dialog.showModal();
+    finally
+    {
+      copying = false;
     }
-  }
+
+  });
 });
 
 const desktopNavbar = window.matchMedia("(min-width: 64rem)");

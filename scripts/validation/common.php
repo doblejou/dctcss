@@ -9,17 +9,17 @@ function fail(string $message): never
 
 function read_file(string $path): string
 {
-    $contents = @file_get_contents($path);
+    $contents = is_file($path) ? @file_get_contents($path) : false;
     if ($contents === false) {
         fail("Cannot read $path");
     }
     return $contents;
 }
 
-function string_list(mixed $value, string $label, bool $allowEmpty = false): array
+function string_list(mixed $value, string $label): array
 {
-    if (!is_array($value) || !array_is_list($value) || (!$allowEmpty && $value === [])) {
-        fail("$label must be a" . ($allowEmpty ? '' : ' non-empty') . ' array.');
+    if (!is_array($value) || !array_is_list($value) || $value === []) {
+        fail("$label must be a non-empty array.");
     }
     foreach ($value as $item) {
         if (!is_string($item) || $item === '') {
@@ -29,7 +29,7 @@ function string_list(mixed $value, string $label, bool $allowEmpty = false): arr
     if (count($value) !== count(array_unique($value))) {
         fail("$label contains duplicates.");
     }
-    return array_values($value);
+    return $value;
 }
 
 function exact_keys(array $value, array $required, array $optional, string $label): void

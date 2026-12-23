@@ -119,6 +119,8 @@ const { pathToFileURL } = require("node:url");
     await page.waitForFunction((label) => document.querySelector("[data-site-copy]").textContent === label, original);
     const copied = await page.evaluate((id) => window.__copiedText === document.getElementById(id).textContent, codeId);
     if (!copied) throw new Error("Copy did not preserve the snippet text");
+    await button.click();
+    await page.waitForFunction(() => document.querySelector("[data-site-copy]").textContent === "Copiado");
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async () => { throw new Error("Clipboard unavailable"); } },
     }));

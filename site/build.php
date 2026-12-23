@@ -6,6 +6,7 @@ declare(strict_types=1);
 require __DIR__ . '/template.php';
 require_once __DIR__ . '/../scripts/validation/common.php';
 require_once __DIR__ . '/../scripts/validation/config.php';
+require_once __DIR__ . '/../scripts/validation/css.php';
 require_once __DIR__ . '/../scripts/validation/distribution.php';
 
 if ($argc !== 4) {
@@ -17,15 +18,6 @@ $outputDirectory = rtrim($argv[1], DIRECTORY_SEPARATOR);
 $siteUrl = $argv[2];
 $stagedDistDirectory = rtrim($argv[3], DIRECTORY_SEPARATOR);
 $projectRoot = dirname(__DIR__);
-
-function read_required_file(string $path, string $label): string
-{
-    $contents = is_file($path) ? file_get_contents($path) : false;
-    if ($contents === false) {
-        throw new RuntimeException("Cannot read $label: $path");
-    }
-    return $contents;
-}
 
 function artifact_metadata(string $directory, string $filename): array
 {
@@ -52,46 +44,35 @@ function artifact_metadata(string $directory, string $filename): array
     return $metadata;
 }
 
-function read_benchmarks(string $path, string $version, array $minified): array
+################################################
+#
+#  comparison_table
+#
+#  Ordena las mediciones junto al CSS actual y deja el tamaño variable al final.
+#
+################################################
+function comparison_table(string $path, string $version, array $minified): array
 {
-    $rows = [];
-    $rows[] = ['name' => 'dctcss', 'version' => $version, 'bytes' => $minified['bytes'],
-        'gzipBytes' => $minified['gzipBytes'], 'measurement' => 'Build actual', 'sortBytes' => $minified['bytes']];
-    $snapshot = read_required_file($path, 'benchmark file');
-    if (!preg_match('/^# measured-at: (\d{4}-\d{2}-\d{2})$/m', $snapshot, $date))
+    $table = read_benchmarks($path);
+    foreach ($table['rows'] as $index => $row)
     {
-        throw new RuntimeException('Missing benchmark measurement date.');
+        $variable = $row['bytes'] === 'variable';
+        $table['rows'][$index]['measurement'] = $variable ? 'Depende del proyecto' : 'Referencia fijada';
+        $table['rows'][$index]['sortBytes'] = $variable ? PHP_INT_MAX : (int) $row['bytes'];
     }
 
-    foreach (preg_split('/\R/', $snapshot) ?: [] as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#')) {
-            continue;
-        }
-        $fields = explode('|', $line, 5);
-        if (count($fields) !== 5 || in_array('', $fields, true)) {
-            throw new RuntimeException("Invalid benchmark row: $line");
-        }
-        [$name, $release, $bytes, $gzipBytes] = $fields;
-        $measurement = 'Referencia fijada';
-        $sortBytes = (int) $bytes;
-        if ($bytes === 'variable')
-        {
-            $measurement = 'Depende del proyecto';
-            $sortBytes = PHP_INT_MAX;
-        }
-
-        $rows[] = ['name' => $name, 'version' => $release, 'bytes' => $bytes,
-            'gzipBytes' => $gzipBytes, 'measurement' => $measurement, 'sortBytes' => $sortBytes];
-    }
-
-    usort($rows, static fn(array $a, array $b): int => $a['sortBytes'] <=> $b['sortBytes']);
-    return ['date' => $date[1], 'rows' => $rows];
+    $minified['name'] = 'dctcss';
+    $minified['version'] = $version;
+    $minified['measurement'] = 'Build actual';
+    $minified['sortBytes'] = $minified['bytes'];
+    $table['rows'][] = $minified;
+    usort($table['rows'], static fn(array $a, array $b): int => $a['sortBytes'] <=> $b['sortBytes']);
+    return $table;
 }
 
 function read_browser_minimums(string $path): array
 {
-    $compatibility = read_required_file($path, 'COMPATIBILITY.md');
+    $compatibility = read_file($path);
     $minimums = [];
     foreach (['Chrome y Chromium', 'Firefox', 'Safari'] as $browser) {
         $pattern = '/^\| ' . preg_quote($browser, '/') . ' \| ([^|]+) \|$/m';
@@ -114,19 +95,19 @@ function write_output(string $path, string $contents): void
 $environment = load_site_config($projectRoot)['environment'];
 validate_site_url($siteUrl, $environment);
 
-$version = trim(read_required_file($projectRoot . '/VERSION', 'VERSION'));
+$version = trim(read_file($projectRoot . '/VERSION'));
 if (!preg_match('/^\d+\.\d+\.\d+$/', $version)) {
     throw new RuntimeException('VERSION must contain a semantic version.');
 }
 
-$manifest = json_decode(read_required_file($projectRoot . '/src/dctcss-api.json', 'API manifest'), true, flags: JSON_THROW_ON_ERROR);
+$manifest = json_decode(read_file($projectRoot . '/src/dctcss-api.json'), true, flags: JSON_THROW_ON_ERROR);
 if (!is_array($manifest) || ($manifest['version'] ?? null) !== $version || !is_array($manifest['artifacts'] ?? null)) {
     throw new RuntimeException('The root API manifest must match VERSION and define artifacts.');
 }
 
 $css = artifact_metadata($stagedDistDirectory, (string) ($manifest['artifacts']['css'] ?? ''));
 $cssMinified = artifact_metadata($stagedDistDirectory, (string) ($manifest['artifacts']['cssMinified'] ?? ''));
-$changelog = read_required_file($projectRoot . '/CHANGELOG.md', 'CHANGELOG.md');
+$changelog = read_file($projectRoot . '/CHANGELOG.md');
 $siteCssHash = hash('sha256', read_file($outputDirectory . '/assets/site.css'));
 
 $build = [
@@ -138,11 +119,12 @@ $build = [
     'cssMinified' => $cssMinified,
     'changelog' => $changelog,
     'releaseDate' => current_release_date($changelog, $version),
-    'benchmarks' => read_benchmarks($projectRoot . '/benchmarks/framework-sizes.txt', $version, $cssMinified),
+    'benchmarks' => comparison_table($projectRoot . '/benchmarks/framework-sizes.txt', $version, $cssMinified),
     'browserMinimums' => read_browser_minimums($projectRoot . '/COMPATIBILITY.md'),
 ];
 
-foreach (array_keys(SITE_PAGES) as $slug) {
+$locations = array();
+foreach (SITE_PAGES as $slug => $title) {
     $source = __DIR__ . '/pages/' . $slug . '.php';
     if (!is_file($source)) {
         throw new RuntimeException("Missing site page source: $source");
@@ -152,6 +134,7 @@ foreach (array_keys(SITE_PAGES) as $slug) {
         throw new RuntimeException("Invalid site page source: $source");
     }
     write_output($outputDirectory . '/' . $slug . '.html', render_page($page, $build));
+    $locations[] = canonical_url($siteUrl, $slug);
 }
 
 foreach (SITE_MOVED_PAGES as $slug => $destination)
@@ -174,10 +157,6 @@ write_output($outputDirectory . '/assets/recipes.css', implode("\n\n", $recipeSt
 
 write_output($outputDirectory . '/robots.txt', "User-agent: *\nAllow: /\nSitemap: $sitemapUrl\n");
 
-$locations = [];
-foreach (array_keys(SITE_PAGES) as $slug) {
-    $locations[] = canonical_url($siteUrl, $slug);
-}
 $xmlLocations = implode("\n", array_map(
     static fn(string $url): string => '  <url><loc>' . escape($url) . '</loc></url>',
     $locations,

@@ -25,6 +25,7 @@ expect_invalid() {
 }
 
 expect_valid 'https://example.com'
+expect_valid 'https://123.example.com:8443'
 expect_valid 'https://8.8.8.8'
 expect_valid 'https://[2606:4700:4700::1111]'
 
@@ -47,6 +48,12 @@ printf '%s\n' 'DCTCSS_ENV=production' > "$TEMP_DIR/.env"
 
 for url in \
   'http://example.com' \
+  'https://example.com:' \
+  'https://127.1' \
+  'https://0177.0.0.1' \
+  'https://0x7f.0x1' \
+  'https://[::127.0.0.1]' \
+  'https://[fec0::1]' \
   'https://localhost.' \
   'https://foo.local.' \
   'https://foo.localhost.' \

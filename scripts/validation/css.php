@@ -192,13 +192,32 @@ function validate_css_resources(string $css, string $path, string $baseDirectory
     }
 }
 
-function validate_benchmarks(string $path): void
+################################################
+#
+#  read_benchmarks
+#
+#  Valida las mediciones y devuelve los datos que publica la portada.
+#
+################################################
+function read_benchmarks(string $path): array
 {
     $contents = read_file($path);
+    if (preg_match('/^# measured-at: (\d{4}-\d{2}-\d{2})$/m', $contents, $date) !== 1)
+    {
+        fail('Missing benchmark measurement date.');
+    }
+
+    [$year, $month, $day] = array_map('intval', explode('-', $date[1]));
+    if (!checkdate($month, $day, $year))
+    {
+        fail('Invalid benchmark measurement date.');
+    }
+
     if (!str_contains($contents, "curl -fL --proto '=https' --tlsv1.2") || !str_contains($contents, 'wc -c FILE') || !str_contains($contents, 'sha256sum FILE')) {
         fail('Benchmarks must document the approved acquisition and verification procedure.');
     }
-    $rows = [];
+    $rows = array();
+    $references = array();
     foreach (preg_split('/\R/', $contents) as $lineNumber => $line) {
         if ($line === '' || str_starts_with($line, '#')) {
             continue;
@@ -225,11 +244,20 @@ function validate_benchmarks(string $path): void
         } elseif (preg_match('/^# sha256 ' . preg_quote($name, '/') . ' ' . preg_quote($version, '/') . ': [a-f0-9]{64}$/m', $contents) !== 1) {
             fail("Fixed benchmark $name lacks its SHA-256 provenance.");
         }
-        $rows[$name] = [$version, $size, $gzipSize, $reference];
+        $rows[$name] = array();
+        $rows[$name]['name'] = $name;
+        $rows[$name]['version'] = $version;
+        $rows[$name]['bytes'] = $size;
+        $rows[$name]['gzipBytes'] = $gzipSize;
+        $references[] = $reference;
     }
     exact_set(array_keys($rows), ['Pure.css', 'Pico', 'Spectre.css', 'Bootstrap', 'Foundation', 'Bulma', 'Materialize', 'UIkit', 'Tailwind CSS'], 'Benchmark frameworks');
-    $references = array_column($rows, 3);
     if (count($references) !== count(array_unique($references))) {
         fail('Benchmark references must be unique.');
     }
+
+    $result = array();
+    $result['date'] = $date[1];
+    $result['rows'] = array_values($rows);
+    return $result;
 }

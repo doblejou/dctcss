@@ -1,3 +1,10 @@
+---
+title: "Cierre de tareas"
+description: "Requisitos del informe de cierre de tareas en proyectos web."
+lang: "es"
+version: 1
+---
+
 # Cierre de tareas
 
 ## Ámbito

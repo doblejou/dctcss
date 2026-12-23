@@ -1,3 +1,10 @@
+---
+title: "PHP"
+description: "Criterios de desarrollo y mantenimiento para código PHP."
+lang: "es"
+version: 3
+---
+
 # PHP
 
 ## Ámbito
@@ -22,7 +29,9 @@ regulares cuando describan el patrón con más claridad que las alternativas.
 
 ## Framework
 
-Utilizar `dctfrw` como framework por defecto salvo que `APP.md` indique lo contrario.
+Si el proyecto necesita un framework y `APP.md` no indica otra opción, proponer
+`dctfrw` por defecto. Si el proyecto aún no lo utiliza, consultar antes de
+incorporarlo, como con cualquier otra librería.
 
 Cuando el proyecto utilice `dctfrw`, su skill debe estar disponible. Cargarlo y
 consultarlo antes de trabajar con el framework. Si no está disponible, avisar al
@@ -38,6 +47,10 @@ usa el proyecto. Si existe una solución adecuada, reutilizarla.
 
 - Utilizar Allman Style: colocar las llaves de apertura y cierre de bloques en
   líneas separadas.
+- Preferir que la firma completa de funciones y métodos quede en una sola línea,
+  incluso cuando tenga varios parámetros. Separar los parámetros con una coma y
+  un espacio. Colocar la llave de apertura del cuerpo en la línea siguiente,
+  según el estilo Allman.
 - Dejar una línea en blanco después de cada cierre `}` antes del siguiente código,
   incluido el cierre de un bloque exterior.
 - No dejar una línea en blanco antes de `else`, `elseif`, `catch` ni `finally`:

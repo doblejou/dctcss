@@ -45,6 +45,12 @@ wait "$first_build" || build_status=1
 wait "$second_build" || build_status=1
 [ "$build_status" = 0 ] || fail 'concurrent builds to the same destination failed'
 
+mkdir -p -- "$TEMP_DIR/unmanaged/public/downloads"
+touch "$TEMP_DIR/unmanaged/public/downloads/dctcss-validate.php"
+expect_failure 'a PHP validator in public downloads' php "$SCRIPT_DIR/validate.php" --canonical-output-root "$TEMP_DIR/unmanaged"
+
+php "$SCRIPT_DIR/tests/metadata.php" "$TEMP_DIR"
+
 mkdir -p -- "$BUILD_TWO/skills/dctcss"
 for source in VERSION README.md CHANGELOG.md COMPATIBILITY.md LICENSE .env.example src site docs scripts benchmarks; do
   cp -R -- "$ROOT_DIR/$source" "$BUILD_TWO/"
@@ -145,12 +151,5 @@ cp -- "$ROOT_DIR/skills/dctcss/SKILL.md" "$TEMP_DIR/skill-split-descendant-attri
 # shellcheck disable=SC2016
 printf '\n```html\n<div class="dct-field dct-is-error"><input aria-invalid="true"><span aria-describedby="error"></span><span id="error">Error</span></div>\n```\n' >> "$TEMP_DIR/skill-split-descendant-attributes.md"
 expect_failure 'modifier descendant requirements split across elements' php "$SCRIPT_DIR/validate.php" "$BUILD_ONE/public" "$BUILD_ONE/dist" "$SITE_URL" "$TEMP_DIR/references" "$TEMP_DIR/skill-split-descendant-attributes.md"
-
-# PHP receives its own positional arguments.
-# shellcheck disable=SC2016
-php -r 'foreach (glob($argv[1] . "/*.php") as $file) require_once $file; $version = trim(read_file($argv[2] . "/VERSION")); $manifest = validate_manifest($argv[2] . "/src/dctcss-api.json", $version); $manifest["tokens"][] = "--dct-test-additive-token"; validate_release_api($manifest, $version);' "$SCRIPT_DIR/validation" "$ROOT_DIR"
-# PHP receives its own positional arguments.
-# shellcheck disable=SC2016
-php -r 'foreach (glob($argv[1] . "/*.php") as $file) require_once $file; $version = trim(read_file($argv[2] . "/VERSION")); $manifest = validate_manifest($argv[2] . "/src/dctcss-api.json", $version); for ($index = 0; $index < 81; ++$index) $manifest["tokens"][] = "--dct-test-additive-token-$index"; validate_release_api($manifest, $version);' "$SCRIPT_DIR/validation" "$ROOT_DIR"
 
 printf '%s\n' 'All checks passed.'

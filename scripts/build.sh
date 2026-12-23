@@ -24,10 +24,6 @@ PUBLISH_REFERENCES=false
 
 rollback() {
   [ "$PUBLISHING" = true ] || return 0
-  if [ "$INSTALLED_ALL" = true ]; then
-    PUBLISHING=false
-    return 0
-  fi
   if [ -n "$DIST_BACKUP" ] && [ -e "$DIST_BACKUP" ]; then
     rm -rf -- "$DIST_DEST"
     if mv -- "$DIST_BACKUP" "$DIST_DEST"; then DIST_BACKUP=; fi
@@ -52,15 +48,15 @@ rollback() {
 }
 
 cleanup() {
-  rollback
+  if [ "$INSTALLED_ALL" = true ]; then
+    rm -rf -- "$DIST_BACKUP" "$PUBLIC_BACKUP"
+    [ -z "$REFERENCES_BACKUP" ] || rm -rf -- "$REFERENCES_BACKUP"
+  else
+    rollback
+  fi
   [ -z "$DIST_TEMP" ] || rm -rf -- "$DIST_TEMP"
   [ -z "$PUBLIC_TEMP" ] || rm -rf -- "$PUBLIC_TEMP"
   [ -z "$REFERENCES_TEMP" ] || rm -rf -- "$REFERENCES_TEMP"
-  if [ "$INSTALLED_ALL" = true ]; then
-    [ -z "$DIST_BACKUP" ] || rm -rf -- "$DIST_BACKUP"
-    [ -z "$PUBLIC_BACKUP" ] || rm -rf -- "$PUBLIC_BACKUP"
-    [ -z "$REFERENCES_BACKUP" ] || rm -rf -- "$REFERENCES_BACKUP"
-  fi
   rm -rf -- "$STAGING"
 }
 
@@ -215,11 +211,7 @@ if [ "$PUBLISH_REFERENCES" = true ]; then
   cp -R --preserve=mode -- "$STAGE_REFERENCES/." "$REFERENCES_TEMP/"
   chmod 0755 -- "$REFERENCES_TEMP"
 fi
-if [ "$PUBLISH_REFERENCES" = true ]; then
-  php "$SCRIPT_DIR/validate.php" "$PUBLIC_TEMP" "$DIST_TEMP" "$SITE_URL" "$REFERENCES_TEMP" >/dev/null
-else
-  php "$SCRIPT_DIR/validate.php" "$PUBLIC_TEMP" "$DIST_TEMP" "$SITE_URL" "$STAGE_REFERENCES" >/dev/null
-fi
+php "$SCRIPT_DIR/validate.php" "$PUBLIC_TEMP" "$DIST_TEMP" "$SITE_URL" "${REFERENCES_TEMP:-$STAGE_REFERENCES}" >/dev/null
 
 DIST_BACKUP="$OUTPUT_ROOT/.dist.backup.$$"
 PUBLIC_BACKUP="$OUTPUT_ROOT/.public.backup.$$"
@@ -248,12 +240,9 @@ if [ "$PUBLISH_REFERENCES" = true ]; then
   chmod 0644 -- "$ROOT_DIR/skills/dctcss/LICENSE"
 fi
 INSTALLED_ALL=true
-PUBLISHING=false
-rm -rf -- "$DIST_BACKUP" "$PUBLIC_BACKUP"
-[ -z "$REFERENCES_BACKUP" ] || rm -rf -- "$REFERENCES_BACKUP"
-DIST_BACKUP=
-PUBLIC_BACKUP=
-REFERENCES_BACKUP=
+# Finalizar la publicación antes de escribir en una tubería que puede cerrarse.
+cleanup
+trap - EXIT
 
 CSS_SIZE=$(wc -c < "$DIST_DEST/$CSS_NAME" | tr -d ' ')
 MINIFIED_SIZE=$(wc -c < "$DIST_DEST/$MINIFIED_NAME" | tr -d ' ')

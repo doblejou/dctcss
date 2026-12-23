@@ -1,10 +1,17 @@
+---
+title: "CSS"
+description: "Criterios para hojas de estilo CSS y para mantener la coherencia visual de las interfaces."
+lang: "es"
+version: 2
+---
+
 # CSS
 
 ## Ámbito
 
 Hojas de estilo CSS y coherencia visual de las interfaces de los proyectos que
 seleccionen este documento en su `APP.md` raíz. Las particularidades y
-excepciones se declaran en [APP.md](../APP.md), conforme a
+excepciones del proyecto se declaran en [APP.md](../APP.md), conforme a
 [AGENTS.md](../AGENTS.md).
 
 ## Framework y skill
@@ -23,8 +30,10 @@ sus archivos para personalizar la aplicación.
 ## Coherencia entre pantallas
 
 Mantener por defecto un sistema visual coherente en toda la web, incluidas las
-páginas públicas y las áreas privadas. Aplicar una excepción visual solo si
-está definida en `APP.md` o el encargo la pide expresamente.
+páginas públicas y las áreas privadas. Aplicar las excepciones visuales
+duraderas registradas en `APP.md`. Si el encargo pide expresamente una excepción
+puntual, limitarla al alcance del encargo. Registrar en `APP.md` las excepciones
+que cambien una convención del proyecto o deban aplicarse en futuras tareas.
 
 - Antes de crear o modificar una pantalla, localizar las referencias indicadas
   en `APP.md`. Si no las indica, buscar los estilos y componentes compartidos o

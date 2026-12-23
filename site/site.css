@@ -138,16 +138,133 @@
     overflow-wrap: anywhere;
   }
 
+  #sectores > details
+  {
+    border-radius: var(--dct-radius-lg);
+    box-shadow: 0 2px 3px rgb(7 27 24 / 0.035);
+  }
+
+  #sectores > details > summary
+  {
+    display: grid;
+    grid-template-columns: min(23%, 10rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+    padding: 0.625rem clamp(0.75rem, 2vw, 1.75rem) 0.625rem 0.625rem;
+    border-radius: inherit;
+    font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  #sectores summary svg
+  {
+    inline-size: 100%;
+    border-radius: var(--dct-radius-md);
+  }
+
+  #sectores summary small
+  {
+    display: block;
+    color: var(--dct-color-text-muted);
+    font-size: var(--dct-font-size-sm);
+    font-weight: var(--dct-font-weight-medium);
+    letter-spacing: 0;
+    margin-block-end: 0.3rem;
+  }
+
+  #sectores > details > summary::after
+  {
+    content: "";
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border: solid var(--dct-color-accent);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+
+  #sectores > details[open] > summary::after
+  {
+    rotate: 225deg;
+  }
+
+  #sectores > details:is([open], :focus-within)
+  {
+    border-color: var(--dct-color-accent);
+  }
+
   #sectores > details > .dct-disclosure-content
   {
-    padding-inline: min(3vw, var(--dct-space-4));
+    padding: min(3vw, var(--dct-space-4));
+    color: var(--dct-color-text);
+  }
+
+  #sectores .dct-card:has(pre)
+  {
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    --dct-card-padding: 0;
+  }
+
+  #sectores pre code
+  {
+    font: inherit;
+  }
+
+  #sectores .dct-content pre
+  {
+    margin: 0;
+    font: inherit;
+    font-size: var(--dct-font-size-sm);
+    background: var(--dct-color-surface-subtle);
+    color: var(--dct-color-text);
+  }
+
+  #sectores :is(h4, dd, p)
+  {
+    margin: 0;
+  }
+
+  .site-menu dt
+  {
+    color: var(--dct-color-text-muted);
+    font-size: var(--dct-font-size-sm);
+    margin-block-start: var(--dct-space-2);
+  }
+
+  .site-slots input
+  {
+    accent-color: var(--dct-color-accent);
+  }
+
+  .site-slots label
+  {
+    border-radius: var(--dct-radius-md);
+    border: 1px solid var(--dct-color-border-subtle);
+    padding: var(--dct-space-3);
+    cursor: pointer;
+  }
+
+  .site-slots label:has(:checked)
+  {
+    border-color: var(--dct-color-accent);
+    background: var(--dct-color-surface-subtle);
+    font-weight: bold;
+  }
+
+  .site-slots label:has(:disabled)
+  {
+    color: var(--dct-color-text-muted);
+    cursor: not-allowed;
   }
 
   #sectores output
   {
     font-weight: 700;
-    border-block-start: 1px solid var(--site-line);
-    padding-block-start: var(--dct-space-3);
+    background: var(--dct-color-surface-subtle);
+    border-inline-start: 3px solid var(--dct-color-accent);
+    padding: var(--dct-space-3);
   }
 
   #sectores :is(fieldset, select)
@@ -242,14 +359,14 @@
   }
 
   .site-page:not(.site-page-index) > .dct-sidebar-layout {
-    padding-block: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1rem, 3.5vw, 3rem);
   }
 
   .site-page-heading
   {
-    border-block-start: 4px solid var(--dct-color-accent);
     border-block-end: 1px solid var(--site-line);
-    padding-block: clamp(1.5rem, 4vw, 3.75rem);
+    padding-block-end: clamp(1rem, 2vw, 2rem);
+    gap: var(--dct-space-3);
   }
 
   .site-page .dct-main > header > .dct-display {
@@ -271,6 +388,19 @@
   .site-page-heading p
   {
     max-inline-size: 65ch;
+    margin: 0;
+  }
+
+  .site-page-ejemplos .site-page-heading
+  {
+    border: 0;
+    padding: 0;
+  }
+
+  .site-gallery-section > header > p
+  {
+    max-inline-size: 65ch;
+    margin: 0;
   }
 
   .site-desktop-index {
@@ -288,7 +418,9 @@
     padding-block-end: var(--dct-space-3);
   }
 
-  .site-page .dct-main > section > h2:first-child {
+  .site-page .dct-main > section > h2:first-child,
+  .site-page-ejemplos .dct-main > section > header > h2
+  {
     letter-spacing: -0.035em;
     font-size: clamp(1.55rem, 3vw, 2.25rem);
     line-height: 1.15;
@@ -308,7 +440,35 @@
 
   .site-gallery-project
   {
-    max-inline-size: 30rem;
+    container-type: inline-size;
+  }
+
+  @container (min-width: 38rem)
+  {
+    .site-gallery-project > .dct-card
+    {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .site-gallery-project .dct-card-media
+    {
+      flex: 0 0 40%;
+      background: #10201d;
+      align-self: stretch;
+    }
+
+  }
+
+  .site-gallery-fields
+  {
+    --dct-grid-min: 19rem;
+    align-items: start;
+  }
+
+  .site-gallery-fields h3
+  {
+    margin: 0;
   }
 
   .site-gallery-form
@@ -404,8 +564,8 @@
   .site-hero h1 {
     color: #fff;
     font-size: clamp(2.5rem, 4.7vw, 4.25rem);
-    letter-spacing: -0.065em;
-    line-height: 1;
+    letter-spacing: -0.05em;
+    line-height: 1.06;
     margin: 0;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -430,10 +590,11 @@
     margin: 0;
   }
 
-  .site-hero-note span
+  .site-hero-note a
   {
-    color: var(--site-lime);
+    color: var(--site-mint);
     font-weight: var(--dct-font-weight-bold);
+    --dct-color-focus: var(--site-mint);
   }
 
   .site-hero-actions

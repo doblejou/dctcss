@@ -1,3 +1,10 @@
+---
+title: "JavaScript"
+description: "Criterios de implementación para código JavaScript y sus dependencias."
+lang: "es"
+version: 1
+---
+
 # JavaScript
 
 ## Ámbito

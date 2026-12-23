@@ -201,11 +201,26 @@ async function checkGallery(browser, javaScriptEnabled)
     await page.locator("#agenda input").last().check();
     assert.match(await page.locator("#agenda output").innerText(), /11:00/);
     await page.locator("#restaurante select").first().selectOption("4 personas");
-    assert.match(await page.locator("#restaurante output").innerText(), /4 personas/);
+    assert.match(await page.locator("#restaurante output").innerText(), /4 personas.*96 €/);
     await page.locator("#empresa select").first().selectOption("Local comercial");
     assert.match(await page.locator("#empresa output").innerText(), /Local comercial/);
+    await page.locator("#revision input").last().check();
+    assert.equal(await page.locator("#revision-count").innerText(), "2 de 3");
+    await page.locator("#validation-email").fill("correo@example.com");
+    assert.equal(await page.locator("#validation-email").getAttribute("aria-invalid"), "false");
+    await page.locator("#validation-user").fill("a");
+    assert.equal(await page.locator("#validation-user").getAttribute("aria-invalid"), "true");
+    await page.locator("#application-period").selectOption("week");
+    await page.locator("#application-owner").fill("Almacén");
+    await page.locator('#application-settings [name="risk-only"]').check();
+    await page.locator("#application-dialog-trigger").press("Enter");
+    assert.equal(await page.locator("#report-summary").innerText(), "Esta semana · Almacén · Solo pedidos retenidos");
+    await page.keyboard.press("Escape");
   }
 
+  await page.locator('#button button[popovertarget="atlas-preview"]').first().press("Enter");
+  assert.ok(await page.locator("#atlas-preview").isVisible());
+  await page.keyboard.press("Escape");
   assert.ok(await page.locator("#application-orders").evaluate(section =>
     section.querySelector("tbody td:nth-child(3)").getBoundingClientRect().right <= section.getBoundingClientRect().right));
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
@@ -230,6 +245,14 @@ async function main()
     for (const slug of ["index", "empezar-con-ia"])
     {
       await page.goto(pathToFileURL(resolve(publicDirectory, `${slug}.html`)).href);
+      if (slug === "index")
+      {
+        await page.locator(".site-hero-demo summary").press("Enter");
+        await page.locator(".site-hero-demo input").last().check();
+        assert.equal(await page.locator("#atlas-count").innerText(), "3 de 3");
+        assert.equal(await page.locator(".site-hero-demo .dct-badge").innerText(), "Completado");
+      }
+
       await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true,
         `${slug}: el encabezado del ejemplo copiable debe envolver con texto al 200 %`);

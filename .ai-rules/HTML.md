@@ -1,3 +1,10 @@
+---
+title: "HTML"
+description: "Criterios de semántica y accesibilidad para documentos y marcado HTML."
+lang: "es"
+version: 1
+---
+
 # HTML
 
 ## Ámbito
